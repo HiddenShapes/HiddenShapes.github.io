@@ -108,11 +108,13 @@ window.Quarto = {
 
 <div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
 <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-  <nav id="TOC" role="doc-toc" class="toc-active">
+  <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#les-sept-ponts-de-königsberg" id="toc-les-sept-ponts-de-königsberg" class="nav-link active" data-scroll-target="#les-sept-ponts-de-königsberg">Les sept ponts de Königsberg</a></li>
+  <li><a href="#algorithmes-de-graphes" id="toc-algorithmes-de-graphes" class="nav-link active" data-scroll-target="#algorithmes-de-graphes">Algorithmes de graphes</a>
+  <ul class="collapse">
+  <li><a href="#les-sept-ponts-de-königsberg" id="toc-les-sept-ponts-de-königsberg" class="nav-link" data-scroll-target="#les-sept-ponts-de-königsberg">Les sept ponts de Königsberg</a></li>
   <li><a href="#graphes" id="toc-graphes" class="nav-link" data-scroll-target="#graphes">Graphes</a></li>
   <li><a href="#les-sept-ponts-de-königsberg-modélisation" id="toc-les-sept-ponts-de-königsberg-modélisation" class="nav-link" data-scroll-target="#les-sept-ponts-de-königsberg-modélisation">Les sept ponts de Königsberg : modélisation</a></li>
   <li><a href="#graphe-définition" id="toc-graphe-définition" class="nav-link" data-scroll-target="#graphe-définition">Graphe : définition</a></li>
@@ -122,18 +124,19 @@ window.Quarto = {
   <li><a href="#graphe-simple-vs-multigraphe" id="toc-graphe-simple-vs-multigraphe" class="nav-link" data-scroll-target="#graphe-simple-vs-multigraphe">Graphe simple vs multigraphe</a></li>
   <li><a href="#exemple-dapplication-réseaux-routiers" id="toc-exemple-dapplication-réseaux-routiers" class="nav-link" data-scroll-target="#exemple-dapplication-réseaux-routiers">Exemple d’application : réseaux routiers</a></li>
   <li><a href="#exemple-dapplication-réseaux-sociaux" id="toc-exemple-dapplication-réseaux-sociaux" class="nav-link" data-scroll-target="#exemple-dapplication-réseaux-sociaux">Exemple d’application : réseaux sociaux</a></li>
+  <li><a href="#taille-dun-graphe-du-point-de-vue-algorithmique" id="toc-taille-dun-graphe-du-point-de-vue-algorithmique" class="nav-link" data-scroll-target="#taille-dun-graphe-du-point-de-vue-algorithmique">Taille d’un graphe du point de vue algorithmique</a></li>
+  </ul></li>
+  <li><a href="#représentation-en-mémoire" id="toc-représentation-en-mémoire" class="nav-link" data-scroll-target="#représentation-en-mémoire">Représentation en mémoire</a>
+  <ul class="collapse">
   <li><a href="#représentation-dun-graphe-en-mémoire" id="toc-représentation-dun-graphe-en-mémoire" class="nav-link" data-scroll-target="#représentation-dun-graphe-en-mémoire">Représentation d’un graphe en mémoire</a></li>
   <li><a href="#a.-matrice-dadjacence" id="toc-a.-matrice-dadjacence" class="nav-link" data-scroll-target="#a.-matrice-dadjacence">A. Matrice d’adjacence</a></li>
   <li><a href="#b.-liste-dadjacence" id="toc-b.-liste-dadjacence" class="nav-link" data-scroll-target="#b.-liste-dadjacence">B. Liste d’adjacence</a></li>
   <li><a href="#représentation-de-graphes" id="toc-représentation-de-graphes" class="nav-link" data-scroll-target="#représentation-de-graphes">Représentation de graphes</a></li>
-  <li><a href="#listes-python" id="toc-listes-python" class="nav-link" data-scroll-target="#listes-python">Listes Python</a></li>
-  <li><a href="#listes-python-accéder-à-un-élément" id="toc-listes-python-accéder-à-un-élément" class="nav-link" data-scroll-target="#listes-python-accéder-à-un-élément">Listes Python : accéder à un élément</a></li>
-  <li><a href="#listes-python-append-et-pop" id="toc-listes-python-append-et-pop" class="nav-link" data-scroll-target="#listes-python-append-et-pop">Listes Python : <code>append</code> et <code>pop</code></a></li>
-  <li><a href="#listes-python-insert-et-remove" id="toc-listes-python-insert-et-remove" class="nav-link" data-scroll-target="#listes-python-insert-et-remove">Listes Python : <code>insert</code> et <code>remove</code></a></li>
-  <li><a href="#listes-python-temps-de-parcours" id="toc-listes-python-temps-de-parcours" class="nav-link" data-scroll-target="#listes-python-temps-de-parcours">Listes Python : temps de parcours</a></li>
-  <li><a href="#dictionnaires-python" id="toc-dictionnaires-python" class="nav-link" data-scroll-target="#dictionnaires-python">Dictionnaires Python</a></li>
   <li><a href="#matrice-vs-listes-dadjacence-espace" id="toc-matrice-vs-listes-dadjacence-espace" class="nav-link" data-scroll-target="#matrice-vs-listes-dadjacence-espace">Matrice vs listes d’adjacence : espace</a></li>
   <li><a href="#matrice-vs-listes-dadjacence-temps" id="toc-matrice-vs-listes-dadjacence-temps" class="nav-link" data-scroll-target="#matrice-vs-listes-dadjacence-temps">Matrice vs listes d’adjacence : temps</a></li>
+  </ul></li>
+  <li><a href="#parcours-de-graphes-bfs" id="toc-parcours-de-graphes-bfs" class="nav-link" data-scroll-target="#parcours-de-graphes-bfs">Parcours de graphes (BFS)</a>
+  <ul class="collapse">
   <li><a href="#chemins-distance" id="toc-chemins-distance" class="nav-link" data-scroll-target="#chemins-distance">Chemins, distance</a></li>
   <li><a href="#exemple-graphe-non-dirigé" id="toc-exemple-graphe-non-dirigé" class="nav-link" data-scroll-target="#exemple-graphe-non-dirigé">Exemple : graphe non dirigé</a></li>
   <li><a href="#exemple-graphe-dirigé" id="toc-exemple-graphe-dirigé" class="nav-link" data-scroll-target="#exemple-graphe-dirigé">Exemple : graphe dirigé</a></li>
@@ -143,6 +146,7 @@ window.Quarto = {
   <li><a href="#bfs-code" id="toc-bfs-code" class="nav-link" data-scroll-target="#bfs-code">BFS : code</a></li>
   <li><a href="#bfs-parcours" id="toc-bfs-parcours" class="nav-link" data-scroll-target="#bfs-parcours">BFS : parcours</a></li>
   <li><a href="#bfs-ordre-de-parcours" id="toc-bfs-ordre-de-parcours" class="nav-link" data-scroll-target="#bfs-ordre-de-parcours">BFS : ordre de parcours</a></li>
+  </ul></li>
   </ul>
 </nav>
 </div>
@@ -404,6 +408,8 @@ document.addEventListener('DOMContentLoaded', function () {
 </header>
 
 
+<section id="algorithmes-de-graphes" class="level1">
+<h1>Algorithmes de graphes</h1>
 <section id="les-sept-ponts-de-königsberg" class="level2">
 <h2 class="anchored" data-anchor-id="les-sept-ponts-de-königsberg">Les sept ponts de Königsberg</h2>
 <div class="quarto-figure quarto-figure-center">
@@ -452,7 +458,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </figure>
 </div>
 <ul>
-<li>À partir de là, il y a plusieurs types de graphe.</li>
+<li>Il y a plusieurs types de graphe.</li>
 </ul>
 </section>
 <section id="graphe-dirigé" class="level2">
@@ -547,13 +553,12 @@ document.addEventListener('DOMContentLoaded', function () {
 <section id="exemple-dapplication-réseaux-sociaux" class="level2">
 <h2 class="anchored" data-anchor-id="exemple-dapplication-réseaux-sociaux">Exemple d’application : réseaux sociaux</h2>
 <ul>
-<li>On peut représenter les relations sur un réseau social comme MySpace par un graphe non dirigé :
+<li>On peut représenter les relations sur un réseau social comme X, Instagram ou TikTok par un graphe <strong>dirigé</strong> :
 <ul>
 <li>chaque personne est un sommet ;</li>
-<li>il existe une arête entre deux sommets si ces deux personnes sont amies ;</li>
-<li>le graphe est non dirigé puisque la relation d’amitié est symétrique.</li>
+<li>il existe une arête de la personne A à la personne B si A suit B.</li>
 </ul></li>
-<li>On s’intéresse entre autres à des questions du type «&nbsp;quels sont les amis d’amis de la personne A ?&nbsp;» ou bien «&nbsp;quelle est la distance entre les personnes A et B ?&nbsp;»</li>
+<li>On s’intéresse à des questions du type «&nbsp;parmi deux influenceurs, lequel est le plus populaire&nbsp;?&nbsp;» ou «&nbsp;quelle personne recommander à A&nbsp;?&nbsp;»</li>
 </ul>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -561,28 +566,47 @@ document.addEventListener('DOMContentLoaded', function () {
 </figure>
 </div>
 <ul>
-<li>Un réseau social où la relation de «&nbsp;suivi&nbsp;» est non symétrique, comme Twitter, Instagram ou TikTok, sera modélisé par un graphe dirigé.</li>
+<li>D’autres réseaux sociaux, comme Snapchat, Facebook (avant xxxx) ou MySpace, où la relation d’amitié est symétrique, seront modélisés par un graphe <strong>non dirigé</strong>.
+<ul>
+<li>Ce type de graphe peut aussi modéliser d’autres relations entre les gens, comme la relation d’être collègues.</li>
+<li>On pourra répondre à des questions du type «&nbsp;quels sont les amis d’amis de la personne A&nbsp;?&nbsp;» ou bien «&nbsp;quelle est la distance entre les personnes A et B&nbsp;?&nbsp;»</li>
+</ul></li>
 </ul>
 </section>
+<section id="taille-dun-graphe-du-point-de-vue-algorithmique" class="level2">
+<h2 class="anchored" data-anchor-id="taille-dun-graphe-du-point-de-vue-algorithmique">Taille d’un graphe du point de vue algorithmique</h2>
+<ul>
+<li>La taille d’un graphe a <strong>deux</strong> paramètres : <span class="math inline">\(n\)</span> <strong>sommets</strong> et <span class="math inline">\(m\)</span> <strong>arêtes</strong>.</li>
+<li>Pour un graphe simple (sans boucle ni arête multiple) : <span class="math inline">\(m \leq n(n-1)\)</span> s’il est dirigé, <span class="math inline">\(m \leq n(n-1)/2\)</span> s’il est non dirigé. Donc <span class="math inline">\(m = O(n^2)\)</span>.</li>
+<li>Un graphe «&nbsp;grandit&nbsp;» quand <span class="math inline">\(n\)</span> et/ou <span class="math inline">\(m\)</span> augmentent, pas forcément au même rythme. Dans beaucoup d’applications, <span class="math inline">\(m\)</span> reste bien plus petit que <span class="math inline">\(n^2\)</span> :
+<ul>
+<li><p>réseau routier : quelques routes par intersection, donc <span class="math inline">\(m\)</span> est de l’ordre de <span class="math inline">\(n\)</span> ;</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/lausanne2.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%"></p>
+</figure>
+</div></li>
+<li><p>réseau social : au plus quelques milliers d’abonnements par personne, pour <span class="math inline">\(n\)</span> en millions.</p></li>
+</ul></li>
+<li>On garde donc <span class="math inline">\(n\)</span> <strong>et</strong> <span class="math inline">\(m\)</span> dans les complexités : pour <span class="math inline">\(n = 10^6\)</span> et <span class="math inline">\(m \approx 3n\)</span>, <span class="math inline">\(n + m \approx 4 \cdot 10^6 \ll n^2 = 10^{12}\)</span>.</li>
+<li>La notation <span class="math inline">\(\Theta\)</span> s’adapte : <span class="math inline">\(T(n, m)\)</span> est <span class="math inline">\(\Theta(n+m)\)</span> s’il existe <span class="math inline">\(C_1, C_2, N &gt; 0\)</span> tels que <span class="math display">\[C_1 (n+m) \leq T(n,m) \leq C_2 (n+m) \quad \text{dès que } n &gt; N \text{ ou } m &gt; N.\]</span></li>
+</ul>
+</section>
+</section>
+<section id="représentation-en-mémoire" class="level1">
+<h1>Représentation en mémoire</h1>
 <section id="représentation-dun-graphe-en-mémoire" class="level2">
 <h2 class="anchored" data-anchor-id="représentation-dun-graphe-en-mémoire">Représentation d’un graphe en mémoire</h2>
 <ul>
 <li><p>Comment <strong>stocker un graphe en mémoire</strong> ?</p></li>
-<li><p>Le graphe est complètement décrit par l’ensemble de ses <strong>sommets</strong> et l’ensemble de ses <strong>arêtes</strong>. Comment représenter <strong>efficacement</strong> ces ensembles en mémoire ?</p></li>
-<li><p>Que veut dire <strong>efficacement</strong> ?</p>
-<ul>
-<li>Espace en <strong>mémoire</strong></li>
-<li><strong>Temps</strong> de parcours des opérations</li>
-</ul></li>
+<li><p>Le graphe est complètement décrit par ses <span class="math inline">\(n\)</span> <strong>sommets</strong> et ses <span class="math inline">\(m\)</span> <strong>arêtes</strong>. Comment les représenter <strong>efficacement</strong> en mémoire ?</p></li>
+<li><p>Que veut dire <strong>efficacement</strong> ? Peu d’<strong>espace</strong> en mémoire et un faible <strong>temps</strong> de parcours des opérations, en fonction de <span class="math inline">\(n\)</span> et de <span class="math inline">\(m\)</span>.</p></li>
 <li><p>Quelles sont les opérations qu’on veut pouvoir faire efficacement ?</p>
 <p>Cela dépendra de <strong>l’application</strong>. Est-il plus important de pouvoir…</p>
 <p>A. décider rapidement si deux sommets sont reliés par une arête ? B. parcourir efficacement les voisins d’un sommet donné ?</p></li>
 <li><p>Les deux manières les plus communes pour représenter un graphe en mémoire sont</p>
 <p>A. avec une <strong>matrice d’adjacence</strong> ; B. avec des <strong>listes d’adjacence</strong>.</p></li>
-<li><p>Dans ce qui suit, on va toujours considérer un graphe <span class="math inline">\(G\)</span> avec <span class="math inline">\(n\)</span> sommets <span class="math inline">\(0, 1, \ldots, n-1\)</span>, et <span class="math inline">\(m\)</span> arêtes.</p></li>
-<li><p>Si <span class="math inline">\(G\)</span> est dirigé, <span class="math inline">\(m\)</span> peut prendre n’importe quelle valeur entre <span class="math inline">\(0\)</span> et <span class="math inline">\(n(n-1)\)</span>.</p></li>
-<li><p>Si <span class="math inline">\(G\)</span> est non dirigé, <span class="math inline">\(m\)</span> peut prendre n’importe quelle valeur entre <span class="math inline">\(0\)</span> et <span class="math inline">\(n(n-1)/2\)</span>.</p></li>
-<li><p>On remarque qu’un graphe a donc toujours <span class="math inline">\(O(n^2)\)</span> arêtes.</p></li>
+<li><p>Dans ce qui suit, les <span class="math inline">\(n\)</span> sommets d’un graphe <span class="math inline">\(G\)</span> sont toujours numérotés <span class="math inline">\(0, 1, \ldots, n-1\)</span>.</p></li>
 </ul>
 </section>
 <section id="a.-matrice-dadjacence" class="level2">
@@ -645,141 +669,17 @@ document.addEventListener('DOMContentLoaded', function () {
 <li>de l’<strong>espace mémoire</strong> occupé par chaque représentation.</li>
 </ul></li>
 <li><p>Le coût des opérations dépend directement de la façon dont les <strong>listes</strong> et les <strong>dictionnaires</strong> sont implémentés en Python.</p></li>
-<li><p>On va donc d’abord étudier ces deux structures de données, avant de comparer les deux représentations.</p></li>
+<li><p>On compare maintenant les deux représentations, en espace puis en temps.</p></li>
 </ul>
-</section>
-<section id="listes-python" class="level2">
-<h2 class="anchored" data-anchor-id="listes-python">Listes Python</h2>
-<ul>
-<li>Rappel du Cours 7 (cf.&nbsp;<a href="https://hidden-shapes.com/ICS/2026-27-Cours7/notes.html#operations-de-liste">«&nbsp;Modèle de computation : opérations de listes&nbsp;»</a>) : une liste est stockée en mémoire comme un bloc contigu de <strong>références</strong> aux éléments de la liste.
-<ul>
-<li>Une référence est l’adresse en mémoire de l’élément auquel elle se réfère.</li>
-</ul></li>
-<li>Chaque référence occupe <strong>un bloc de taille constante</strong> en mémoire.</li>
-</ul>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="media/list.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></p>
-</figure>
-</div>
-</section>
-<section id="listes-python-accéder-à-un-élément" class="level2">
-<h2 class="anchored" data-anchor-id="listes-python-accéder-à-un-élément">Listes Python : accéder à un élément</h2>
-<ul>
-<li>Pour accéder à un élément <code>L[i]</code>, il faut :
-<ul>
-<li><strong>calculer</strong> l’adresse de la référence à l’objet correspondant ;</li>
-<li>accéder à l’élément en mémoire.</li>
-</ul></li>
-<li>Ces opérations se font en <strong>temps constant</strong>. On peut donc accéder à un élément <code>L[i]</code> (pour le lire ou le modifier) en temps <span class="math inline">\(\Theta(1)\)</span>.</li>
-</ul>
-</section>
-<section id="listes-python-append-et-pop" class="level2">
-<h2 class="anchored" data-anchor-id="listes-python-append-et-pop">Listes Python : <code>append</code> et <code>pop</code></h2>
-<ul>
-<li>Pour effectuer une opération <code>L.append()</code>, il faut :
-<ul>
-<li>modifier la longueur de la liste ;</li>
-<li>insérer une référence à un nouvel objet <strong>en fin de liste</strong>.</li>
-</ul></li>
-<li>On peut donc considérer que ces deux opérations se font <strong>en temps constant</strong><a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>, et donc qu’on peut effectuer une opération <code>L.append()</code> en temps <span class="math inline">\(\Theta(1)\)</span>.</li>
-<li>De même, on peut effectuer une opération <code>L.pop()</code> <strong>en temps constant</strong>.</li>
-</ul>
-</section>
-<section id="listes-python-insert-et-remove" class="level2">
-<h2 class="anchored" data-anchor-id="listes-python-insert-et-remove">Listes Python : <code>insert</code> et <code>remove</code></h2>
-<ul>
-<li>Pour insérer un élément à l’index <code>i</code> avec <code>L.insert(i, x)</code>, il faut <strong>décaler</strong> vers la «&nbsp;droite&nbsp;» tous les éléments à partir de l’indice <code>i</code>.</li>
-<li>De même, pour enlever un élément avec <code>L.remove(x)</code>, <code>L.pop(i)</code> ou <code>del</code>, il faut <strong>décaler</strong> vers la «&nbsp;gauche&nbsp;» tous les éléments suivants.</li>
-<li>Ceci est nécessaire afin de maintenir la propriété de l’accès en temps constant.</li>
-<li>Pour une liste de taille <span class="math inline">\(n\)</span>, les opérations d’insertion ou de suppression à un index arbitraire prennent donc un temps <strong><span class="math inline">\(\Theta(n)\)</span></strong> au pire des cas.</li>
-</ul>
-</section>
-<section id="listes-python-temps-de-parcours" class="level2">
-<h2 class="anchored" data-anchor-id="listes-python-temps-de-parcours">Listes Python : temps de parcours</h2>
-<p>Soit <code>L</code> une liste de taille <span class="math inline">\(n\)</span>.</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Opération</th>
-<th>Temps de parcours moyen</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>lecture/écriture <code>L[i]</code></td>
-<td><span class="math inline">\(\Theta(1)\)</span></td>
-</tr>
-<tr class="even">
-<td><code>L.append(x)</code></td>
-<td><span class="math inline">\(\Theta(1)\)</span></td>
-</tr>
-<tr class="odd">
-<td><code>L.pop()</code></td>
-<td><span class="math inline">\(\Theta(1)\)</span></td>
-</tr>
-<tr class="even">
-<td><code>L.insert(i,x)</code></td>
-<td><span class="math inline">\(\Theta(n)\)</span></td>
-</tr>
-<tr class="odd">
-<td><code>L.pop(i)</code></td>
-<td><span class="math inline">\(\Theta(n)\)</span></td>
-</tr>
-<tr class="even">
-<td><code>L.remove(x)</code></td>
-<td><span class="math inline">\(\Theta(n)\)</span></td>
-</tr>
-<tr class="odd">
-<td><code>del L[i:j:k]</code></td>
-<td><span class="math inline">\(\Theta(n)\)</span></td>
-</tr>
-</tbody>
-</table>
-<p><span style="font-size:0.8em;">Source : <a href="https://wiki.python.org/moin/TimeComplexity">wiki.python.org/moin/TimeComplexity</a></span></p>
-</section>
-<section id="dictionnaires-python" class="level2">
-<h2 class="anchored" data-anchor-id="dictionnaires-python">Dictionnaires Python</h2>
-<ul>
-<li>Contrairement aux listes, les dictionnaires permettent la lecture, l’insertion et la suppression d’une clé arbitraire en <strong>temps moyen</strong> <span class="math inline">\(\Theta(1)\)</span>, grâce à l’utilisation de <strong>fonctions de hachage</strong> (qui dépassent le cadre de ce cours).</li>
-</ul>
-<p>Soit <code>D</code> un dictionnaire de taille <span class="math inline">\(n\)</span> (contenant <span class="math inline">\(n\)</span> paires clé-valeur).</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 67%">
-<col style="width: 32%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Opération</th>
-<th>Temps de parcours moyen</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>lecture <code>D[key]</code>, <code>D.get(key)</code></td>
-<td><span class="math inline">\(\Theta(1)\)</span></td>
-</tr>
-<tr class="even">
-<td>insertion/écriture <code>D[key] = val</code></td>
-<td><span class="math inline">\(\Theta(1)\)</span></td>
-</tr>
-<tr class="odd">
-<td>suppression <code>D.pop(key)</code>, <code>del D[key]</code></td>
-<td><span class="math inline">\(\Theta(1)\)</span></td>
-</tr>
-</tbody>
-</table>
 </section>
 <section id="matrice-vs-listes-dadjacence-espace" class="level2">
 <h2 class="anchored" data-anchor-id="matrice-vs-listes-dadjacence-espace">Matrice vs listes d’adjacence : espace</h2>
 <ul>
-<li>La matrice d’adjacence prend un espace <strong><span class="math inline">\(\Theta(n^2)\)</span></strong> en mémoire <strong>indépendamment</strong> du nombre d’arêtes dans le graphe.</li>
+<li>La matrice d’adjacence prend un espace <strong><span class="math inline">\(\Theta(n^2)\)</span></strong>, <strong>indépendamment</strong> du nombre d’arêtes.</li>
 <li>Les listes d’adjacence prennent un espace <strong><span class="math inline">\(\Theta(n+m)\)</span></strong> en mémoire :
 <ul>
 <li>le dictionnaire contient <span class="math inline">\(n\)</span> éléments ;</li>
-<li>soit <span class="math inline">\((u,v)\)</span> une arête de <span class="math inline">\(G\)</span>. Si <span class="math inline">\(G\)</span> est dirigé, <span class="math inline">\(v\)</span> apparaît dans la liste de <span class="math inline">\(u\)</span> ; s’il est non dirigé, <span class="math inline">\(v\)</span> apparaît dans la liste de <span class="math inline">\(u\)</span> et <span class="math inline">\(u\)</span> dans la liste de <span class="math inline">\(v\)</span>. Chaque arête contribue donc <span class="math inline">\(1\)</span> (si <span class="math inline">\(G\)</span> est dirigé) ou <span class="math inline">\(2\)</span> (si <span class="math inline">\(G\)</span> est non dirigé) à la taille totale des listes ;</li>
-<li>la taille totale de toutes les listes est donc <span class="math inline">\(m\)</span> (<span class="math inline">\(G\)</span> dirigé) ou <span class="math inline">\(2m\)</span> (<span class="math inline">\(G\)</span> non dirigé).</li>
+<li>chaque arête <span class="math inline">\((u,v)\)</span> apparaît dans la liste de <span class="math inline">\(u\)</span> si <span class="math inline">\(G\)</span> est dirigé, dans celles de <span class="math inline">\(u\)</span> et de <span class="math inline">\(v\)</span> s’il est non dirigé : la taille totale des listes est donc <span class="math inline">\(m\)</span> ou <span class="math inline">\(2m\)</span>.</li>
 </ul></li>
 </ul>
 <div class="quarto-figure quarto-figure-center">
@@ -788,32 +688,30 @@ document.addEventListener('DOMContentLoaded', function () {
 </figure>
 </div>
 <ul>
-<li>Par exemple :
-<ul>
-<li>si <span class="math inline">\(m = \Theta(n)\)</span>, alors une représentation par listes d’adjacence prend un espace <strong><span class="math inline">\(\Theta(n)\)</span></strong> ;</li>
-<li>si <span class="math inline">\(m = \Theta(n\log n)\)</span>, alors cette représentation prend un espace <strong><span class="math inline">\(\Theta(n\log n)\)</span></strong> ;</li>
-<li>si <span class="math inline">\(m = \Theta(n^2)\)</span>, alors cette représentation prend un espace <strong><span class="math inline">\(\Theta(n^2)\)</span></strong>.</li>
-</ul></li>
-<li>Sauf si le graphe a «&nbsp;beaucoup&nbsp;» d’arêtes (<span class="math inline">\(m = \Theta(n^2)\)</span>), la matrice d’adjacence occupe beaucoup plus de place en mémoire que les listes d’adjacence.</li>
+<li>Ainsi, l’espace des listes d’adjacence suit le nombre d’arêtes : <strong><span class="math inline">\(\Theta(n)\)</span></strong> si <span class="math inline">\(m = \Theta(n)\)</span>, <strong><span class="math inline">\(\Theta(n\log n)\)</span></strong> si <span class="math inline">\(m = \Theta(n\log n)\)</span>, <strong><span class="math inline">\(\Theta(n^2)\)</span></strong> si <span class="math inline">\(m = \Theta(n^2)\)</span>.</li>
+<li>Sauf si le graphe a «&nbsp;beaucoup&nbsp;» d’arêtes (quand <span class="math inline">\(m = \Theta(n^2)\)</span>), la matrice d’adjacence occupe beaucoup plus de place en mémoire que les listes d’adjacence.</li>
 </ul>
 </section>
 <section id="matrice-vs-listes-dadjacence-temps" class="level2">
 <h2 class="anchored" data-anchor-id="matrice-vs-listes-dadjacence-temps">Matrice vs listes d’adjacence : temps</h2>
 <ul>
-<li>Selon les opérations qu’on veut effectuer, il vaudra mieux adopter une représentation par matrice d’adjacence ou par listes d’adjacence.</li>
-<li><strong>Déterminer s’il existe une arête entre deux sommets :</strong>
+<li>Selon les opérations qu’on veut effectuer, il vaudra mieux adopter l’une ou l’autre des deux représentations.</li>
+<li><strong>Déterminer s’il existe une arête <span class="math inline">\((u,v)\)</span> :</strong>
 <ul>
-<li>se fait en <strong>temps constant</strong> dans une représentation par matrice (il suffit de lire <code>G[u][v]</code>) ;</li>
-<li>se fait en temps <strong><span class="math inline">\(\Theta(n)\)</span></strong> au pire des cas dans une représentation par listes d’adjacence (il faut parcourir toute la liste des voisins de <span class="math inline">\(u\)</span>).</li>
+<li>matrice d’adjacence : <strong>temps constant</strong> (il suffit de lire <code>G[u][v]</code>) ;</li>
+<li>listes d’adjacence : temps <strong><span class="math inline">\(\Theta(n)\)</span></strong> au pire des cas (il faut parcourir la liste des voisins de <span class="math inline">\(u\)</span>).</li>
 </ul></li>
 <li><strong>Parcourir les voisins d’un sommet <span class="math inline">\(u\)</span> :</strong>
 <ul>
-<li>se fait en temps <strong><span class="math inline">\(\Theta(n)\)</span></strong> dans une représentation par matrice (il faut parcourir toute la ligne <code>G[u]</code>) ;</li>
-<li>se fait en temps <strong>proportionnel au nombre de voisins de <span class="math inline">\(u\)</span></strong> dans une représentation par listes d’adjacence (<span class="math inline">\(\Theta(n)\)</span> au pire des cas, mais souvent moins…).</li>
+<li>matrice d’adjacence : temps <strong><span class="math inline">\(\Theta(n)\)</span></strong> (il faut parcourir toute la ligne <code>G[u]</code>) ;</li>
+<li>listes d’adjacence : temps <strong>proportionnel au nombre de voisins de <span class="math inline">\(u\)</span></strong> (<span class="math inline">\(\Theta(n)\)</span> au pire des cas, mais souvent beaucoup moins).</li>
 </ul></li>
-<li>Comme nous nous intéressons principalement à des algorithmes qui parcourent un graphe, à partir de maintenant tous nos graphes seront implémentés sous forme de <strong>listes d’adjacence</strong>.</li>
+<li>Comme nous nous intéressons principalement à des algorithmes qui <strong>parcourent</strong> un graphe, à partir de maintenant tous nos graphes seront représentés par des <strong>listes d’adjacence</strong>.</li>
 </ul>
 </section>
+</section>
+<section id="parcours-de-graphes-bfs" class="level1">
+<h1>Parcours de graphes (BFS)</h1>
 <section id="chemins-distance" class="level2">
 <h2 class="anchored" data-anchor-id="chemins-distance">Chemins, distance</h2>
 <p>Soit un graphe <span class="math inline">\(G\)</span> et deux sommets <span class="math inline">\(u\)</span> et <span class="math inline">\(v\)</span>.</p>
@@ -954,7 +852,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </section>
 <section id="bfs-code" class="level2">
 <h2 class="anchored" data-anchor-id="bfs-code">BFS : code</h2>
-<div id="c773603e" class="cell" data-execution_count="1">
+<div id="c0f1d094" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> BFS(G, s):</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    a_parcourir <span class="op">=</span> [s]</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    vu <span class="op">=</span> {u: <span class="va">False</span> <span class="cf">for</span> u <span class="kw">in</span> G}</span>
@@ -1141,14 +1039,9 @@ document.addEventListener('DOMContentLoaded', function () {
 <li><p>Les deux respectent bien la règle : distance 0, avant distance 1, avant distance 2.</p></li>
 </ul>
 </section>
+</section>
 
-
-<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
-
-<ol>
-<li id="fn1"><p>En fait, elles se font en temps <strong>moyen</strong> constant.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-</ol>
-</section></div></main>
+</main>
 <!-- /main column -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {

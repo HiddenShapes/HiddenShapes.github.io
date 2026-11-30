@@ -66,8 +66,10 @@
     padding-bottom: 0.4em;
 }
 
+/* 1.4em : même taille que le titre d'une slide {.smaller} (2em d'une section à 0.7em),
+   pour qu'un titre ne change pas de taille d'une slide à l'autre */
 .reveal section h2 {
-    font-size: 1.5em !important;
+    font-size: 1.4em !important;
     margin-bottom: 30px;
     margin-top: 0px;
     text-align: center !important;
@@ -88,6 +90,8 @@
     display: block !important; 
     margin-left: auto !important;
     margin-right: auto !important;
+    /* sur un div ::: {.img-center}, centre l'image qu'il contient */
+    text-align: center;
 }
 
 .reveal section .sourceCode * {
@@ -1033,3 +1037,17 @@ html.ics-light .reveal .gold-letter { color: #a35b00; }
 /* notes de bas de slide (Listes Python : append et pop) : lisibles aussi sur fond clair */
 html.ics-light .reveal .aside-footnotes,
 html.ics-light .reveal .aside-footnotes li { color: #444; }
+
+/* Une image seule dans son paragraphe est centrée dans sa colonne (ou dans la
+   diapo) au lieu d'être collée à gauche. Les images en position:absolute
+   gardent la place que leur donnent top/left/right. */
+.reveal .slides p:has(> img:only-child) { text-align: center; }
+
+/* Titre trop long d'un cheveu pour une ligne (Taille d'un graphe du point de vue
+   algorithmique) : même taille que les autres titres, mais il peut déborder un peu
+   dans la marge de part et d'autre de la diapo au lieu de passer à la ligne. */
+.reveal section.titre-large h2 {
+    margin-left: -50px;
+    margin-right: -50px;
+    white-space: nowrap;
+}
