@@ -545,15 +545,24 @@ Introduction
 </section>
 <section id="graphe-simple-vs-multigraphe" class="slide level2">
 <h2>Graphe simple vs multigraphe</h2>
+<div class="columns" style="display:flex; align-items:center;">
+<div class="column" style="width:72%;">
 <ul>
 <li>Le graphe obtenu dans la modélisation du problème des ponts de Königsberg est en fait un <strong>multigraphe</strong>. Un multigraphe (dirigé ou non)
 <ul>
 <li>permet à plusieurs arêtes de relier la même paire de sommets <span class="math inline">\((u,v)\)</span> ;</li>
 <li>permet à une arête d’avoir la forme <span class="math inline">\((u,u)\)</span>, c’est-à-dire de relier un sommet à lui-même.</li>
 </ul></li>
+</ul>
+</div><div class="column" style="width:28%;">
+<p><img data-src="media/konigsberg_graphe.png" class="invert-colors" style="width:100.0%"></p>
+</div></div>
+<div class="fragment">
+<ul>
 <li>Un <strong>graphe simple</strong> ne permet ni les arêtes «&nbsp;parallèles&nbsp;», ni les arêtes qui relient un sommet à lui-même.</li>
 <li>Sauf si spécifié autrement, on considérera toujours des graphes simples.</li>
 </ul>
+</div>
 </section>
 <section id="graphe-simple-vs-multigraphe-1" class="slide level2 unlisted">
 <h2>Graphe simple vs multigraphe</h2>
@@ -582,42 +591,43 @@ Introduction
 </section>
 <section id="exemple-dapplication-réseaux-sociaux" class="slide level2 smaller">
 <h2>Exemple d’application : réseaux sociaux</h2>
-<div class="columns">
-<div class="column" style="width:72%;">
+<div style="margin-top:-12px;">
 <ul>
-<li>On peut représenter les relations sur un réseau social comme X, Instagram, TikTok ou Snapchat par un graphe <strong>dirigé</strong> :
+<li>On peut représenter les relations sur un réseau social comme X, Instagram ou TikTok par un graphe <strong>dirigé</strong> :
 <ul>
 <li>chaque personne est un sommet ;</li>
 <li>il existe une arête de la personne A à la personne B si A suit B.</li>
 </ul></li>
 <li>On s’intéresse à des questions du type «&nbsp;parmi deux influenceurs, lequel est le plus populaire&nbsp;?&nbsp;» ou «&nbsp;quelle personne recommander à A&nbsp;?&nbsp;»</li>
 </ul>
-</div><div class="column" style="width:28%;">
-<p><img data-src="media/network.png" class="invert-colors" style="width:100.0%"></p>
-</div></div>
-<div style="margin-top:-30px;">
+</div>
+<div class="fragment">
+<div class="columns" style="display:flex; align-items:center; margin-top:-20px;">
+<div class="column" style="width:76%;">
 <ul>
-<li>D’autres réseaux sociaux, comme Facebook (avant 2011) ou MySpace, où la relation d’amitié est symétrique, seront modélisés par un graphe <strong>non dirigé</strong>.
+<li>D’autres réseaux sociaux, comme Snapchat, Facebook (avant 2011) ou MySpace, où la relation d’amitié est symétrique, seront modélisés par un graphe <strong>non dirigé</strong>.
 <ul>
 <li>Ce type de graphe peut aussi modéliser d’autres relations entre les gens, comme la relation d’être collègues.</li>
 <li>On pourra répondre à des questions du type «&nbsp;quels sont les amis d’amis de la personne A&nbsp;?&nbsp;» ou bien «&nbsp;quelle est la distance entre les personnes A et B&nbsp;?&nbsp;»</li>
 </ul></li>
 </ul>
+</div><div class="column" style="width:24%;">
+<p><img data-src="media/network.png" class="invert-colors" style="width:118%; max-width:none; margin:-25px 0;"></p>
+</div></div>
 </div>
 </section>
 <section id="taille-dun-graphe-du-point-de-vue-algorithmique" class="slide level2 smaller titre-large">
 <h2>Taille d’un graphe du point de vue algorithmique</h2>
-<div class="columns" style="display:flex; align-items:center; margin-top:-16px;">
-<div class="column" style="width:67%;">
+<div style="margin-top:-16px;">
 <ul>
 <li>La taille d’un graphe a <strong>deux</strong> paramètres : <span class="math inline">\(n\)</span> <strong>sommets</strong> et <span class="math inline">\(m\)</span> <strong>arêtes</strong>.</li>
 <li>Pour un graphe simple (sans boucle ni arête multiple) : <span class="math inline">\(m \leq n(n-1)\)</span> s’il est dirigé, <span class="math inline">\(m \leq n(n-1)/2\)</span> s’il est non dirigé.</li>
-<li>Pour un graphe non trivial (où chaque sommet est relié à au moins un autre), on a aussi <span class="math inline">\(m \geq n / 2\)</span>. Donc, à un facteur constant près, <span class="math inline">\(m\)</span> peut être n’importe quoi entre <span class="math inline">\(n\)</span> et <span class="math inline">\(n^2\)</span>.</li>
+<li>Pour un graphe non trivial (où chaque sommet est relié à au moins un autre), on a aussi <span class="math inline">\(m \geq n / 2\)</span>.</li>
 </ul>
-</div><div class="column" style="width:33%;">
-<p><img data-src="media/lausanne2.png" class="invert-colors" style="width:100.0%"></p>
-</div></div>
+</div>
 <div class="fragment">
+<div class="columns" style="display:flex; align-items:center; margin-top:-20px;">
+<div class="column" style="width:62%;">
 <ul>
 <li>Un graphe «&nbsp;grandit&nbsp;» quand <span class="math inline">\(n\)</span> et/ou <span class="math inline">\(m\)</span> augmentent, pas forcément au même rythme. Dans beaucoup d’applications, <span class="math inline">\(m\)</span> reste bien plus petit que <span class="math inline">\(n^2\)</span> :
 <ul>
@@ -625,24 +635,32 @@ Introduction
 <li>réseau social : au plus quelques milliers d’abonnements par personne, pour <span class="math inline">\(n\)</span> en millions.</li>
 </ul></li>
 </ul>
+</div><div class="column" style="width:38%;">
+<p><img data-src="media/lausanne2.png" class="invert-colors" style="width:100.0%"></p>
+</div></div>
 </div>
 </section>
 <section id="taille-dun-graphe-du-point-de-vue-algorithmique-1" class="slide level2 smaller titre-large unlisted">
 <h2>Taille d’un graphe du point de vue algorithmique</h2>
 <ul>
-<li>On garde donc <span class="math inline">\(n\)</span> <strong>et</strong> <span class="math inline">\(m\)</span> dans les complexités, et la notation <span class="math inline">\(\Theta\)</span> s’adapte : <span class="math inline">\(T(n, m)\)</span> est <span class="math inline">\(\Theta(n+m)\)</span> s’il existe <span class="math inline">\(C_1, C_2, N &gt; 0\)</span> tels que <span class="math display">\[C_1 (n+m) \leq T(n,m) \leq C_2 (n+m) \quad \text{dès que } n &gt; N \text{ ou } m &gt; N.\]</span></li>
+<li>Comme <span class="math inline">\(n / 2 \leq m \leq n^2\)</span>, si on voit <span class="math inline">\(m\)</span> comme une fonction de <span class="math inline">\(n\)</span>, il aura une <strong>complexité</strong> entre <span class="math inline">\(\Theta(n)\)</span> et <span class="math inline">\(\Theta(n^2)\)</span>. <strong>Mais on ne sait pas laquelle&nbsp;!</strong></li>
 </ul>
 <div class="fragment">
 <ul>
-<li>Selon les applications et la manière dont le graphe est construit, <span class="math inline">\(m\)</span> sera souvent une fonction de <span class="math inline">\(n\)</span> (<span class="math inline">\(m = \Theta(n)\)</span>, <span class="math inline">\(\Theta(n \log n)\)</span> ou <span class="math inline">\(\Theta(n^2)\)</span>, par exemple). On se ramène alors à la notation <span class="math inline">\(\Theta\)</span> avec une seule variable <span class="math inline">\(n\)</span>.</li>
+<li>On garde donc <span class="math inline">\(n\)</span> <strong>et</strong> <span class="math inline">\(m\)</span> dans les complexités, et la notation <span class="math inline">\(\Theta\)</span> s’adapte : <span class="math inline">\(T(n, m)\)</span> est <span class="math inline">\(\Theta(f(n,m))\)</span> s’il existe <span class="math inline">\(C_1, C_2, N &gt; 0\)</span> tels que <span class="math display">\[C_1 \, f(n,m) \leq T(n,m) \leq C_2 \, f(n,m) \quad \text{dès que } n &gt; N \text{ ou } m &gt; N.\]</span></li>
 </ul>
 </div>
 <div class="fragment">
 <ul>
-<li>Exemple : un algorithme dont le temps de parcours est <span class="math inline">\(T(n, m) = \Theta(n \cdot m)\)</span>.
+<li>Dans certaines applications, on connaîtra peut-être la croissance de <span class="math inline">\(m\)</span> en fonction de <span class="math inline">\(n\)</span> (ou même vice versa). On pourra alors se ramener à la notation <span class="math inline">\(\Theta\)</span> avec une seule variable.</li>
+</ul>
+</div>
+<div class="fragment">
 <ul>
-<li>Sur une famille de graphes où <span class="math inline">\(m = \Theta(n)\)</span> (comme les réseaux routiers), le temps de parcours est <span class="math inline">\(\Theta(n \cdot n) = \Theta(n^2)\)</span>.</li>
-<li>Sur une famille de graphes où <span class="math inline">\(m = \Theta(n^2)\)</span> (par exemple, quand chaque sommet est relié à tous les autres), le temps de parcours est <span class="math inline">\(\Theta(n \cdot n^2) = \Theta(n^3)\)</span>.</li>
+<li>Exemple : un algorithme dont le temps de parcours <span class="math inline">\(T(n, m)\)</span> est <span class="math inline">\(\Theta(n \cdot m)\)</span>.
+<ul>
+<li>Sur une famille de graphes où <span class="math inline">\(m\)</span> a complexité <span class="math inline">\(\Theta(n)\)</span> (comme les réseaux routiers), le temps de parcours est <strong><span class="math inline">\(\Theta(n \cdot n) = \Theta(n^2)\)</span></strong>.</li>
+<li>Sur une famille de graphes où <span class="math inline">\(m\)</span> a complexité <span class="math inline">\(\Theta(n^2)\)</span> (par exemple, quand chaque sommet est relié à tous les autres), le temps de parcours est <strong><span class="math inline">\(\Theta(n \cdot n^2) = \Theta(n^3)\)</span></strong>.</li>
 </ul></li>
 </ul>
 </div>
@@ -796,8 +814,8 @@ On pourrait aussi utiliser une liste où l’élément <code>i</code> est la lis
 </div>
 <div class="fragment">
 <ul>
-<li>Ainsi, l’espace des listes d’adjacence suit le nombre d’arêtes : <strong><span class="math inline">\(\Theta(n)\)</span></strong> si <span class="math inline">\(m = \Theta(n)\)</span>, <strong><span class="math inline">\(\Theta(n\log n)\)</span></strong> si <span class="math inline">\(m = \Theta(n\log n)\)</span>, <strong><span class="math inline">\(\Theta(n^2)\)</span></strong> si <span class="math inline">\(m = \Theta(n^2)\)</span>.</li>
-<li>Sauf si le graphe a «&nbsp;beaucoup&nbsp;» d’arêtes (quand <span class="math inline">\(m = \Theta(n^2)\)</span>), la matrice d’adjacence occupe beaucoup plus de place en mémoire que les listes d’adjacence.</li>
+<li>Ainsi, l’espace des listes d’adjacence suit le nombre d’arêtes : <strong><span class="math inline">\(\Theta(n)\)</span></strong> si <span class="math inline">\(m\)</span> est <span class="math inline">\(\Theta(n)\)</span>, <strong><span class="math inline">\(\Theta(n\log n)\)</span></strong> si <span class="math inline">\(m\)</span> est <span class="math inline">\(\Theta(n\log n)\)</span>, <strong><span class="math inline">\(\Theta(n^2)\)</span></strong> si <span class="math inline">\(m\)</span> est <span class="math inline">\(\Theta(n^2)\)</span>.</li>
+<li>Sauf si le graphe a «&nbsp;beaucoup&nbsp;» d’arêtes (quand <span class="math inline">\(m\)</span> est <span class="math inline">\(\Theta(n^2)\)</span>), la matrice d’adjacence occupe beaucoup plus de place en mémoire que les listes d’adjacence.</li>
 </ul>
 </div>
 </section>
@@ -837,10 +855,22 @@ Parcours de graphes (BFS)
 <p>Soit un graphe <span class="math inline">\(G\)</span> et deux sommets <span class="math inline">\(u\)</span> et <span class="math inline">\(v\)</span>.</p>
 <ul>
 <li>Un <strong>chemin de longueur <span class="math inline">\(\ell\)</span></strong> entre <span class="math inline">\(u\)</span> et <span class="math inline">\(v\)</span> est une suite de sommets <span class="math inline">\(u_0, u_1, \ldots, u_\ell,\ \ell \geq 0\)</span> tous distincts, avec <span class="math inline">\(u_0 = u\)</span> et <span class="math inline">\(u_\ell = v\)</span>, tels que <span class="math inline">\(u_i\)</span> et <span class="math inline">\(u_{i+1}\)</span> sont liés par une arête pour tout <span class="math inline">\(0 \leq i \leq \ell - 1\)</span>.</li>
+</ul>
+<div class="fragment">
+<ul>
 <li>Un <strong>plus court chemin</strong> entre <span class="math inline">\(u\)</span> et <span class="math inline">\(v\)</span> est un chemin entre <span class="math inline">\(u\)</span> et <span class="math inline">\(v\)</span> de longueur minimale.</li>
+</ul>
+</div>
+<div class="fragment">
+<ul>
 <li>La <strong>distance</strong> entre <span class="math inline">\(u\)</span> et <span class="math inline">\(v\)</span> est la longueur d’un plus court chemin entre <span class="math inline">\(u\)</span> et <span class="math inline">\(v\)</span>.</li>
+</ul>
+</div>
+<div class="fragment">
+<ul>
 <li>S’il existe un chemin entre <span class="math inline">\(u\)</span> et <span class="math inline">\(v\)</span>, on dit que <span class="math inline">\(v\)</span> est <strong>atteignable</strong> depuis <span class="math inline">\(u\)</span>.</li>
 </ul>
+</div>
 </section>
 <section id="exemple-graphe-non-dirigé" class="slide level2">
 <h2>Exemple : graphe non dirigé</h2>
@@ -882,11 +912,16 @@ Parcours de graphes (BFS)
 <section id="parcourir-des-graphes" class="slide level2">
 <h2>Parcourir des graphes</h2>
 <ul>
-<li>Étant donné un graphe <span class="math inline">\(G\)</span> et un sommet <span class="math inline">\(s\)</span> de <span class="math inline">\(G\)</span> (la «&nbsp;source&nbsp;»), un <strong>algorithme de parcours</strong> permet d’<strong>explorer</strong> (ou de visiter), à partir de <span class="math inline">\(s\)</span>, tous les sommets de <span class="math inline">\(G\)</span> qui sont atteignables depuis <span class="math inline">\(s\)</span>.</li>
+<li><p>Étant donné un graphe <span class="math inline">\(G\)</span> et un sommet <span class="math inline">\(s\)</span> de <span class="math inline">\(G\)</span> (la «&nbsp;source&nbsp;»), un <strong>algorithme de parcours</strong> permet d’<strong>explorer</strong> (ou de visiter), à partir de <span class="math inline">\(s\)</span>, tous les sommets de <span class="math inline">\(G\)</span> qui sont atteignables depuis <span class="math inline">\(s\)</span>.</p></li>
+<li><p>Chaque sommet visité doit être visité <strong>exactement une fois</strong>.</p></li>
+</ul>
+<div class="fragment">
+<ul>
 <li>Un grand nombre d’algorithmes de graphes sont basés sur des algorithmes de parcours.</li>
 <li>Pour l’instant, on va simplement afficher les sommets du graphe dans l’ordre dans lequel ils sont parcourus.</li>
 <li>Les algorithmes de parcours de graphe tombent en général dans deux catégories : le <strong>parcours en largeur</strong> et le <strong>parcours en profondeur</strong>.</li>
 </ul>
+</div>
 </section>
 <section id="parcours-en-largeur-bfs" class="slide level2">
 <h2>Parcours en largeur (BFS)</h2>
@@ -913,11 +948,15 @@ Parcours de graphes (BFS)
 </div>
 <ul>
 <li>L’algorithme maintient un ensemble de sommets à parcourir (une liste «&nbsp;<strong>à faire</strong>&nbsp;») et choisit dans cet ensemble un prochain sommet à parcourir à chaque étape.</li>
+</ul>
+<div class="fragment">
+<ul>
 <li>Le choix de la structure de données pour cet ensemble de sommets (la liste «&nbsp;<strong>à faire</strong>&nbsp;») est important pour l’efficacité de l’algorithme.</li>
 <li>On présente aujourd’hui une version de BFS qui fonctionne correctement <strong>mais qui n’a pas un temps de parcours optimal</strong>.</li>
 </ul>
+</div>
 </section>
-<section id="bfs-code" class="slide level2 smaller">
+<section id="bfs-code" class="slide level2">
 <h2>BFS : code</h2>
 <div class="sourceCode" id="cb1" style="font-size:24px;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> BFS(G, s):</span>
 <span id="cb1-2"><a href="" aria-hidden="true" tabindex="-1"></a>    a_parcourir <span class="op">=</span> [s]</span>
