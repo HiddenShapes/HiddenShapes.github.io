@@ -611,8 +611,8 @@ Introduction
 <div class="column" style="width:67%;">
 <ul>
 <li>La taille d’un graphe a <strong>deux</strong> paramètres : <span class="math inline">\(n\)</span> <strong>sommets</strong> et <span class="math inline">\(m\)</span> <strong>arêtes</strong>.</li>
-<li>Pour un graphe simple (sans boucle ni arête multiple) : <span class="math inline">\(m \leq n(n-1)\)</span> s’il est dirigé, <span class="math inline">\(m \leq n(n-1)/2\)</span> s’il est non dirigé. Donc <span class="math inline">\(m = O(n^2)\)</span>.</li>
-<li>Pour un graphe non trivial (où chaque sommet est relié à au moins un autre), on a aussi <span class="math inline">\(m = \Omega(n)\)</span>. Donc <span class="math inline">\(m\)</span> peut être n’importe quoi entre <span class="math inline">\(n\)</span> et <span class="math inline">\(n^2\)</span>.</li>
+<li>Pour un graphe simple (sans boucle ni arête multiple) : <span class="math inline">\(m \leq n(n-1)\)</span> s’il est dirigé, <span class="math inline">\(m \leq n(n-1)/2\)</span> s’il est non dirigé.</li>
+<li>Pour un graphe non trivial (où chaque sommet est relié à au moins un autre), on a aussi <span class="math inline">\(m \geq n / 2\)</span>. Donc, à un facteur constant près, <span class="math inline">\(m\)</span> peut être n’importe quoi entre <span class="math inline">\(n\)</span> et <span class="math inline">\(n^2\)</span>.</li>
 </ul>
 </div><div class="column" style="width:33%;">
 <p><img data-src="media/lausanne2.png" class="invert-colors" style="width:100.0%"></p>
@@ -635,6 +635,15 @@ Introduction
 <div class="fragment">
 <ul>
 <li>Selon les applications et la manière dont le graphe est construit, <span class="math inline">\(m\)</span> sera souvent une fonction de <span class="math inline">\(n\)</span> (<span class="math inline">\(m = \Theta(n)\)</span>, <span class="math inline">\(\Theta(n \log n)\)</span> ou <span class="math inline">\(\Theta(n^2)\)</span>, par exemple). On se ramène alors à la notation <span class="math inline">\(\Theta\)</span> avec une seule variable <span class="math inline">\(n\)</span>.</li>
+</ul>
+</div>
+<div class="fragment">
+<ul>
+<li>Exemple : un algorithme dont le temps de parcours est <span class="math inline">\(T(n, m) = \Theta(n \cdot m)\)</span>.
+<ul>
+<li>Sur une famille de graphes où <span class="math inline">\(m = \Theta(n)\)</span> (comme les réseaux routiers), le temps de parcours est <span class="math inline">\(\Theta(n \cdot n) = \Theta(n^2)\)</span>.</li>
+<li>Sur une famille de graphes où <span class="math inline">\(m = \Theta(n^2)\)</span> (par exemple, quand chaque sommet est relié à tous les autres), le temps de parcours est <span class="math inline">\(\Theta(n \cdot n^2) = \Theta(n^3)\)</span>.</li>
+</ul></li>
 </ul>
 </div>
 </section>
