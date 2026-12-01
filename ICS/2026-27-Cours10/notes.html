@@ -581,13 +581,8 @@ document.addEventListener('DOMContentLoaded', function () {
 <li>Pour un graphe non trivial (où chaque sommet est relié à au moins un autre), on a aussi <span class="math inline">\(m \geq n / 2\)</span>.</li>
 <li>Un graphe «&nbsp;grandit&nbsp;» quand <span class="math inline">\(n\)</span> et/ou <span class="math inline">\(m\)</span> augmentent, pas forcément au même rythme. Dans beaucoup d’applications, <span class="math inline">\(m\)</span> reste bien plus petit que <span class="math inline">\(n^2\)</span> :
 <ul>
-<li><p>réseau routier : quelques routes par intersection, donc <span class="math inline">\(m\)</span> est de l’ordre de <span class="math inline">\(n\)</span> ;</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="media/lausanne2.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:60.0%"></p>
-</figure>
-</div></li>
-<li><p>réseau social : au plus quelques milliers d’abonnements par personne, pour <span class="math inline">\(n\)</span> en millions.</p></li>
+<li>réseau routier : quelques routes par intersection, donc <span class="math inline">\(m\)</span> est de l’ordre de <span class="math inline">\(n\)</span> ;</li>
+<li>réseau social : au plus quelques milliers d’abonnements par personne, pour <span class="math inline">\(n\)</span> en millions.</li>
 </ul></li>
 <li>Comme <span class="math inline">\(n / 2 \leq m \leq n^2\)</span>, si on voit <span class="math inline">\(m\)</span> comme une fonction de <span class="math inline">\(n\)</span>, il aura une <strong>complexité</strong> entre <span class="math inline">\(\Theta(n)\)</span> et <span class="math inline">\(\Theta(n^2)\)</span>. <strong>Mais on ne sait pas laquelle&nbsp;!</strong></li>
 <li>On garde donc <span class="math inline">\(n\)</span> <strong>et</strong> <span class="math inline">\(m\)</span> dans les complexités, et la notation <span class="math inline">\(\Theta\)</span> s’adapte : <span class="math inline">\(T(n, m)\)</span> est <span class="math inline">\(\Theta(f(n,m))\)</span> s’il existe <span class="math inline">\(C_1, C_2, N &gt; 0\)</span> tels que <span class="math display">\[C_1 \, f(n,m) \leq T(n,m) \leq C_2 \, f(n,m) \quad \text{dès que } n &gt; N \text{ ou } m &gt; N.\]</span></li>
@@ -873,7 +868,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </section>
 <section id="bfs-code" class="level2">
 <h2 class="anchored" data-anchor-id="bfs-code">BFS : code</h2>
-<div id="3c8e493c" class="cell" data-execution_count="1">
+<div id="3666cbaa" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> BFS(G, s):</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    a_parcourir <span class="op">=</span> [s]</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    vu <span class="op">=</span> {u: <span class="va">False</span> <span class="cf">for</span> u <span class="kw">in</span> G}</span>
