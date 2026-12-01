@@ -553,7 +553,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <section id="exemple-dapplication-réseaux-sociaux" class="level2">
 <h2 class="anchored" data-anchor-id="exemple-dapplication-réseaux-sociaux">Exemple d’application : réseaux sociaux</h2>
 <ul>
-<li>On peut représenter les relations sur un réseau social comme X, Instagram ou TikTok par un graphe <strong>dirigé</strong> :
+<li>On peut représenter les relations sur un réseau social comme X, Instagram, TikTok ou Snapchat par un graphe <strong>dirigé</strong> :
 <ul>
 <li>chaque personne est un sommet ;</li>
 <li>il existe une arête de la personne A à la personne B si A suit B.</li>
@@ -566,7 +566,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </figure>
 </div>
 <ul>
-<li>D’autres réseaux sociaux, comme Snapchat, Facebook (avant xxxx) ou MySpace, où la relation d’amitié est symétrique, seront modélisés par un graphe <strong>non dirigé</strong>.
+<li>D’autres réseaux sociaux, comme Facebook (avant 2011) ou MySpace, où la relation d’amitié est symétrique, seront modélisés par un graphe <strong>non dirigé</strong>.
 <ul>
 <li>Ce type de graphe peut aussi modéliser d’autres relations entre les gens, comme la relation d’être collègues.</li>
 <li>On pourra répondre à des questions du type «&nbsp;quels sont les amis d’amis de la personne A&nbsp;?&nbsp;» ou bien «&nbsp;quelle est la distance entre les personnes A et B&nbsp;?&nbsp;»</li>
@@ -578,6 +578,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <ul>
 <li>La taille d’un graphe a <strong>deux</strong> paramètres : <span class="math inline">\(n\)</span> <strong>sommets</strong> et <span class="math inline">\(m\)</span> <strong>arêtes</strong>.</li>
 <li>Pour un graphe simple (sans boucle ni arête multiple) : <span class="math inline">\(m \leq n(n-1)\)</span> s’il est dirigé, <span class="math inline">\(m \leq n(n-1)/2\)</span> s’il est non dirigé. Donc <span class="math inline">\(m = O(n^2)\)</span>.</li>
+<li>Pour un graphe non trivial (où chaque sommet est relié à au moins un autre), on a aussi <span class="math inline">\(m = \Omega(n)\)</span>. Donc <span class="math inline">\(m\)</span> peut être n’importe quoi entre <span class="math inline">\(n\)</span> et <span class="math inline">\(n^2\)</span>.</li>
 <li>Un graphe «&nbsp;grandit&nbsp;» quand <span class="math inline">\(n\)</span> et/ou <span class="math inline">\(m\)</span> augmentent, pas forcément au même rythme. Dans beaucoup d’applications, <span class="math inline">\(m\)</span> reste bien plus petit que <span class="math inline">\(n^2\)</span> :
 <ul>
 <li><p>réseau routier : quelques routes par intersection, donc <span class="math inline">\(m\)</span> est de l’ordre de <span class="math inline">\(n\)</span> ;</p>
@@ -588,8 +589,8 @@ document.addEventListener('DOMContentLoaded', function () {
 </div></li>
 <li><p>réseau social : au plus quelques milliers d’abonnements par personne, pour <span class="math inline">\(n\)</span> en millions.</p></li>
 </ul></li>
-<li>On garde donc <span class="math inline">\(n\)</span> <strong>et</strong> <span class="math inline">\(m\)</span> dans les complexités : pour <span class="math inline">\(n = 10^6\)</span> et <span class="math inline">\(m \approx 3n\)</span>, <span class="math inline">\(n + m \approx 4 \cdot 10^6 \ll n^2 = 10^{12}\)</span>.</li>
-<li>La notation <span class="math inline">\(\Theta\)</span> s’adapte : <span class="math inline">\(T(n, m)\)</span> est <span class="math inline">\(\Theta(n+m)\)</span> s’il existe <span class="math inline">\(C_1, C_2, N &gt; 0\)</span> tels que <span class="math display">\[C_1 (n+m) \leq T(n,m) \leq C_2 (n+m) \quad \text{dès que } n &gt; N \text{ ou } m &gt; N.\]</span></li>
+<li>On garde donc <span class="math inline">\(n\)</span> <strong>et</strong> <span class="math inline">\(m\)</span> dans les complexités, et la notation <span class="math inline">\(\Theta\)</span> s’adapte : <span class="math inline">\(T(n, m)\)</span> est <span class="math inline">\(\Theta(n+m)\)</span> s’il existe <span class="math inline">\(C_1, C_2, N &gt; 0\)</span> tels que <span class="math display">\[C_1 (n+m) \leq T(n,m) \leq C_2 (n+m) \quad \text{dès que } n &gt; N \text{ ou } m &gt; N.\]</span></li>
+<li>Selon les applications et la manière dont le graphe est construit, <span class="math inline">\(m\)</span> sera souvent une fonction de <span class="math inline">\(n\)</span> (<span class="math inline">\(m = \Theta(n)\)</span>, <span class="math inline">\(\Theta(n \log n)\)</span> ou <span class="math inline">\(\Theta(n^2)\)</span>, par exemple). On se ramène alors à la notation <span class="math inline">\(\Theta\)</span> avec une seule variable <span class="math inline">\(n\)</span>.</li>
 </ul>
 </section>
 </section>
@@ -603,9 +604,22 @@ document.addEventListener('DOMContentLoaded', function () {
 <li><p>Que veut dire <strong>efficacement</strong> ? Peu d’<strong>espace</strong> en mémoire et un faible <strong>temps</strong> de parcours des opérations, en fonction de <span class="math inline">\(n\)</span> et de <span class="math inline">\(m\)</span>.</p></li>
 <li><p>Quelles sont les opérations qu’on veut pouvoir faire efficacement ?</p>
 <p>Cela dépendra de <strong>l’application</strong>. Est-il plus important de pouvoir…</p>
-<p>A. décider rapidement si deux sommets sont reliés par une arête ? B. parcourir efficacement les voisins d’un sommet donné ?</p></li>
+<ol type="A">
+<li>
+<p>décider rapidement si deux sommets sont reliés par une arête ?</p>
+</li>
+<li>
+<p>parcourir efficacement les voisins d’un sommet donné ?</p>
+</li>
+<li style="list-style:none;">
+<p>…</p>
+</li>
+</ol></li>
 <li><p>Les deux manières les plus communes pour représenter un graphe en mémoire sont</p>
-<p>A. avec une <strong>matrice d’adjacence</strong> ; B. avec des <strong>listes d’adjacence</strong>.</p></li>
+<ol type="A">
+<li>avec une <strong>matrice d’adjacence</strong> ;</li>
+<li>avec des <strong>listes d’adjacence</strong>.</li>
+</ol></li>
 <li><p>Dans ce qui suit, les <span class="math inline">\(n\)</span> sommets d’un graphe <span class="math inline">\(G\)</span> sont toujours numérotés <span class="math inline">\(0, 1, \ldots, n-1\)</span>.</p></li>
 </ul>
 </section>
@@ -852,7 +866,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </section>
 <section id="bfs-code" class="level2">
 <h2 class="anchored" data-anchor-id="bfs-code">BFS : code</h2>
-<div id="c0f1d094" class="cell" data-execution_count="1">
+<div id="586bf2ef" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> BFS(G, s):</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    a_parcourir <span class="op">=</span> [s]</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    vu <span class="op">=</span> {u: <span class="va">False</span> <span class="cf">for</span> u <span class="kw">in</span> G}</span>

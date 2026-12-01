@@ -585,7 +585,7 @@ Introduction
 <div class="columns">
 <div class="column" style="width:72%;">
 <ul>
-<li>On peut représenter les relations sur un réseau social comme X, Instagram ou TikTok par un graphe <strong>dirigé</strong> :
+<li>On peut représenter les relations sur un réseau social comme X, Instagram, TikTok ou Snapchat par un graphe <strong>dirigé</strong> :
 <ul>
 <li>chaque personne est un sommet ;</li>
 <li>il existe une arête de la personne A à la personne B si A suit B.</li>
@@ -597,7 +597,7 @@ Introduction
 </div></div>
 <div style="margin-top:-30px;">
 <ul>
-<li>D’autres réseaux sociaux, comme Snapchat, Facebook (avant xxxx) ou MySpace, où la relation d’amitié est symétrique, seront modélisés par un graphe <strong>non dirigé</strong>.
+<li>D’autres réseaux sociaux, comme Facebook (avant 2011) ou MySpace, où la relation d’amitié est symétrique, seront modélisés par un graphe <strong>non dirigé</strong>.
 <ul>
 <li>Ce type de graphe peut aussi modéliser d’autres relations entre les gens, comme la relation d’être collègues.</li>
 <li>On pourra répondre à des questions du type «&nbsp;quels sont les amis d’amis de la personne A&nbsp;?&nbsp;» ou bien «&nbsp;quelle est la distance entre les personnes A et B&nbsp;?&nbsp;»</li>
@@ -607,11 +607,12 @@ Introduction
 </section>
 <section id="taille-dun-graphe-du-point-de-vue-algorithmique" class="slide level2 smaller titre-large">
 <h2>Taille d’un graphe du point de vue algorithmique</h2>
-<div class="columns" style="display:flex; align-items:center; margin-top:-16px; margin-bottom:-38px;">
+<div class="columns" style="display:flex; align-items:center; margin-top:-16px;">
 <div class="column" style="width:67%;">
 <ul>
 <li>La taille d’un graphe a <strong>deux</strong> paramètres : <span class="math inline">\(n\)</span> <strong>sommets</strong> et <span class="math inline">\(m\)</span> <strong>arêtes</strong>.</li>
 <li>Pour un graphe simple (sans boucle ni arête multiple) : <span class="math inline">\(m \leq n(n-1)\)</span> s’il est dirigé, <span class="math inline">\(m \leq n(n-1)/2\)</span> s’il est non dirigé. Donc <span class="math inline">\(m = O(n^2)\)</span>.</li>
+<li>Pour un graphe non trivial (où chaque sommet est relié à au moins un autre), on a aussi <span class="math inline">\(m = \Omega(n)\)</span>. Donc <span class="math inline">\(m\)</span> peut être n’importe quoi entre <span class="math inline">\(n\)</span> et <span class="math inline">\(n^2\)</span>.</li>
 </ul>
 </div><div class="column" style="width:33%;">
 <p><img data-src="media/lausanne2.png" class="invert-colors" style="width:100.0%"></p>
@@ -623,12 +624,17 @@ Introduction
 <li>réseau routier : quelques routes par intersection, donc <span class="math inline">\(m\)</span> est de l’ordre de <span class="math inline">\(n\)</span> ;</li>
 <li>réseau social : au plus quelques milliers d’abonnements par personne, pour <span class="math inline">\(n\)</span> en millions.</li>
 </ul></li>
-<li>On garde donc <span class="math inline">\(n\)</span> <strong>et</strong> <span class="math inline">\(m\)</span> dans les complexités : pour <span class="math inline">\(n = 10^6\)</span> et <span class="math inline">\(m \approx 3n\)</span>, <span class="math inline">\(n + m \approx 4 \cdot 10^6 \ll n^2 = 10^{12}\)</span>.</li>
 </ul>
 </div>
+</section>
+<section id="taille-dun-graphe-du-point-de-vue-algorithmique-1" class="slide level2 smaller titre-large unlisted">
+<h2>Taille d’un graphe du point de vue algorithmique</h2>
+<ul>
+<li>On garde donc <span class="math inline">\(n\)</span> <strong>et</strong> <span class="math inline">\(m\)</span> dans les complexités, et la notation <span class="math inline">\(\Theta\)</span> s’adapte : <span class="math inline">\(T(n, m)\)</span> est <span class="math inline">\(\Theta(n+m)\)</span> s’il existe <span class="math inline">\(C_1, C_2, N &gt; 0\)</span> tels que <span class="math display">\[C_1 (n+m) \leq T(n,m) \leq C_2 (n+m) \quad \text{dès que } n &gt; N \text{ ou } m &gt; N.\]</span></li>
+</ul>
 <div class="fragment">
 <ul>
-<li>La notation <span class="math inline">\(\Theta\)</span> s’adapte : <span class="math inline">\(T(n, m)\)</span> est <span class="math inline">\(\Theta(n+m)\)</span> s’il existe <span class="math inline">\(C_1, C_2, N &gt; 0\)</span> tels que <span class="math inline">\(C_1 (n+m) \leq T(n,m) \leq C_2 (n+m)\)</span> dès que <span class="math inline">\(n &gt; N\)</span> ou <span class="math inline">\(m &gt; N\)</span>.</li>
+<li>Selon les applications et la manière dont le graphe est construit, <span class="math inline">\(m\)</span> sera souvent une fonction de <span class="math inline">\(n\)</span> (<span class="math inline">\(m = \Theta(n)\)</span>, <span class="math inline">\(\Theta(n \log n)\)</span> ou <span class="math inline">\(\Theta(n^2)\)</span>, par exemple). On se ramène alors à la notation <span class="math inline">\(\Theta\)</span> avec une seule variable <span class="math inline">\(n\)</span>.</li>
 </ul>
 </div>
 </section>
@@ -640,6 +646,7 @@ Représentation en mémoire
 </section>
 <section id="représentation-dun-graphe-en-mémoire" class="slide level2 smaller">
 <h2>Représentation d’un graphe en mémoire</h2>
+<div style="margin-top:-20px;">
 <ul>
 <li>Comment <strong>stocker un graphe en mémoire</strong> ?</li>
 </ul>
@@ -656,6 +663,9 @@ décider rapidement si deux sommets sont reliés par une arête ?
 <li>
 parcourir efficacement les voisins d’un sommet donné ?
 </li>
+<li style="list-style:none; line-height:0.6; margin-top:-4px;">
+…
+</li>
 </ol>
 </div></li>
 <li class="fragment"><p>Les deux manières les plus communes pour représenter un graphe en mémoire sont</p>
@@ -669,6 +679,7 @@ parcourir efficacement les voisins d’un sommet donné ?
 </ol></li>
 <li class="fragment"><p>Dans ce qui suit, les <span class="math inline">\(n\)</span> sommets d’un graphe <span class="math inline">\(G\)</span> sont toujours numérotés <span class="math inline">\(0, 1, \ldots, n-1\)</span>.</p></li>
 </ul>
+</div>
 </section>
 <section id="a.-matrice-dadjacence" class="slide level2 smaller">
 <h2><span class="gold-letter">A.</span> Matrice d’adjacence</h2>
