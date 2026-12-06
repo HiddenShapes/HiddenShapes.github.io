@@ -632,7 +632,8 @@ Leonard Hardiman et Ghid Maatouk
 </ul>
 </div></div>
 <ul>
-<li>Chaque sommet est ajouté (et retiré) au plus une fois de <code>a_parcourir</code>, donc la boucle <code>while</code> s’exécute au plus <span class="math inline">\(n\)</span> fois. Sur l’ensemble de l’exécution, la boucle <code>for</code> intérieure parcourt chaque arête une fois (ou deux fois pour un graphe non dirigé), soit <strong><span class="math inline">\(\Theta(m)\)</span></strong> au total.</li>
+<li>Chaque sommet est ajouté (et retiré) au plus une fois de <code>a_parcourir</code>, donc la boucle <code>while</code> s’exécute au plus <span class="math inline">\(n\)</span> fois.</li>
+<li>Plutôt que de compter les tours du <code>for</code> pour chaque <code>sommet</code>, on peut voir les deux boucles comme <strong>une seule boucle</strong> sur les arêtes <code>(sommet, u)</code> partant des sommets atteignables depuis <code>s</code>, chacune parcourue une fois : au plus <span class="math inline">\(m\)</span> itérations (<span class="math inline">\(2m\)</span> si <span class="math inline">\(G\)</span> est non dirigé), soit <strong><span class="math inline">\(\Theta(m)\)</span></strong>.</li>
 </ul>
 </section>
 <section id="bfs-optimisé-temps-de-parcours-4" class="slide level2 smaller unlisted" data-auto-animate="true">
@@ -660,7 +661,8 @@ Leonard Hardiman et Ghid Maatouk
 </ul>
 </div></div>
 <ul>
-<li>Chaque sommet est ajouté (et retiré) au plus une fois de <code>a_parcourir</code>, donc la boucle <code>while</code> s’exécute au plus <span class="math inline">\(n\)</span> fois. Sur l’ensemble de l’exécution, la boucle <code>for</code> intérieure parcourt chaque arête une fois (ou deux fois pour un graphe non dirigé), soit <strong><span class="math inline">\(\Theta(m)\)</span></strong> au total.</li>
+<li>Chaque sommet est ajouté (et retiré) au plus une fois de <code>a_parcourir</code>, donc la boucle <code>while</code> s’exécute au plus <span class="math inline">\(n\)</span> fois.</li>
+<li>Plutôt que de compter les tours du <code>for</code> pour chaque <code>sommet</code>, on peut voir les deux boucles comme <strong>une seule boucle</strong> sur les arêtes <code>(sommet, u)</code> partant des sommets atteignables depuis <code>s</code>, chacune parcourue une fois : au plus <span class="math inline">\(m\)</span> itérations (<span class="math inline">\(2m\)</span> si <span class="math inline">\(G\)</span> est non dirigé), soit <strong><span class="math inline">\(\Theta(m)\)</span></strong>.</li>
 <li>Le temps de parcours total est donc <strong><span class="math inline">\(\Theta(n+m)\)</span></strong> (au pire des cas).</li>
 </ul>
 </section>
@@ -672,40 +674,56 @@ Le graphe des parents
 </section>
 <section id="parent-et-enfant" class="slide level2">
 <h2>Parent et enfant</h2>
+<div class="columns">
+<div class="column" style="width:56%;">
 <ul>
 <li>Pendant l’exécution de BFS, si <code>u</code> est vu pour la première fois en parcourant les voisins de <code>sommet</code>, on dit que <code>sommet</code> est le <strong>parent</strong> de <code>u</code>, et que <code>u</code> est un <strong>enfant</strong> de <code>sommet</code>.</li>
 </ul>
+</div><div class="column" style="width:44%;">
+<div class="r-stack">
+<p><img data-src="media/38-parent-enfant-1.svg" class="keep-hue fragment fade-out" style="height: 300px; width: auto; display: block; margin: 0 auto; background-color: transparent;" data-fragment-index="2"></p>
+<p><img data-src="media/38-parent-enfant-2.svg" class="keep-hue fragment" style="height: 300px; width: auto; display: block; margin: 0 auto; background-color: transparent;" data-fragment-index="2"></p>
+</div>
+</div></div>
+<div class="fragment" data-fragment-index="1">
 <ul>
-<li class="fragment">Un sommet a <strong>un seul</strong> parent, car il est ajouté une seule fois à <code>a_parcourir</code> et immédiatement marqué comme vu. Par contre, un sommet peut avoir <strong>plusieurs</strong> enfants. La source <code>s</code> n’a pas de parent.</li>
-<li class="fragment">On peut modifier <code>BFS(G, s)</code> pour maintenir et retourner un dictionnaire <code>parent</code> qui contient le parent de chaque sommet pour ce parcours.</li>
+<li>Un sommet a <strong>un seul</strong> parent, car il est ajouté une seule fois à <code>a_parcourir</code> et immédiatement marqué comme vu. Par contre, un sommet peut avoir <strong>plusieurs</strong> enfants. La source <code>s</code> n’a pas de parent.</li>
 </ul>
+</div>
+<div class="fragment" data-fragment-index="2">
+<ul>
+<li>On peut modifier <code>BFS(G, s)</code> pour maintenir et retourner un dictionnaire <code>parent</code> qui contient le parent de chaque sommet pour ce parcours.</li>
+</ul>
+</div>
 </section>
 <section id="bfs_parents-code" class="slide level2 smaller">
 <h2><span class="title-code">BFS_parents</span> : code</h2>
 <div class="columns">
 <div class="column" style="width:56%;">
-<div class="sourceCode" id="cb8" data-code-line-numbers="7,14,15"><pre class="sourceCode numberSource python no-line-numbers number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href=""></a><span class="im">from</span> collections <span class="im">import</span> deque</span>
+<div class="sourceCode" id="cb8" data-code-line-numbers="7,8,15,16"><pre class="sourceCode numberSource python no-line-numbers number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href=""></a><span class="im">from</span> collections <span class="im">import</span> deque</span>
 <span id="cb8-2"><a href=""></a></span>
 <span id="cb8-3"><a href=""></a><span class="kw">def</span> BFS_parents(G, s):</span>
 <span id="cb8-4"><a href=""></a>    a_parcourir <span class="op">=</span> deque([s])</span>
 <span id="cb8-5"><a href=""></a>    vu <span class="op">=</span> {u: <span class="va">False</span> <span class="cf">for</span> u <span class="kw">in</span> G}</span>
 <span id="cb8-6"><a href=""></a>    vu[s] <span class="op">=</span> <span class="va">True</span></span>
 <span id="cb8-7"><a href=""></a>    parent <span class="op">=</span> {u: <span class="va">None</span> <span class="cf">for</span> u <span class="kw">in</span> G}</span>
-<span id="cb8-8"><a href=""></a>    <span class="cf">while</span> a_parcourir:</span>
-<span id="cb8-9"><a href=""></a>        sommet <span class="op">=</span> a_parcourir.popleft()</span>
-<span id="cb8-10"><a href=""></a>        <span class="cf">for</span> u <span class="kw">in</span> G[sommet]:</span>
-<span id="cb8-11"><a href=""></a>            <span class="cf">if</span> <span class="kw">not</span> vu[u]:</span>
-<span id="cb8-12"><a href=""></a>                a_parcourir.append(u)</span>
-<span id="cb8-13"><a href=""></a>                vu[u] <span class="op">=</span> <span class="va">True</span></span>
-<span id="cb8-14"><a href=""></a>                parent[u] <span class="op">=</span> sommet</span>
-<span id="cb8-15"><a href=""></a>    <span class="cf">return</span> parent</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb8-8"><a href=""></a>    parent[s] <span class="op">=</span> s</span>
+<span id="cb8-9"><a href=""></a>    <span class="cf">while</span> a_parcourir:</span>
+<span id="cb8-10"><a href=""></a>        sommet <span class="op">=</span> a_parcourir.popleft()</span>
+<span id="cb8-11"><a href=""></a>        <span class="cf">for</span> u <span class="kw">in</span> G[sommet]:</span>
+<span id="cb8-12"><a href=""></a>            <span class="cf">if</span> <span class="kw">not</span> vu[u]:</span>
+<span id="cb8-13"><a href=""></a>                a_parcourir.append(u)</span>
+<span id="cb8-14"><a href=""></a>                vu[u] <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb8-15"><a href=""></a>                parent[u] <span class="op">=</span> sommet</span>
+<span id="cb8-16"><a href=""></a>    <span class="cf">return</span> parent</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column" style="width:44%;">
 <ul>
-<li>C’est BFS sans le <code>print</code>, avec trois lignes de plus (surlignées) : on initialise <code>parent</code>, on le complète chaque fois qu’un nouveau sommet est vu, et on le retourne.</li>
+<li>C’est BFS sans le <code>print</code>, avec quatre lignes de plus (surlignées) : on initialise <code>parent</code>, on le complète chaque fois qu’un nouveau sommet est vu, et on le retourne.</li>
 </ul>
 <div class="fragment">
 <ul>
-<li><code>parent[u]</code> reste <code>None</code> si <code>u</code> n’a pas de parent : c’est le cas de <code>s</code>, et des sommets qui ne sont pas atteignables depuis <code>s</code>.</li>
+<li>La source <code>s</code> n’a pas de parent : par convention, on pose <code>parent[s] = s</code>. La source est ainsi le <strong>seul</strong> sommet qui est son propre parent, et <code>parent</code> garde la trace du sommet de départ du parcours.</li>
+<li><code>parent[u]</code> reste <code>None</code> si <code>u</code> n’est pas atteignable depuis <code>s</code>.</li>
 </ul>
 </div>
 </div></div>
@@ -811,7 +829,7 @@ Le graphe des parents
 </div>
 </div>
 </section>
-<section id="parents-et-distance" class="slide level2 smaller">
+<section id="parents-et-distance" class="slide level2">
 <h2>Parents et distance</h2>
 <div class="columns">
 <div class="column" style="width:46%;">
@@ -820,36 +838,36 @@ Le graphe des parents
 <div style="text-align:center; border:1px solid currentColor; border-radius:4px; padding:10px; margin:10px auto; display:block;">
 <p><span class="math inline">\(\mathrm{distance}(s, f) = \mathrm{distance}(s, p) + 1\)</span></p>
 </div></li>
-<li><p>Sur la figure, pour <code>BFS_parents(G, 0)</code> : en bleu, une flèche de chaque sommet vers son parent ; chaque flèche <strong>monte d’une rangée</strong>. En pointillé, les arêtes qui ne créent pas de lien de parenté.</p></li>
 </ul>
+<div class="fragment">
+<ul>
+<li>Intuitivement : BFS parcourt les sommets par <strong>distance croissante</strong> à <code>s</code>. Un sommet à distance <span class="math inline">\(d + 1\)</span> est donc toujours vu pour la première fois depuis un sommet à distance <span class="math inline">\(d\)</span>.</li>
+</ul>
+</div>
 </div><div class="column" style="width:54%;">
 <p><img data-src="media/33-bfs-parents-anim-31.svg" class="keep-hue" style="width:100.0%"></p>
 </div></div>
-<div class="fragment">
-<ul>
-<li>Intuitivement : BFS parcourt les sommets par distance croissante, rangée par rangée. Un sommet est donc toujours vu pour la première fois depuis la rangée <strong>juste au-dessus</strong> de la sienne.</li>
-</ul>
-</div>
 </section>
 <section id="plus-court-chemin-à-la-source" class="slide level2 smaller">
 <h2>Plus court chemin à la source</h2>
 <ul>
-<li>Le dictionnaire <code>parent</code> retourné par <code>BFS_parents(G, s)</code> nous permet entre autres de déterminer un plus court chemin de <code>s</code> à n’importe quel sommet <code>u</code> : on <strong>remonte</strong> de parent en parent, de <code>u</code> jusqu’à <code>s</code>, puis on renverse la liste.</li>
+<li>Le dictionnaire <code>parent</code> retourné par <code>BFS_parents(G, s)</code> nous permet entre autres de déterminer un plus court chemin de <code>s</code> à n’importe quel sommet <code>u</code> : on <strong>remonte</strong> de parent en parent, de <code>u</code> jusqu’à <code>s</code> (le seul sommet qui est son propre parent), puis on renverse la liste.</li>
 </ul>
 <div class="columns">
 <div class="column" style="width:50%;">
-<div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> plus_court_chemin(parent, s, u):</span>
-<span id="cb9-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> u <span class="op">!=</span> s <span class="kw">and</span> parent[u] <span class="op">==</span> <span class="va">None</span>:</span>
+<div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> plus_court_chemin(parent, u):</span>
+<span id="cb9-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> parent[u] <span class="op">==</span> <span class="va">None</span>:</span>
 <span id="cb9-3"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> []</span>
 <span id="cb9-4"><a href="" aria-hidden="true" tabindex="-1"></a>    v <span class="op">=</span> u</span>
 <span id="cb9-5"><a href="" aria-hidden="true" tabindex="-1"></a>    chemin <span class="op">=</span> [v]</span>
-<span id="cb9-6"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> v <span class="op">!=</span> s:</span>
+<span id="cb9-6"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> parent[v] <span class="op">!=</span> v:</span>
 <span id="cb9-7"><a href="" aria-hidden="true" tabindex="-1"></a>        v <span class="op">=</span> parent[v]</span>
 <span id="cb9-8"><a href="" aria-hidden="true" tabindex="-1"></a>        chemin.append(v)</span>
 <span id="cb9-9"><a href="" aria-hidden="true" tabindex="-1"></a>    chemin.reverse()</span>
 <span id="cb9-10"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> chemin</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column" style="width:50%;">
 <ul>
+<li class="fragment">La source est lue dans <code>parent</code> : pas besoin de <code>s</code> en argument.</li>
 <li class="fragment">Si <code>u</code> n’est pas atteignable depuis <code>s</code>, il n’y a pas de chemin : on retourne <code>[]</code>.</li>
 <li class="fragment">Comme la distance à <code>s</code> augmente de 1 d’un parent à son enfant, chaque fois que la variable <code>v</code> est réaffectée à son parent, la distance entre <code>s</code> et <code>v</code> diminue de 1. Le chemin a donc <span class="math inline">\(\mathrm{distance}(s, u)\)</span> arêtes : c’est un plus court chemin.</li>
 </ul>
@@ -957,7 +975,7 @@ Résoudre un problème avec un plus court chemin
 <div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> {etat: voisins(etat) <span class="cf">for</span> etat <span class="kw">in</span> etats}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div></li>
 <li><p><strong>Résolution</strong> : on lance BFS depuis l’état de départ, puis on remonte les parents depuis l’état d’arrivée</p>
 <div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="" aria-hidden="true" tabindex="-1"></a>parent <span class="op">=</span> BFS_parents(G, depart)</span>
-<span id="cb11-2"><a href="" aria-hidden="true" tabindex="-1"></a>chemin <span class="op">=</span> plus_court_chemin(parent, depart, arrivee)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div></li>
+<span id="cb11-2"><a href="" aria-hidden="true" tabindex="-1"></a>chemin <span class="op">=</span> plus_court_chemin(parent, arrivee)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div></li>
 </ol>
 </section>
 <section id="de-1-à-100-problème-et-graphe" class="slide level2">
@@ -975,20 +993,22 @@ Résoudre un problème avec un plus court chemin
 <ul>
 <li><strong>États</strong> : les nombres de 1 à 100. On ne dépasse jamais 100, car les deux coups font grandir le nombre.</li>
 <li><strong>Coups</strong> : de <code>x</code> vers <code>x + 1</code> et vers <code>2 * x</code>, sans dépasser 100. Le graphe est <strong>dirigé</strong> : on ne revient jamais à un nombre plus petit.</li>
-<li>Départ : <code>1</code>. Arrivée : <code>100</code>. Il y a <strong>un seul</strong> état d’arrivée.</li>
+<li>Départ : <code>1</code>. Arrivée : <code>100</code>.</li>
 </ul>
 </div>
 </section>
 <section id="de-1-à-100-code" class="slide level2">
 <h2>De 1 à 100 : code</h2>
-<div class="sourceCode" id="cb12" style="font-size:24px;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> {x: [u <span class="cf">for</span> u <span class="kw">in</span> [x <span class="op">+</span> <span class="dv">1</span>, <span class="dv">2</span> <span class="op">*</span> x] <span class="cf">if</span> u <span class="op">&lt;=</span> <span class="dv">100</span>]</span>
-<span id="cb12-2"><a href="" aria-hidden="true" tabindex="-1"></a>     <span class="cf">for</span> x <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">101</span>)}</span>
-<span id="cb12-3"><a href="" aria-hidden="true" tabindex="-1"></a>parent <span class="op">=</span> BFS_parents(G, <span class="dv">1</span>)</span>
-<span id="cb12-4"><a href="" aria-hidden="true" tabindex="-1"></a>chemin <span class="op">=</span> plus_court_chemin(parent, <span class="dv">1</span>, <span class="dv">100</span>)</span>
-<span id="cb12-5"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(chemin)</span>
-<span id="cb12-6"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(chemin) <span class="op">-</span> <span class="dv">1</span>, <span class="st">'coups'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb12" style="font-size:24px;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> voisins(x):</span>
+<span id="cb12-2"><a href="" aria-hidden="true" tabindex="-1"></a>    candidats <span class="op">=</span> [x <span class="op">+</span> <span class="dv">1</span>, <span class="dv">2</span> <span class="op">*</span> x]</span>
+<span id="cb12-3"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [c <span class="cf">for</span> c <span class="kw">in</span> candidats <span class="cf">if</span> c <span class="op">&lt;=</span> <span class="dv">100</span>]</span>
+<span id="cb12-4"><a href="" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-5"><a href="" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> {x: voisins(x) <span class="cf">for</span> x <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">101</span>)}</span>
+<span id="cb12-6"><a href="" aria-hidden="true" tabindex="-1"></a>parent <span class="op">=</span> BFS_parents(G, <span class="dv">1</span>)</span>
+<span id="cb12-7"><a href="" aria-hidden="true" tabindex="-1"></a>chemin <span class="op">=</span> plus_court_chemin(parent, <span class="dv">100</span>)</span>
+<span id="cb12-8"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(chemin)</span>
+<span id="cb12-9"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(chemin) <span class="op">-</span> <span class="dv">1</span>, <span class="st">'coups'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <ul>
-<li class="fragment">Comme il n’y a qu’un seul état d’arrivée, un seul appel à <code>plus_court_chemin</code> suffit.</li>
 <li class="fragment">On trouve une solution en <strong>8 coups</strong>, bien mieux que 42 :</li>
 </ul>
 <div class="fragment">
@@ -1018,7 +1038,7 @@ Résoudre un problème avec un plus court chemin
 <ul>
 <li class="fragment">En Python, le reste <code>%</code> est toujours entre 0 et 9, même pour un nombre négatif : <code>(0 - 1) % 10</code> vaut <code>9</code>, et la molette passe bien de 0 à 9.</li>
 <li class="fragment">On peut toujours tourner la molette dans l’autre sens : le graphe est <strong>non dirigé</strong>.</li>
-<li class="fragment">Départ : <code>(0, 0, 0)</code>. Arrivée : <code>(1, 2, 3)</code>, un seul état.</li>
+<li class="fragment">Départ : <code>(0, 0, 0)</code>. Arrivée : <code>(1, 2, 3)</code>.</li>
 </ul>
 </section>
 <section id="le-cadenas-code" class="slide level2">
@@ -1037,7 +1057,7 @@ Résoudre un problème avec un plus court chemin
 <span id="cb13-11"><a href="" aria-hidden="true" tabindex="-1"></a>         <span class="cf">for</span> c <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">10</span>) <span class="cf">if</span> a <span class="op">+</span> b <span class="op">+</span> c <span class="op">!=</span> <span class="dv">5</span>]</span>
 <span id="cb13-12"><a href="" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> {etat: voisins(etat) <span class="cf">for</span> etat <span class="kw">in</span> etats}</span>
 <span id="cb13-13"><a href="" aria-hidden="true" tabindex="-1"></a>parent <span class="op">=</span> BFS_parents(G, (<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>))</span>
-<span id="cb13-14"><a href="" aria-hidden="true" tabindex="-1"></a>chemin <span class="op">=</span> plus_court_chemin(parent, (<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>), (<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>))</span>
+<span id="cb13-14"><a href="" aria-hidden="true" tabindex="-1"></a>chemin <span class="op">=</span> plus_court_chemin(parent, (<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>))</span>
 <span id="cb13-15"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(chemin)</span>
 <span id="cb13-16"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(chemin) <span class="op">-</span> <span class="dv">1</span>, <span class="st">'coups'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
@@ -1053,102 +1073,13 @@ Résoudre un problème avec un plus court chemin
 <li class="fragment">À chaque coup, la somme des chiffres augmente ou diminue de 1, sauf quand une molette passe de 9 à 0 ou de 0 à 9 : la somme saute alors de 9. Pour passer de la somme 0 (<code>000</code>) à la somme 6 (<code>123</code>) sans jamais valoir 5, il faut un tel saut : de <code>120</code> à <code>129</code>, la somme passe de 3 à 12.</li>
 </ul>
 </section>
-<section id="les-cruches-deau-problème" class="slide level2">
-<h2>Les cruches d’eau : problème</h2>
-<ul>
-<li>On dispose d’une petite cruche de <strong><span class="math inline">\(p\)</span> litres</strong>, d’une grande cruche de <strong><span class="math inline">\(g\)</span> litres</strong> (sans graduations) et d’un robinet. Comment obtenir <strong>exactement <span class="math inline">\(c\)</span> litres</strong> dans la grande cruche, la petite étant vide ?</li>
-<li>Les coups permis sont :
-<ul>
-<li><strong>remplir</strong> une cruche au robinet ;</li>
-<li><strong>vider</strong> une cruche dans l’évier ;</li>
-<li><strong>verser</strong> une cruche dans l’autre, jusqu’à ce que la première soit vide ou que la seconde soit pleine.</li>
-</ul></li>
-</ul>
-<div class="fragment">
-<ul>
-<li>Exemple : avec une cruche de 3 litres et une cruche de 5 litres (<span class="math inline">\(p = 3\)</span>, <span class="math inline">\(g = 5\)</span>), comment obtenir exactement 4 litres dans la grande (<span class="math inline">\(c = 4\)</span>) ?</li>
-</ul>
-</div>
-</section>
-<section id="les-cruches-deau-graphe" class="slide level2 smaller">
-<h2>Les cruches d’eau : graphe</h2>
-<ul>
-<li><strong>États</strong> : les couples <code>(a, b)</code>, où <code>a</code> est le contenu de la petite cruche (de 0 à <code>p</code> litres) et <code>b</code> celui de la grande (de 0 à <code>g</code> litres) : <span class="math inline">\((p + 1)(g + 1)\)</span> états.</li>
-<li><strong>Coups</strong> : depuis <code>(a, b)</code>, on peut remplir une cruche, <code>(p, b)</code> ou <code>(a, g)</code>, en vider une, <code>(0, b)</code> ou <code>(a, 0)</code>, ou verser :
-<ul>
-<li>la petite dans la grande : <code>(0, a + b)</code> si <code>a + b &lt;= g</code>, sinon <code>(a + b - g, g)</code> ;</li>
-<li>la grande dans la petite : <code>(a + b, 0)</code> si <code>a + b &lt;= p</code>, sinon <code>(p, a + b - p)</code>.</li>
-</ul></li>
-</ul>
-<ul>
-<li class="fragment">Ce graphe est <strong>dirigé</strong> : dans l’exemple, on peut vider la petite cruche pour passer de <code>(2, 5)</code> à <code>(0, 5)</code>, mais aucun coup ne ramène de <code>(0, 5)</code> à <code>(2, 5)</code>.</li>
-<li class="fragment">Départ : <code>(0, 0)</code>. Arrivée : <code>(0, c)</code>. Il y a <strong>un seul</strong> état d’arrivée.</li>
-</ul>
-</section>
-<section id="les-cruches-deau-code" class="slide level2 smaller">
-<h2>Les cruches d’eau : code</h2>
-<div class="columns">
-<div class="column" style="width:42%;">
-<div class="sourceCode" id="cb14" style="font-size:22px;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> voisins(etat, p, g):</span>
-<span id="cb14-2"><a href="" aria-hidden="true" tabindex="-1"></a>    a, b <span class="op">=</span> etat</span>
-<span id="cb14-3"><a href="" aria-hidden="true" tabindex="-1"></a>    V <span class="op">=</span> [(p, b), (a, g), (<span class="dv">0</span>, b), (a, <span class="dv">0</span>)]</span>
-<span id="cb14-4"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> a <span class="op">+</span> b <span class="op">&lt;=</span> g:</span>
-<span id="cb14-5"><a href="" aria-hidden="true" tabindex="-1"></a>        V.append((<span class="dv">0</span>, a <span class="op">+</span> b))</span>
-<span id="cb14-6"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
-<span id="cb14-7"><a href="" aria-hidden="true" tabindex="-1"></a>        V.append((a <span class="op">+</span> b <span class="op">-</span> g, g))</span>
-<span id="cb14-8"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> a <span class="op">+</span> b <span class="op">&lt;=</span> p:</span>
-<span id="cb14-9"><a href="" aria-hidden="true" tabindex="-1"></a>        V.append((a <span class="op">+</span> b, <span class="dv">0</span>))</span>
-<span id="cb14-10"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
-<span id="cb14-11"><a href="" aria-hidden="true" tabindex="-1"></a>        V.append((p, a <span class="op">+</span> b <span class="op">-</span> p))</span>
-<span id="cb14-12"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [u <span class="cf">for</span> u <span class="kw">in</span> V <span class="cf">if</span> u <span class="op">!=</span> etat]</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div><div class="column" style="width:58%;">
-<div class="sourceCode" id="cb15" style="font-size:22px;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> cruches(p, g, c):</span>
-<span id="cb15-2"><a href="" aria-hidden="true" tabindex="-1"></a>    etats <span class="op">=</span> [(a, b) <span class="cf">for</span> a <span class="kw">in</span> <span class="bu">range</span>(p <span class="op">+</span> <span class="dv">1</span>)</span>
-<span id="cb15-3"><a href="" aria-hidden="true" tabindex="-1"></a>             <span class="cf">for</span> b <span class="kw">in</span> <span class="bu">range</span>(g <span class="op">+</span> <span class="dv">1</span>)]</span>
-<span id="cb15-4"><a href="" aria-hidden="true" tabindex="-1"></a>    G <span class="op">=</span> {e: voisins(e, p, g) <span class="cf">for</span> e <span class="kw">in</span> etats}</span>
-<span id="cb15-5"><a href="" aria-hidden="true" tabindex="-1"></a>    parent <span class="op">=</span> BFS_parents(G, (<span class="dv">0</span>, <span class="dv">0</span>))</span>
-<span id="cb15-6"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> plus_court_chemin(parent, (<span class="dv">0</span>, <span class="dv">0</span>), (<span class="dv">0</span>, c))</span>
-<span id="cb15-7"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-8"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(cruches(<span class="dv">3</span>, <span class="dv">5</span>, <span class="dv">4</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div></div>
-<ul>
-<li class="fragment"><code>[u for u in V if u != etat]</code> enlève les coups qui ne changent rien, par exemple remplir une cruche déjà pleine.</li>
-<li class="fragment"><code>cruches</code> retourne un plus court chemin de <code>(0, 0)</code> à <code>(0, c)</code>, ou <code>[]</code> si c’est impossible (on suppose <code>c &lt;= g</code>).</li>
-</ul>
-</section>
-<section id="les-cruches-deau-solution" class="slide level2 smaller">
-<h2>Les cruches d’eau : solution</h2>
-<div class="columns">
-<div class="column" style="width:45%;">
-<p><img data-src="media/36-cruches-1.svg" class="keep-hue" style="width:100.0%"></p>
-</div><div class="column" style="width:55%;">
-<ul>
-<li><code>cruches(3, 5, 4)</code> trouve une solution en <strong>7 coups</strong> :
-<ul>
-<li><code>(0, 0)</code> remplir la grande cruche,</li>
-<li><code>(0, 5)</code> verser la grande dans la petite,</li>
-<li><code>(3, 2)</code> vider la petite,</li>
-<li><code>(0, 2)</code> verser la grande dans la petite,</li>
-<li><code>(2, 0)</code> remplir la grande,</li>
-<li><code>(2, 5)</code> verser la grande dans la petite,</li>
-<li><code>(3, 4)</code> vider la petite,</li>
-<li><code>(0, 4)</code> : la grande cruche contient 4 litres, la petite est vide.</li>
-</ul></li>
-</ul>
-<div class="fragment">
-<ul>
-<li>Seuls 16 des 24 états sont <strong>atteignables</strong> (en noir sur la figure). Par exemple, aucun chemin ne mène à <code>(1, 4)</code> ni à <code>(2, 4)</code>.</li>
-</ul>
-</div>
-</div></div>
-</section>
 <section id="applications-taille-du-graphe" class="slide level2 smaller">
 <h2>Applications : taille du graphe</h2>
 <ul>
 <li><code>BFS_parents</code> prend un temps <span class="math inline">\(\Theta(n + m)\)</span>, où <span class="math inline">\(n\)</span> est le nombre d’états et <span class="math inline">\(m\)</span> le nombre de coups : la méthode marche tant que le graphe des états tient en mémoire.</li>
 </ul>
 <ul>
-<li class="fragment">De 1 à 100 : 100 états. Cadenas : 979 états. Cruches : <span class="math inline">\((p + 1)(g + 1)\)</span> états, soit 24 dans l’exemple. C’est instantané.</li>
+<li class="fragment">De 1 à 100 : 100 états. Cadenas : 979 états. C’est instantané.</li>
 <li class="fragment">Taquin <span class="math inline">\(3 \times 3\)</span> (huit pièces à faire glisser dans une grille) : <span class="math inline">\(9! = 362\,880\)</span> états, dont la moitié sont atteignables. C’est encore faisable en quelques secondes.</li>
 <li class="fragment">Rubik’s Cube : environ <span class="math inline">\(4{,}3 \times 10^{19}\)</span> états. Impossible de construire le graphe ! Il a fallu d’autres idées (et beaucoup de calcul) pour démontrer, en 2010, que 20 mouvements suffisent toujours.</li>
 </ul>
@@ -1198,8 +1129,18 @@ Les limites de BFS
 <li class="fragment">Une idée : découper chaque arête de poids <span class="math inline">\(p\)</span> en <span class="math inline">\(p\)</span> arêtes de poids 1, puis lancer BFS. Mais cela ne marche que pour des poids entiers, et le graphe devient énorme (ici, 100 arêtes pour la seule arête de 0 à 1)…</li>
 <li class="fragment">Il existe des algorithmes efficaces pour ce problème, par exemple l’algorithme de <strong>Dijkstra</strong>, à la base des calculs d’itinéraire des GPS.</li>
 </ul>
-
 </section>
+<section id="plus-court-chemin-algorithmes-avancés" class="slide level2 smaller">
+<h2>Plus court chemin : algorithmes avancés</h2>
+<p>Soit <span class="math inline">\(G\)</span> un graphe dirigé et pondéré à <span class="math inline">\(n\)</span> sommets et <span class="math inline">\(m\)</span> arêtes, et <span class="math inline">\(s\)</span> un sommet de <span class="math inline">\(G\)</span>.</p>
+<ul>
+<li>Si tous les poids des arêtes sont positifs, <strong>l’algorithme de Dijkstra</strong><sup>1</sup> trouve un plus court chemin entre <span class="math inline">\(s\)</span> et <span class="math inline">\(u\)</span> pour tout <span class="math inline">\(u\)</span> en temps <span class="math inline">\(\mathcal{O}((n+m)\log_2 n)\)</span>.</li>
+<li><strong>L’algorithme de Bellman-Ford</strong><sup>2</sup> permet les poids négatifs (mais pas les cycles de poids négatif) et calcule un plus court chemin de <span class="math inline">\(s\)</span> à <span class="math inline">\(u\)</span> pour tout <span class="math inline">\(u\)</span> en temps <span class="math inline">\(\mathcal{O}(nm)\)</span>.</li>
+<li><strong>L’algorithme de Floyd-Warshall</strong><sup>3</sup> prend en entrée la matrice d’adjacence de <span class="math inline">\(G\)</span>, permet aussi les poids négatifs (mais pas les cycles de poids négatif) et calcule un plus court chemin de <span class="math inline">\(u\)</span> à <span class="math inline">\(v\)</span> pour <strong>toutes les paires</strong> de sommets <span class="math inline">\(u\)</span> et <span class="math inline">\(v\)</span> en temps <span class="math inline">\(\Theta(n^3)\)</span>.</li>
+</ul>
+
+<aside><ol class="aside-footnotes"><li id="fn1"><p><a href="https://fr.wikipedia.org/wiki/Algorithme_de_Dijkstra">fr.wikipedia.org/wiki/Algorithme_de_Dijkstra</a></p></li><li id="fn2"><p><a href="https://fr.wikipedia.org/wiki/Algorithme_de_Bellman-Ford">fr.wikipedia.org/wiki/Algorithme_de_Bellman-Ford</a></p></li><li id="fn3"><p><a href="https://fr.wikipedia.org/wiki/Algorithme_de_Floyd-Warshall">fr.wikipedia.org/wiki/Algorithme_de_Floyd-Warshall</a></p></li></ol></aside></section>
+
     </div>
   <div class="quarto-auto-generated-content" style="display: none;">
 <div class="footer footer-default">
