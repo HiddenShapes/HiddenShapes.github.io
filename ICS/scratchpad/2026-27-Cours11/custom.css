@@ -1051,3 +1051,13 @@ html.ics-light .reveal .aside-footnotes li { color: #444; }
    diapo) au lieu d'être collée à gauche. Les images en position:absolute
    gardent la place que leur donnent top/left/right. */
 .reveal .slides p:has(> img:only-child) { text-align: center; }
+
+/* Titre trop long pour une ligne à la taille normale (« Une limitation de cette
+   approche : la taille du graphe », 1341 px à 2em pour une diapo de 1200 px) :
+   un peu plus petit, sur une seule ligne, centré même s'il déborde de la boîte du titre. */
+.reveal section.smaller.titre-long h2 {
+    font-size: 1.7em !important;
+    white-space: nowrap;
+    margin-left: -50px;
+    margin-right: -50px;
+}
