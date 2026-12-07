@@ -700,36 +700,34 @@ Le graphe des parents
 <h2><span class="title-code">BFS_parents</span> : code</h2>
 <div class="columns">
 <div class="column" style="width:56%;">
-<div class="sourceCode" id="cb8" data-code-line-numbers="7,8,15,16"><pre class="sourceCode numberSource python no-line-numbers number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href=""></a><span class="im">from</span> collections <span class="im">import</span> deque</span>
+<div class="sourceCode" id="cb8" data-code-line-numbers="7,14,15"><pre class="sourceCode numberSource python no-line-numbers number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href=""></a><span class="im">from</span> collections <span class="im">import</span> deque</span>
 <span id="cb8-2"><a href=""></a></span>
 <span id="cb8-3"><a href=""></a><span class="kw">def</span> BFS_parents(G, s):</span>
 <span id="cb8-4"><a href=""></a>    a_parcourir <span class="op">=</span> deque([s])</span>
 <span id="cb8-5"><a href=""></a>    vu <span class="op">=</span> {u: <span class="va">False</span> <span class="cf">for</span> u <span class="kw">in</span> G}</span>
 <span id="cb8-6"><a href=""></a>    vu[s] <span class="op">=</span> <span class="va">True</span></span>
 <span id="cb8-7"><a href=""></a>    parent <span class="op">=</span> {u: <span class="va">None</span> <span class="cf">for</span> u <span class="kw">in</span> G}</span>
-<span id="cb8-8"><a href=""></a>    parent[s] <span class="op">=</span> s</span>
-<span id="cb8-9"><a href=""></a>    <span class="cf">while</span> a_parcourir:</span>
-<span id="cb8-10"><a href=""></a>        sommet <span class="op">=</span> a_parcourir.popleft()</span>
-<span id="cb8-11"><a href=""></a>        <span class="cf">for</span> u <span class="kw">in</span> G[sommet]:</span>
-<span id="cb8-12"><a href=""></a>            <span class="cf">if</span> <span class="kw">not</span> vu[u]:</span>
-<span id="cb8-13"><a href=""></a>                a_parcourir.append(u)</span>
-<span id="cb8-14"><a href=""></a>                vu[u] <span class="op">=</span> <span class="va">True</span></span>
-<span id="cb8-15"><a href=""></a>                parent[u] <span class="op">=</span> sommet</span>
-<span id="cb8-16"><a href=""></a>    <span class="cf">return</span> parent</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb8-8"><a href=""></a>    <span class="cf">while</span> a_parcourir:</span>
+<span id="cb8-9"><a href=""></a>        sommet <span class="op">=</span> a_parcourir.popleft()</span>
+<span id="cb8-10"><a href=""></a>        <span class="cf">for</span> u <span class="kw">in</span> G[sommet]:</span>
+<span id="cb8-11"><a href=""></a>            <span class="cf">if</span> <span class="kw">not</span> vu[u]:</span>
+<span id="cb8-12"><a href=""></a>                a_parcourir.append(u)</span>
+<span id="cb8-13"><a href=""></a>                vu[u] <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb8-14"><a href=""></a>                parent[u] <span class="op">=</span> sommet</span>
+<span id="cb8-15"><a href=""></a>    <span class="cf">return</span> parent</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column" style="width:44%;">
 <ul>
-<li>C’est BFS sans le <code>print</code>, avec quatre lignes de plus (surlignées) : on initialise <code>parent</code>, on le complète chaque fois qu’un nouveau sommet est vu, et on le retourne.</li>
+<li>C’est BFS sans le <code>print</code>, avec trois lignes de plus (surlignées) : on initialise <code>parent</code>, on le complète chaque fois qu’un nouveau sommet est vu, et on le retourne.</li>
 </ul>
 <div class="fragment">
 <ul>
-<li>La source <code>s</code> n’a pas de parent : par convention, on pose <code>parent[s] = s</code>. La source est ainsi le <strong>seul</strong> sommet qui est son propre parent, et <code>parent</code> garde la trace du sommet de départ du parcours.</li>
-<li><code>parent[u]</code> reste <code>None</code> si <code>u</code> n’est pas atteignable depuis <code>s</code>.</li>
+<li><code>parent[u]</code> reste <code>None</code> si <code>u</code> n’a pas de parent : c’est le cas de <code>s</code>, et des sommets qui ne sont pas atteignables depuis <code>s</code>.</li>
 </ul>
 </div>
 </div></div>
 </section>
-<section id="bfs_parents-parcours" class="slide level2 smaller">
-<h2><span class="title-code">BFS_parents</span> : parcours</h2>
+<section id="le-graphe-des-parents" class="slide level2 smaller">
+<h2>Le graphe des parents</h2>
 <div class="r-stack" style="margin-top:-10px;">
 <div class="fragment fade-out" data-fragment-index="1">
 <p><code>a_parcourir = [0]</code> <img data-src="media/33-bfs-parents-anim-0.svg" class="keep-hue" style="background-color: transparent; position:absolute; top:105px; left:15%;;width:70.0%"></p>
@@ -828,6 +826,9 @@ Le graphe des parents
 <p><code>a_parcourir = []</code> <img data-src="media/33-bfs-parents-anim-31.svg" class="keep-hue" style="background-color: transparent; position:absolute; top:105px; left:15%;;width:70.0%"></p>
 </div>
 </div>
+<div style="position:absolute; top:590px; left:0; right:0;">
+<p><span class="remark">Remarque.</span> Le dictionnaire <code>parent</code> est de la forme <code>{u: p for u in G}</code>. Si on l’assimile au dictionnaire <code>{u: [p] for u in G}</code>, cela correspond au <strong>graphe des parents</strong> lié au parcours <code>BFS(G, s)</code> : c’est le graphe où une arête dirigée <code>(u, p)</code> relie chaque sommet <code>u</code> à son parent <code>p</code>.</p>
+</div>
 </section>
 <section id="parents-et-distance" class="slide level2">
 <h2>Parents et distance</h2>
@@ -851,27 +852,32 @@ Le graphe des parents
 <section id="plus-court-chemin-à-la-source" class="slide level2 smaller">
 <h2>Plus court chemin à la source</h2>
 <ul>
-<li>Le dictionnaire <code>parent</code> retourné par <code>BFS_parents(G, s)</code> nous permet entre autres de déterminer un plus court chemin de <code>s</code> à n’importe quel sommet <code>u</code> : on <strong>remonte</strong> de parent en parent, de <code>u</code> jusqu’à <code>s</code> (le seul sommet qui est son propre parent), puis on renverse la liste.</li>
+<li>Le dictionnaire <code>parent</code> retourné par <code>BFS_parents(G, s)</code> nous permet entre autres de déterminer un plus court chemin de <code>s</code> à n’importe quel sommet <code>u</code> : on <strong>remonte</strong> de parent en parent, de <code>u</code> jusqu’à <code>s</code>, puis on renverse la liste.</li>
 </ul>
 <div class="columns">
-<div class="column" style="width:50%;">
-<div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> plus_court_chemin(parent, u):</span>
-<span id="cb9-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> parent[u] <span class="op">==</span> <span class="va">None</span>:</span>
-<span id="cb9-3"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> []</span>
-<span id="cb9-4"><a href="" aria-hidden="true" tabindex="-1"></a>    v <span class="op">=</span> u</span>
-<span id="cb9-5"><a href="" aria-hidden="true" tabindex="-1"></a>    chemin <span class="op">=</span> [v]</span>
-<span id="cb9-6"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> parent[v] <span class="op">!=</span> v:</span>
-<span id="cb9-7"><a href="" aria-hidden="true" tabindex="-1"></a>        v <span class="op">=</span> parent[v]</span>
-<span id="cb9-8"><a href="" aria-hidden="true" tabindex="-1"></a>        chemin.append(v)</span>
-<span id="cb9-9"><a href="" aria-hidden="true" tabindex="-1"></a>    chemin.reverse()</span>
-<span id="cb9-10"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> chemin</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div><div class="column" style="width:50%;">
+<div class="column" style="width:44%;">
+<div class="sourceCode" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> plus_court_chemin(parent, s, u):</span>
+<span id="cb9-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> u <span class="op">==</span> s:</span>
+<span id="cb9-3"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> [s]</span>
+<span id="cb9-4"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> parent[u] <span class="op">==</span> <span class="va">None</span>:</span>
+<span id="cb9-5"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> []</span>
+<span id="cb9-6"><a href="" aria-hidden="true" tabindex="-1"></a>    v <span class="op">=</span> u</span>
+<span id="cb9-7"><a href="" aria-hidden="true" tabindex="-1"></a>    chemin <span class="op">=</span> [v]</span>
+<span id="cb9-8"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> v <span class="op">!=</span> s:</span>
+<span id="cb9-9"><a href="" aria-hidden="true" tabindex="-1"></a>        v <span class="op">=</span> parent[v]</span>
+<span id="cb9-10"><a href="" aria-hidden="true" tabindex="-1"></a>        chemin.append(v)</span>
+<span id="cb9-11"><a href="" aria-hidden="true" tabindex="-1"></a>    chemin.reverse()</span>
+<span id="cb9-12"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> chemin</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column" style="width:56%;">
 <ul>
-<li class="fragment">La source est lue dans <code>parent</code> : pas besoin de <code>s</code> en argument.</li>
+<li class="fragment">Si <code>u</code> est la source <code>s</code>, le chemin est <code>[s]</code>. Ce cas est traité à part, car <code>parent[s]</code> vaut aussi <code>None</code>.</li>
 <li class="fragment">Si <code>u</code> n’est pas atteignable depuis <code>s</code>, il n’y a pas de chemin : on retourne <code>[]</code>.</li>
 <li class="fragment">Comme la distance à <code>s</code> augmente de 1 d’un parent à son enfant, chaque fois que la variable <code>v</code> est réaffectée à son parent, la distance entre <code>s</code> et <code>v</code> diminue de 1. Le chemin a donc <span class="math inline">\(\mathrm{distance}(s, u)\)</span> arêtes : c’est un plus court chemin.</li>
 </ul>
 </div></div>
+<div class="fragment">
+<p><span class="remark">Remarque.</span> Les arguments <code>parent</code> et <code>s</code> sont liés : <code>parent</code> doit venir de <code>BFS_parents(G, s)</code> avec le <strong>même</strong> <code>s</code>. Pour changer de source, il faut recalculer <code>parent</code>.</p>
+</div>
 </section>
 <section id="remarque-des-parents-aux-enfants" class="slide level2 smaller">
 <h2>Remarque : des parents aux enfants</h2>
@@ -897,27 +903,27 @@ Le graphe des parents
 <ul>
 <li>Dans un graphe non dirigé, un <strong>cycle</strong> est une suite d’au moins trois sommets distincts, où chacun est relié au suivant par une arête, et le dernier au premier.</li>
 <li>Un graphe non dirigé est <strong>connexe</strong> si deux sommets quelconques sont toujours reliés par un chemin.</li>
-<li>Un graphe non dirigé connexe et sans cycle est un <strong>arbre</strong>.</li>
+<li>Un graphe non dirigé connexe et sans cycle est un <strong>arbre</strong>. Ce sont exactement les graphes où deux sommets quelconques sont reliés par un <strong>unique</strong> chemin.</li>
 </ul>
 <div class="columns" style="text-align: center; margin-top:-10px;">
 <div class="column" style="width:33%;">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="media/20-tree-G1-1.svg" class="invert-colors" style="width:62.0%"></p>
+<p><img data-src="media/20-tree-G1-1.svg" class="invert-colors" style="width:52.0%"></p>
 <figcaption><span class="math inline">\(G_1\)</span> : un arbre</figcaption>
 </figure>
 </div>
 </div><div class="column" style="width:33%;">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="media/20-tree-G2-1.svg" class="invert-colors" style="width:62.0%"></p>
+<p><img data-src="media/20-tree-G2-1.svg" class="invert-colors" style="width:52.0%"></p>
 <figcaption><span class="math inline">\(G_2\)</span> : connexe, avec un cycle</figcaption>
 </figure>
 </div>
 </div><div class="column" style="width:33%;">
 <div class="quarto-figure quarto-figure-center">
 <figure>
-<p><img data-src="media/20-tree-G3-1.svg" class="invert-colors" style="width:62.0%"></p>
+<p><img data-src="media/20-tree-G3-1.svg" class="invert-colors" style="width:52.0%"></p>
 <figcaption><span class="math inline">\(G_3\)</span> : pas connexe</figcaption>
 </figure>
 </div>
@@ -925,8 +931,9 @@ Le graphe des parents
 </section>
 <section id="le-graphe-des-parents-est-un-arbre" class="slide level2 smaller">
 <h2>Le graphe des parents est un arbre</h2>
+<p>Soit <code>G</code> un graphe non dirigé et connexe. <code>BFS_parents(G, s)</code> parcourt <code>G</code> en largeur depuis <code>s</code> et produit le graphe des parents.</p>
 <div class="columns" style="display:flex; align-items:center;">
-<div class="column" style="width:52%;">
+<div class="column" style="width:64%;">
 <ul>
 <li>Si on oublie le sens des flèches, le graphe des parents de <code>BFS_parents(G, s)</code> est un <strong>arbre</strong> :
 <ul>
@@ -934,14 +941,19 @@ Le graphe des parents
 <li>il est <strong>sans cycle</strong> : le sommet le plus bas d’un cycle aurait deux voisins dans la rangée du dessus, donc deux parents.</li>
 </ul></li>
 </ul>
-<div class="fragment">
-<ul>
-<li>Si <code>G</code> est connexe, cet arbre a les <strong>mêmes sommets</strong> que <code>G</code> et une <strong>partie de ses arêtes</strong> : on dit que c’est un <strong>arbre couvrant</strong> de <code>G</code>.</li>
-</ul>
-</div>
-</div><div class="column" style="width:48%;">
+</div><div class="column" style="width:36%;">
 <p><img data-src="media/37-arbre-parents-1.svg" class="keep-hue" style="width:100.0%"></p>
 </div></div>
+<div class="fragment">
+<ul>
+<li>Dans cet arbre, l’unique chemin de <code>u</code> à <code>s</code> remonte de parent en parent : c’est le chemin calculé par <code>plus_court_chemin</code>, donc un <strong>plus court chemin</strong> de <code>s</code> à <code>u</code> dans <code>G</code>.</li>
+</ul>
+</div>
+<div class="fragment">
+<ul>
+<li>Cet arbre a les <strong>mêmes sommets</strong> que <code>G</code> et une <strong>partie de ses arêtes</strong> : on dit que c’est un <strong>arbre couvrant</strong> de <code>G</code>. <a href="https://en.wikipedia.org/wiki/Minimum_spanning_tree">De nombreuses questions</a> sur les graphes peuvent être résolues par la recherche d’un arbre couvrant.</li>
+</ul>
+</div>
 </section>
 <section id="applications" class="slide level2 center">
 <h2></h2>
@@ -969,50 +981,50 @@ Résoudre un problème avec un plus court chemin
 <section id="applications-la-recette" class="slide level2">
 <h2>Applications : la recette</h2>
 <ol type="1">
-<li><p><strong>États</strong> : quels sont les sommets ? En Python, un état est souvent un <strong>tuple</strong>, qui peut servir de clé de dictionnaire car il est non mutable.</p></li>
-<li><p><strong>Coups</strong> : quelles sont les arêtes ? Le graphe est-il <strong>dirigé</strong> ?</p></li>
+<li><p><strong>États</strong> : quels sont les sommets ?</p></li>
+<li><p><strong>Coups</strong> : quelles sont les arêtes ?</p></li>
 <li><p><strong>Graphe</strong> : on écrit une fonction <code>voisins(etat)</code> qui retourne la liste des états atteignables en un coup depuis <code>etat</code>, puis on construit les listes d’adjacence</p>
-<div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> {etat: voisins(etat) <span class="cf">for</span> etat <span class="kw">in</span> etats}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div></li>
+<div class="sourceCode" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> {e: voisins(e) <span class="cf">for</span> e <span class="kw">in</span> etats}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div></li>
 <li><p><strong>Résolution</strong> : on lance BFS depuis l’état de départ, puis on remonte les parents depuis l’état d’arrivée</p>
 <div class="sourceCode" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="" aria-hidden="true" tabindex="-1"></a>parent <span class="op">=</span> BFS_parents(G, depart)</span>
-<span id="cb11-2"><a href="" aria-hidden="true" tabindex="-1"></a>chemin <span class="op">=</span> plus_court_chemin(parent, arrivee)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div></li>
+<span id="cb11-2"><a href="" aria-hidden="true" tabindex="-1"></a>chemin <span class="op">=</span> plus_court_chemin(parent, depart, arrivee)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div></li>
 </ol>
 </section>
-<section id="de-1-à-100-problème-et-graphe" class="slide level2">
-<h2>De 1 à 100 : problème et graphe</h2>
+<section id="de-2-à-100-problème-et-graphe" class="slide level2">
+<h2>De 2 à 100 : problème et graphe</h2>
 <ul>
-<li>On part du nombre <strong>1</strong>. À chaque coup, on peut <strong>ajouter 1</strong> ou <strong>multiplier par 2</strong>.</li>
+<li>On part du nombre <strong>2</strong>. À chaque coup, on peut <strong>ajouter 1</strong> ou <strong>multiplier par 2</strong>.</li>
 <li>Quel est le <strong>plus petit nombre de coups</strong> pour atteindre exactement <strong>100</strong> ?</li>
 </ul>
 <div class="fragment">
 <ul>
-<li>Une façon de faire serait de doubler tant qu’on peut, <span class="math inline">\(1, 2, 4, \ldots, 64\)</span> en 6 coups, puis d’ajouter 36 fois 1 : <strong>42 coups</strong>. Peut-on faire mieux ?</li>
+<li>Une façon de faire serait de doubler tant qu’on peut, <span class="math inline">\(2, 4, 8, \ldots, 64\)</span> en 5 coups, puis d’ajouter 36 fois 1 : <strong>41 coups</strong>. Peut-on faire mieux ?</li>
 </ul>
 </div>
 <div class="fragment">
 <ul>
-<li><strong>États</strong> : les nombres de 1 à 100. On ne dépasse jamais 100, car les deux coups font grandir le nombre.</li>
+<li><strong>États</strong> : les nombres de 2 à 100. On ne dépasse jamais 100, car les deux coups font grandir le nombre.</li>
 <li><strong>Coups</strong> : de <code>x</code> vers <code>x + 1</code> et vers <code>2 * x</code>, sans dépasser 100. Le graphe est <strong>dirigé</strong> : on ne revient jamais à un nombre plus petit.</li>
-<li>Départ : <code>1</code>. Arrivée : <code>100</code>.</li>
+<li>Départ : <code>2</code>. Arrivée : <code>100</code>.</li>
 </ul>
 </div>
 </section>
-<section id="de-1-à-100-code" class="slide level2">
-<h2>De 1 à 100 : code</h2>
+<section id="de-2-à-100-code" class="slide level2">
+<h2>De 2 à 100 : code</h2>
 <div class="sourceCode" id="cb12" style="font-size:24px;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> voisins(x):</span>
-<span id="cb12-2"><a href="" aria-hidden="true" tabindex="-1"></a>    candidats <span class="op">=</span> [x <span class="op">+</span> <span class="dv">1</span>, <span class="dv">2</span> <span class="op">*</span> x]</span>
-<span id="cb12-3"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [c <span class="cf">for</span> c <span class="kw">in</span> candidats <span class="cf">if</span> c <span class="op">&lt;=</span> <span class="dv">100</span>]</span>
+<span id="cb12-2"><a href="" aria-hidden="true" tabindex="-1"></a>    cands <span class="op">=</span> [x <span class="op">+</span> <span class="dv">1</span>, <span class="dv">2</span> <span class="op">*</span> x]</span>
+<span id="cb12-3"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [c <span class="cf">for</span> c <span class="kw">in</span> cands <span class="cf">if</span> c <span class="op">&lt;=</span> <span class="dv">100</span>]</span>
 <span id="cb12-4"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-5"><a href="" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> {x: voisins(x) <span class="cf">for</span> x <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">101</span>)}</span>
-<span id="cb12-6"><a href="" aria-hidden="true" tabindex="-1"></a>parent <span class="op">=</span> BFS_parents(G, <span class="dv">1</span>)</span>
-<span id="cb12-7"><a href="" aria-hidden="true" tabindex="-1"></a>chemin <span class="op">=</span> plus_court_chemin(parent, <span class="dv">100</span>)</span>
+<span id="cb12-5"><a href="" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> {x: voisins(x) <span class="cf">for</span> x <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, <span class="dv">101</span>)}</span>
+<span id="cb12-6"><a href="" aria-hidden="true" tabindex="-1"></a>parent <span class="op">=</span> BFS_parents(G, <span class="dv">2</span>)</span>
+<span id="cb12-7"><a href="" aria-hidden="true" tabindex="-1"></a>chemin <span class="op">=</span> plus_court_chemin(parent, <span class="dv">2</span>, <span class="dv">100</span>)</span>
 <span id="cb12-8"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(chemin)</span>
 <span id="cb12-9"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(chemin) <span class="op">-</span> <span class="dv">1</span>, <span class="st">'coups'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <ul>
-<li class="fragment">On trouve une solution en <strong>8 coups</strong>, bien mieux que 42 :</li>
+<li class="fragment">On trouve une solution en <strong>7 coups</strong>, bien mieux que 41 :</li>
 </ul>
 <div class="fragment">
-<p><span class="math display">\[1 \xrightarrow{\times 2} 2 \xrightarrow{+1} 3 \xrightarrow{\times 2} 6 \xrightarrow{\times 2} 12 \xrightarrow{\times 2} 24 \xrightarrow{+1} 25 \xrightarrow{\times 2} 50 \xrightarrow{\times 2} 100\]</span></p>
+<p><span class="math display">\[2 \xrightarrow{+1} 3 \xrightarrow{\times 2} 6 \xrightarrow{\times 2} 12 \xrightarrow{\times 2} 24 \xrightarrow{+1} 25 \xrightarrow{\times 2} 50 \xrightarrow{\times 2} 100\]</span></p>
 </div>
 </section>
 <section id="le-cadenas-problème" class="slide level2">
@@ -1041,37 +1053,32 @@ Résoudre un problème avec un plus court chemin
 <li class="fragment">Départ : <code>(0, 0, 0)</code>. Arrivée : <code>(1, 2, 3)</code>.</li>
 </ul>
 </section>
-<section id="le-cadenas-code" class="slide level2">
+<section id="le-cadenas-code" class="slide level2 smaller">
 <h2>Le cadenas : code</h2>
 <div class="small-code aere">
-<div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> voisins(etat):</span>
-<span id="cb13-2"><a href="" aria-hidden="true" tabindex="-1"></a>    a, b, c <span class="op">=</span> etat</span>
-<span id="cb13-3"><a href="" aria-hidden="true" tabindex="-1"></a>    V <span class="op">=</span> []</span>
-<span id="cb13-4"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> d <span class="kw">in</span> [<span class="dv">1</span>, <span class="op">-</span><span class="dv">1</span>]:</span>
-<span id="cb13-5"><a href="" aria-hidden="true" tabindex="-1"></a>        V.append(((a <span class="op">+</span> d) <span class="op">%</span> <span class="dv">10</span>, b, c))</span>
-<span id="cb13-6"><a href="" aria-hidden="true" tabindex="-1"></a>        V.append((a, (b <span class="op">+</span> d) <span class="op">%</span> <span class="dv">10</span>, c))</span>
-<span id="cb13-7"><a href="" aria-hidden="true" tabindex="-1"></a>        V.append((a, b, (c <span class="op">+</span> d) <span class="op">%</span> <span class="dv">10</span>))</span>
-<span id="cb13-8"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [u <span class="cf">for</span> u <span class="kw">in</span> V <span class="cf">if</span> u[<span class="dv">0</span>] <span class="op">+</span> u[<span class="dv">1</span>] <span class="op">+</span> u[<span class="dv">2</span>] <span class="op">!=</span> <span class="dv">5</span>]</span>
+<div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> voisins(t):</span>
+<span id="cb13-2"><a href="" aria-hidden="true" tabindex="-1"></a>    a, b, c <span class="op">=</span> t</span>
+<span id="cb13-3"><a href="" aria-hidden="true" tabindex="-1"></a>    cands <span class="op">=</span> []</span>
+<span id="cb13-4"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> d <span class="kw">in</span> [<span class="op">-</span><span class="dv">1</span>, <span class="op">+</span><span class="dv">1</span>]:</span>
+<span id="cb13-5"><a href="" aria-hidden="true" tabindex="-1"></a>        cands.append(((a <span class="op">+</span> d) <span class="op">%</span> <span class="dv">10</span>, b, c))</span>
+<span id="cb13-6"><a href="" aria-hidden="true" tabindex="-1"></a>        cands.append((a, (b <span class="op">+</span> d) <span class="op">%</span> <span class="dv">10</span>, c))</span>
+<span id="cb13-7"><a href="" aria-hidden="true" tabindex="-1"></a>        cands.append((a, b, (c <span class="op">+</span> d) <span class="op">%</span> <span class="dv">10</span>))</span>
+<span id="cb13-8"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [u <span class="cf">for</span> u <span class="kw">in</span> cands <span class="cf">if</span> u[<span class="dv">0</span>] <span class="op">+</span> u[<span class="dv">1</span>] <span class="op">+</span> u[<span class="dv">2</span>] <span class="op">!=</span> <span class="dv">5</span>]</span>
 <span id="cb13-9"><a href="" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-10"><a href="" aria-hidden="true" tabindex="-1"></a>etats <span class="op">=</span> [(a, b, c) <span class="cf">for</span> a <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">10</span>) <span class="cf">for</span> b <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">10</span>)</span>
 <span id="cb13-11"><a href="" aria-hidden="true" tabindex="-1"></a>         <span class="cf">for</span> c <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">10</span>) <span class="cf">if</span> a <span class="op">+</span> b <span class="op">+</span> c <span class="op">!=</span> <span class="dv">5</span>]</span>
 <span id="cb13-12"><a href="" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> {etat: voisins(etat) <span class="cf">for</span> etat <span class="kw">in</span> etats}</span>
 <span id="cb13-13"><a href="" aria-hidden="true" tabindex="-1"></a>parent <span class="op">=</span> BFS_parents(G, (<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>))</span>
-<span id="cb13-14"><a href="" aria-hidden="true" tabindex="-1"></a>chemin <span class="op">=</span> plus_court_chemin(parent, (<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>))</span>
+<span id="cb13-14"><a href="" aria-hidden="true" tabindex="-1"></a>chemin <span class="op">=</span> plus_court_chemin(parent, (<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>), (<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>))</span>
 <span id="cb13-15"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(chemin)</span>
 <span id="cb13-16"><a href="" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(chemin) <span class="op">-</span> <span class="dv">1</span>, <span class="st">'coups'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-</section>
-<section id="le-cadenas-solution" class="slide level2">
-<h2>Le cadenas : solution</h2>
 <ul>
-<li>On trouve une solution en <strong>10 coups</strong> :</li>
+<li class="fragment">On trouve une solution en <strong>10 coups</strong> :</li>
 </ul>
-<p><span class="math display">\[000 \to 100 \to 110 \to 120 \to 129 \to 128 \to 127 \to 126 \to 125 \to 124 \to 123\]</span></p>
-<ul>
-<li class="fragment">Sans le piège, 6 coups suffiraient (<span class="math inline">\(1 + 2 + 3\)</span>). Pourquoi faut-il faire le tour avec la dernière molette ?</li>
-<li class="fragment">À chaque coup, la somme des chiffres augmente ou diminue de 1, sauf quand une molette passe de 9 à 0 ou de 0 à 9 : la somme saute alors de 9. Pour passer de la somme 0 (<code>000</code>) à la somme 6 (<code>123</code>) sans jamais valoir 5, il faut un tel saut : de <code>120</code> à <code>129</code>, la somme passe de 3 à 12.</li>
-</ul>
+<div class="fragment" style="margin-top:-30px;">
+<p><span class="math display">\[000 \to 900 \to 910 \to 920 \to 930 \to 931 \to 932 \to 933 \to 033 \to 133 \to 123\]</span></p>
+</div>
 </section>
 <section id="une-limitation-de-cette-approche-la-taille-du-graphe" class="slide level2 titre-long">
 <h2>Une limitation de cette approche : la taille du graphe</h2>
@@ -1079,7 +1086,7 @@ Résoudre un problème avec un plus court chemin
 <li><code>BFS_parents</code> prend un temps <span class="math inline">\(\Theta(n + m)\)</span>, où <span class="math inline">\(n\)</span> est le nombre d’états et <span class="math inline">\(m\)</span> le nombre de coups : la méthode marche tant que le graphe des états tient en mémoire.</li>
 </ul>
 <ul>
-<li class="fragment">De 1 à 100 : 100 états. Cadenas : 979 états. C’est instantané.</li>
+<li class="fragment">De 2 à 100 : 99 états. Cadenas : 979 états. C’est instantané.</li>
 <li class="fragment">Taquin <span class="math inline">\(3 \times 3\)</span> (huit pièces à faire glisser dans une grille) : <span class="math inline">\(9! = 362\,880\)</span> états, dont la moitié sont atteignables. C’est encore faisable en quelques secondes.</li>
 <li class="fragment">Rubik’s Cube : environ <span class="math inline">\(4{,}3 \times 10^{19}\)</span> états. Impossible de construire le graphe ! Il a fallu d’autres idées (et beaucoup de calcul) pour démontrer, en 2010, que 20 mouvements suffisent toujours.</li>
 </ul>
