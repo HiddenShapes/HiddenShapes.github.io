@@ -938,7 +938,7 @@ Le graphe des parents
 <li>Si on oublie le sens des flèches, le graphe des parents de <code>BFS_parents(G, s)</code> est un <strong>arbre</strong> :
 <ul>
 <li>il est <strong>connexe</strong> : depuis chaque sommet, on remonte les parents jusqu’à <code>s</code> ;</li>
-<li>il est <strong>sans cycle</strong> : le sommet le plus bas d’un cycle aurait deux voisins dans la rangée du dessus, donc deux parents.</li>
+<li>il est <strong>sans cycle</strong> : chaque nouvelle flèche part d’un sommet qui vient d’être vu et n’a encore aucune flèche, donc elle ne peut pas fermer un cycle.</li>
 </ul></li>
 </ul>
 </div><div class="column" style="width:36%;">

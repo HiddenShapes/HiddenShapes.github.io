@@ -420,7 +420,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </div>
 <ul>
 <li><p>Au dernier cours, nous avons codé BFS de la manière suivante :</p>
-<div id="2066277b" class="cell" data-execution_count="1">
+<div id="52b2def0" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> BFS(G, s):</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    a_parcourir <span class="op">=</span> [s]</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    vu <span class="op">=</span> {u: <span class="va">False</span> <span class="cf">for</span> u <span class="kw">in</span> G}</span>
@@ -498,7 +498,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <li><p><code>append()</code> et <code>popleft()</code> implémentent les opérations d’une <strong>file</strong>.</p></li>
 </ul>
 <p>Voici une démonstration des opérations sur une <code>deque</code> :</p>
-<div id="3cae70cb" class="cell" data-execution_count="2">
+<div id="d61a2cfd" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> collections <span class="im">import</span> deque</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> deque([<span class="dv">1</span>])</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">type</span>(d))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -506,7 +506,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <pre><code>&lt;class 'collections.deque'&gt;</code></pre>
 </div>
 </div>
-<div id="d0b54aaf" class="cell" data-execution_count="3">
+<div id="03748677" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>d.append(<span class="dv">2</span>)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>d.append(<span class="dv">3</span>)</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(d)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -514,7 +514,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <pre><code>deque([1, 2, 3])</code></pre>
 </div>
 </div>
-<div id="1303e62f" class="cell" data-execution_count="4">
+<div id="80a1bed5" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>d.appendleft(<span class="dv">4</span>)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>d.appendleft(<span class="dv">5</span>)</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(d)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -522,7 +522,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <pre><code>deque([5, 4, 1, 2, 3])</code></pre>
 </div>
 </div>
-<div id="9f6e2117" class="cell" data-execution_count="5">
+<div id="622a2d98" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(d.pop())</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(d.popleft())</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(d)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -533,7 +533,7 @@ deque([4, 1, 2])</code></pre>
 </div>
 </div>
 <p>Si on appelle <code>pop()</code> sur une <code>deque</code> vide, on obtient une erreur :</p>
-<div id="3e79e34f" class="cell" data-execution_count="6">
+<div id="485244e0" class="cell" data-execution_count="6">
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> deque()</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(d)</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(d.pop())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
@@ -558,7 +558,7 @@ Cell <span class="ansi-green-fg">In[6], line 3</span>
 <h2 class="anchored" data-anchor-id="bfs-optimisé-code">BFS optimisé : code</h2>
 <ul>
 <li><p>En remplaçant la liste <code>a_parcourir</code> par une <code>deque</code>, on obtient une version optimisée de BFS :</p>
-<div id="e98887ad" class="cell" data-execution_count="7">
+<div id="7d6a543e" class="cell" data-execution_count="7">
 <div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> collections <span class="im">import</span> deque</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> BFS(G, s):</span>
@@ -624,7 +624,7 @@ Cell <span class="ansi-green-fg">In[6], line 3</span>
 </section>
 <section id="bfs_parents-code" class="level2">
 <h2 class="anchored" data-anchor-id="bfs_parents-code"><code>BFS_parents</code> : code</h2>
-<div id="eb08623f" class="cell" data-execution_count="8">
+<div id="0c91ab28" class="cell" data-execution_count="8">
 <div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> collections <span class="im">import</span> deque</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> BFS_parents(G, s):</span>
@@ -935,7 +935,7 @@ Cell <span class="ansi-green-fg">In[6], line 3</span>
 <h2 class="anchored" data-anchor-id="plus-court-chemin-à-la-source">Plus court chemin à la source</h2>
 <ul>
 <li><p>Le dictionnaire <code>parent</code> retourné par <code>BFS_parents(G, s)</code> nous permet entre autres de déterminer un plus court chemin de <code>s</code> à n’importe quel sommet <code>u</code> : on <strong>remonte</strong> de parent en parent, de <code>u</code> jusqu’à <code>s</code>, puis on renverse la liste.</p>
-<div id="4add97ce" class="cell" data-execution_count="9">
+<div id="75b86a07" class="cell" data-execution_count="9">
 <div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> plus_court_chemin(parent, s, u):</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> u <span class="op">==</span> s:</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> [s]</span>
@@ -1022,7 +1022,7 @@ Cell <span class="ansi-green-fg">In[6], line 3</span>
 <li>Si on oublie le sens des flèches, le graphe des parents de <code>BFS_parents(G, s)</code> est un <strong>arbre</strong> :
 <ul>
 <li>il est <strong>connexe</strong> : depuis chaque sommet, on remonte les parents jusqu’à <code>s</code> ;</li>
-<li>il est <strong>sans cycle</strong> : le sommet le plus bas d’un cycle aurait deux voisins dans la rangée du dessus, donc deux parents.</li>
+<li>il est <strong>sans cycle</strong> : chaque nouvelle flèche part d’un sommet qui vient d’être vu et n’a encore aucune flèche, donc elle ne peut pas fermer un cycle.</li>
 </ul></li>
 <li>Dans cet arbre, l’unique chemin de <code>u</code> à <code>s</code> remonte de parent en parent : c’est le chemin calculé par <code>plus_court_chemin</code>, donc un <strong>plus court chemin</strong> de <code>s</code> à <code>u</code> dans <code>G</code>.</li>
 <li>Cet arbre a les <strong>mêmes sommets</strong> que <code>G</code> et une <strong>partie de ses arêtes</strong> : on dit que c’est un <strong>arbre couvrant</strong> de <code>G</code>. <a href="https://en.wikipedia.org/wiki/Minimum_spanning_tree">De nombreuses questions</a> sur les graphes peuvent être résolues par la recherche d’un arbre couvrant.</li>
@@ -1073,7 +1073,7 @@ Cell <span class="ansi-green-fg">In[6], line 3</span>
 </section>
 <section id="de-2-à-100-code" class="level2">
 <h2 class="anchored" data-anchor-id="de-2-à-100-code">De 2 à 100 : code</h2>
-<div id="18e2e0b7" class="cell" data-execution_count="10">
+<div id="f79f0f31" class="cell" data-execution_count="10">
 <div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> voisins(x):</span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    cands <span class="op">=</span> [x <span class="op">+</span> <span class="dv">1</span>, <span class="dv">2</span> <span class="op">*</span> x]</span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [c <span class="cf">for</span> c <span class="kw">in</span> cands <span class="cf">if</span> c <span class="op">&lt;=</span> <span class="dv">100</span>]</span>
@@ -1119,7 +1119,7 @@ Cell <span class="ansi-green-fg">In[6], line 3</span>
 </section>
 <section id="le-cadenas-code" class="level2">
 <h2 class="anchored" data-anchor-id="le-cadenas-code">Le cadenas : code</h2>
-<div id="4640677d" class="cell" data-execution_count="11">
+<div id="69c49338" class="cell" data-execution_count="11">
 <div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> voisins(t):</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    a, b, c <span class="op">=</span> t</span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    cands <span class="op">=</span> []</span>

@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.33">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Leonard Hardiman et Ghid Maatouk">
+
+<title>Informatique et Calcul Scientifique</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="cours11_ICS-doc_files/libs/clipboard/clipboard.min.js"></script>
+<script src="cours11_ICS-doc_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="cours11_ICS-doc_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="cours11_ICS-doc_files/libs/quarto-html/popper.min.js"></script>
+<script src="cours11_ICS-doc_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="cours11_ICS-doc_files/libs/quarto-html/anchor.min.js"></script>
+<link href="cours11_ICS-doc_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="cours11_ICS-doc_files/libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="cours11_ICS-doc_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="cours11_ICS-doc_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="cours11_ICS-doc_files/libs/bootstrap/bootstrap-793d2f895026c625e46f27d038bf7b40.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="custom-doc.css">
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active" data-toc-expanded="99">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#bfs-avec-une-file" id="toc-bfs-avec-une-file" class="nav-link active" data-scroll-target="#bfs-avec-une-file">BFS avec une file</a>
+  <ul class="collapse">
+  <li><a href="#rappel-bfs" id="toc-rappel-bfs" class="nav-link" data-scroll-target="#rappel-bfs">Rappel : BFS</a></li>
+  <li><a href="#file" id="toc-file" class="nav-link" data-scroll-target="#file">File</a></li>
+  <li><a href="#collections.deque" id="toc-collections.deque" class="nav-link" data-scroll-target="#collections.deque"><code>collections.deque</code></a></li>
+  <li><a href="#bfs-optimisé-code" id="toc-bfs-optimisé-code" class="nav-link" data-scroll-target="#bfs-optimisé-code">BFS optimisé : code</a></li>
+  <li><a href="#bfs-optimisé-temps-de-parcours" id="toc-bfs-optimisé-temps-de-parcours" class="nav-link" data-scroll-target="#bfs-optimisé-temps-de-parcours">BFS optimisé : temps de parcours</a></li>
+  </ul></li>
+  <li><a href="#le-graphe-des-parents" id="toc-le-graphe-des-parents" class="nav-link" data-scroll-target="#le-graphe-des-parents">Le graphe des parents</a>
+  <ul class="collapse">
+  <li><a href="#parent-et-enfant" id="toc-parent-et-enfant" class="nav-link" data-scroll-target="#parent-et-enfant">Parent et enfant</a></li>
+  <li><a href="#bfs_parents-code" id="toc-bfs_parents-code" class="nav-link" data-scroll-target="#bfs_parents-code"><code>BFS_parents</code> : code</a></li>
+  <li><a href="#le-graphe-des-parents-1" id="toc-le-graphe-des-parents-1" class="nav-link" data-scroll-target="#le-graphe-des-parents-1">Le graphe des parents</a></li>
+  <li><a href="#parents-et-distance" id="toc-parents-et-distance" class="nav-link" data-scroll-target="#parents-et-distance">Parents et distance</a></li>
+  <li><a href="#plus-court-chemin-à-la-source" id="toc-plus-court-chemin-à-la-source" class="nav-link" data-scroll-target="#plus-court-chemin-à-la-source">Plus court chemin à la source</a></li>
+  <li><a href="#remarque-des-parents-aux-enfants" id="toc-remarque-des-parents-aux-enfants" class="nav-link" data-scroll-target="#remarque-des-parents-aux-enfants">Remarque : des parents aux enfants</a></li>
+  <li><a href="#arbres" id="toc-arbres" class="nav-link" data-scroll-target="#arbres">Arbres</a></li>
+  <li><a href="#le-graphe-des-parents-est-un-arbre" id="toc-le-graphe-des-parents-est-un-arbre" class="nav-link" data-scroll-target="#le-graphe-des-parents-est-un-arbre">Le graphe des parents est un arbre</a></li>
+  </ul></li>
+  <li><a href="#applications" id="toc-applications" class="nav-link" data-scroll-target="#applications">Applications</a>
+  <ul class="collapse">
+  <li><a href="#applications-le-principe" id="toc-applications-le-principe" class="nav-link" data-scroll-target="#applications-le-principe">Applications : le principe</a></li>
+  <li><a href="#applications-la-recette" id="toc-applications-la-recette" class="nav-link" data-scroll-target="#applications-la-recette">Applications : la recette</a></li>
+  <li><a href="#de-2-à-100-problème-et-graphe" id="toc-de-2-à-100-problème-et-graphe" class="nav-link" data-scroll-target="#de-2-à-100-problème-et-graphe">De 2 à 100 : problème et graphe</a></li>
+  <li><a href="#de-2-à-100-code" id="toc-de-2-à-100-code" class="nav-link" data-scroll-target="#de-2-à-100-code">De 2 à 100 : code</a></li>
+  <li><a href="#le-cadenas-problème" id="toc-le-cadenas-problème" class="nav-link" data-scroll-target="#le-cadenas-problème">Le cadenas : problème</a></li>
+  <li><a href="#le-cadenas-graphe" id="toc-le-cadenas-graphe" class="nav-link" data-scroll-target="#le-cadenas-graphe">Le cadenas : graphe</a></li>
+  <li><a href="#le-cadenas-code" id="toc-le-cadenas-code" class="nav-link" data-scroll-target="#le-cadenas-code">Le cadenas : code</a></li>
+  <li><a href="#une-limitation-de-cette-approche-la-taille-du-graphe" id="toc-une-limitation-de-cette-approche-la-taille-du-graphe" class="nav-link" data-scroll-target="#une-limitation-de-cette-approche-la-taille-du-graphe">Une limitation de cette approche : la taille du graphe</a></li>
+  </ul></li>
+  <li><a href="#graphes-pondérés" id="toc-graphes-pondérés" class="nav-link" data-scroll-target="#graphes-pondérés">Graphes pondérés</a>
+  <ul class="collapse">
+  <li><a href="#plus-court-chemin-graphes-pondérés" id="toc-plus-court-chemin-graphes-pondérés" class="nav-link" data-scroll-target="#plus-court-chemin-graphes-pondérés">Plus court chemin : graphes pondérés</a></li>
+  <li><a href="#plus-court-chemin-algorithmes-avancés" id="toc-plus-court-chemin-algorithmes-avancés" class="nav-link" data-scroll-target="#plus-court-chemin-algorithmes-avancés">Plus court chemin : algorithmes avancés</a></li>
+  </ul></li>
+  </ul>
+</nav>
+</div>
+<main class="content" id="quarto-document-content">
+<script type="text/x-mathjax-config">
+    MathJax.Hub.Config({
+        "HTML-CSS": {
+          scale: 100,
+          linebreaks: { automatic: true },
+      		mtextFontInherit: true
+        }});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('.frame-viewer').forEach(function (viewer) {
+    var frames = Array.prototype.filter.call(
+      viewer.children,
+      function (el) { return el.classList && el.classList.contains('frame'); }
+    );
+    if (frames.length < 2) return;
+
+    viewer.setAttribute('tabindex', '0');
+
+    /* Cours 8 : les étapes sont empilées dans une grille (.frame-stack) et seule la visibilité change,
+       pour que la hauteur reste celle de la plus grande étape et que la page ne saute pas au clic. */
+    var stack = document.createElement('div');
+    stack.className = 'frame-stack';
+    viewer.insertBefore(stack, frames[0]);
+    frames.forEach(function (f) { stack.appendChild(f); });
+
+    var controls = document.createElement('div');
+    controls.className = 'frame-controls';
+
+    var prev = document.createElement('button');
+    prev.type = 'button';
+    prev.className = 'btn btn-sm btn-outline-secondary frame-prev';
+    prev.textContent = '← Précédent';
+
+    var counter = document.createElement('span');
+    counter.className = 'frame-counter';
+
+    var next = document.createElement('button');
+    next.type = 'button';
+    next.className = 'btn btn-sm btn-outline-secondary frame-next';
+    next.textContent = 'Suivant →';
+
+    controls.appendChild(prev);
+    controls.appendChild(counter);
+    controls.appendChild(next);
+    viewer.appendChild(controls);
+
+    var current = 0;
+    function show(i) {
+      current = Math.max(0, Math.min(frames.length - 1, i));
+      frames.forEach(function (f, k) {
+        f.style.visibility = (k === current) ? '' : 'hidden';
+        f.setAttribute('aria-hidden', k === current ? 'false' : 'true');
+      });
+      counter.textContent = (current + 1) + ' / ' + frames.length;
+      prev.disabled = (current === 0);
+      next.disabled = (current === frames.length - 1);
+    }
+    prev.addEventListener('click', function () { show(current - 1); });
+    next.addEventListener('click', function () { show(current + 1); });
+    viewer.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft')  { show(current - 1); e.preventDefault(); }
+      if (e.key === 'ArrowRight') { show(current + 1); e.preventDefault(); }
+    });
+    show(0);
+  });
+});
+</script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('.spoiler').forEach(function (sp) {
+    var overlay = document.createElement('div');
+    overlay.className = 'spoiler-overlay';
+    overlay.textContent = 'Cliquez pour révéler';
+    sp.appendChild(overlay);
+    overlay.addEventListener('click', function () {
+      sp.classList.add('revealed');
+    });
+  });
+});
+</script>
+
+<script>
+/* Light/dark switch for the slides. Light is the default; the choice is
+   remembered per browser so a lecturer who prefers dark sets it once. Applied
+   before the slides are painted so it does not flash.
+   The switch is a small pill pinned to the top-right of the viewport, shown
+   on the title slide only so nothing sits in the corner during the lecture.
+   Deck pages only: the notes pages load the same header. */
+(function () {
+  var KEY = 'ics-slide-theme';
+  var root = document.documentElement;
+
+  /* header.html is included at the top of <body>, so the head is already
+     parsed and the reveal stylesheet is the reliable "this is a deck" marker. */
+  if (!document.querySelector('link[href*="revealjs/dist/reveal.css"]')) return;
+
+  var btn = null;
+
+  function apply(theme) {
+    var light = theme === 'light';
+    root.classList.toggle('ics-light', light);
+    if (btn) {
+      btn.setAttribute('aria-checked', light ? 'true' : 'false');
+      btn.title = light ? 'Passer au thème sombre' : 'Passer au thème clair';
+    }
+    /* canvas drawings cannot follow CSS, so they listen for this */
+    document.dispatchEvent(new CustomEvent('ics-theme-change', { detail: theme }));
+  }
+
+  var stored = null;
+  try { stored = localStorage.getItem(KEY); } catch (e) {}
+  apply(stored === 'dark' ? 'dark' : 'light');
+
+  document.addEventListener('DOMContentLoaded', function () {
+    btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ics-theme-toggle';
+    btn.setAttribute('role', 'switch');
+    btn.setAttribute('aria-label', 'Thème clair ou sombre');
+    var knob = document.createElement('span');
+    knob.className = 'ics-theme-knob';
+    btn.appendChild(knob);
+    document.body.appendChild(btn);
+
+    /* A click must not leave the button focused, or reveal stops seeing the
+       arrow keys and the deck can no longer be advanced from the keyboard.
+       Preventing the default on mousedown keeps the focus where it was; Tab
+       still reaches the button. */
+    btn.addEventListener('mousedown', function (e) { e.preventDefault(); });
+
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var next = root.classList.contains('ics-light') ? 'dark' : 'light';
+      try { localStorage.setItem(KEY, next); } catch (e2) {}
+      apply(next);
+      btn.blur();
+    });
+    /* Only the two keys that press the button are held back, so that reveal
+       does not also advance the slide. The arrows must get through. */
+    btn.addEventListener('keydown', function (e) {
+      if (e.key === ' ' || e.key === 'Spacebar' || e.key === 'Enter') e.stopPropagation();
+    });
+
+    apply(root.classList.contains('ics-light') ? 'light' : 'dark');
+
+    /* the switch is only visible while the title slide is up */
+    function markTitle() {
+      var cur = window.Reveal && Reveal.getCurrentSlide && Reveal.getCurrentSlide();
+      btn.classList.toggle('on-title', !!cur && cur.id === 'title-slide');
+    }
+    function hook() {
+      markTitle();
+      Reveal.on('slidechanged', markTitle);
+    }
+    (function waitForReveal() {
+      if (window.Reveal && Reveal.isReady && Reveal.isReady()) { hook(); return; }
+      setTimeout(waitForReveal, 150);
+    })();
+  });
+})();
+</script>
+
+<script>
+/* Table of contents button for the notes on a phone.
+
+   Quarto hides the margin sidebar below 768px, and its own toc toggle only
+   ships with a website navbar, which a standalone document does not have.
+   This adds a small three-bar button pinned to the top right; tapping it
+   drops the contents down underneath it. Whether any of it is visible is
+   decided in custom-doc.css, so above 768px the button is not shown and the
+   sidebar stays in the margin as before.
+
+   Notes pages only: the decks load the same header. */
+(function () {
+  if (document.querySelector('link[href*="revealjs/dist/reveal.css"]')) return;
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var panel = document.getElementById('quarto-margin-sidebar');
+    if (!panel || !panel.querySelector('nav[role="doc-toc"]')) return;
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ics-toc-btn';
+    btn.setAttribute('aria-label', 'Table des matières');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', 'quarto-margin-sidebar');
+    for (var i = 0; i < 3; i++) btn.appendChild(document.createElement('span'));
+    document.body.appendChild(btn);
+
+    function setOpen(open) {
+      document.documentElement.classList.toggle('ics-toc-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      setOpen(!document.documentElement.classList.contains('ics-toc-open'));
+    });
+
+    /* tapping a heading closes the panel, so the reader lands on the section */
+    panel.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('a')) setOpen(false);
+    });
+
+    /* anywhere else, or escape */
+    document.addEventListener('click', function (e) {
+      if (!panel.contains(e.target) && !btn.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') setOpen(false);
+    });
+
+    /* Out of the way while reading down the page, back as soon as the reader
+       scrolls up, which is the gesture for "where am I / take me elsewhere".
+       Always there at the top of the page, and never hidden while open. */
+    var lastY = window.scrollY;
+    function reveal(on) { btn.classList.toggle('ics-toc-btn-away', !on); }
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY, dy = y - lastY;
+      if (Math.abs(dy) < 6) return;          /* ignore jitter */
+      lastY = y;
+      if (document.documentElement.classList.contains('ics-toc-open')) return;
+      reveal(dy < 0 || y < 120);
+    }, { passive: true });
+  });
+})();
+</script>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Informatique et Calcul Scientifique</h1>
+<p class="subtitle lead">Cours 11</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Leonard Hardiman et Ghid Maatouk </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="bfs-avec-une-file" class="level1">
+<h1>BFS avec une file</h1>
+<section id="rappel-bfs" class="level2">
+<h2 class="anchored" data-anchor-id="rappel-bfs">Rappel : BFS</h2>
+<ul>
+<li>Le parcours en largeur (BFS) depuis un sommet <span class="math inline">\(s\)</span> parcourt les sommets de <span class="math inline">\(G\)</span> atteignables depuis <span class="math inline">\(s\)</span>, avec la garantie suivante :</li>
+</ul>
+<div style="text-align:center; border:1px solid currentColor; border-radius:4px; padding:10px; margin:10px auto; display:block;">
+<p>Si la distance entre <span class="math inline">\(s\)</span> et <span class="math inline">\(u\)</span> est <strong>plus petite</strong> que la distance entre <span class="math inline">\(s\)</span> et <span class="math inline">\(v\)</span>, <strong><span class="math inline">\(u\)</span> apparaîtra avant <span class="math inline">\(v\)</span></strong> dans le parcours.</p>
+</div>
+<ul>
+<li><p>Au dernier cours, nous avons codé BFS de la manière suivante :</p>
+<div id="52b2def0" class="cell" data-execution_count="1">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> BFS(G, s):</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    a_parcourir <span class="op">=</span> [s]</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    vu <span class="op">=</span> {u: <span class="va">False</span> <span class="cf">for</span> u <span class="kw">in</span> G}</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    vu[s] <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> a_parcourir:</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>        sommet <span class="op">=</span> a_parcourir.pop(<span class="dv">0</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> u <span class="kw">in</span> G[sommet]:</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="kw">not</span> vu[u]:</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>                a_parcourir.append(u)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>                vu[u] <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(sommet)</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> {<span class="dv">0</span>: [<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>], <span class="dv">1</span>: [<span class="dv">0</span>,<span class="dv">4</span>,<span class="dv">5</span>], <span class="dv">2</span>: [<span class="dv">0</span>,<span class="dv">3</span>,<span class="dv">6</span>,<span class="dv">7</span>], <span class="dv">3</span>: [<span class="dv">0</span>,<span class="dv">2</span>,<span class="dv">7</span>,<span class="dv">8</span>],</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>     <span class="dv">4</span>: [<span class="dv">1</span>,<span class="dv">9</span>], <span class="dv">5</span>: [<span class="dv">1</span>,<span class="dv">10</span>,<span class="dv">11</span>], <span class="dv">6</span>: [<span class="dv">2</span>], <span class="dv">7</span>: [<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">12</span>], <span class="dv">8</span>: [<span class="dv">3</span>,<span class="dv">13</span>],</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>     <span class="dv">9</span>: [<span class="dv">4</span>,<span class="dv">11</span>], <span class="dv">10</span>: [<span class="dv">5</span>], <span class="dv">11</span>: [<span class="dv">5</span>,<span class="dv">9</span>], <span class="dv">12</span>: [<span class="dv">7</span>], <span class="dv">13</span>: [<span class="dv">8</span>]}</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>BFS(G, <span class="dv">0</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13</code></pre>
+</div>
+</div></li>
+<li><p><code>a_parcourir</code> est la liste «&nbsp;à faire&nbsp;» ; <code>vu[u]</code> vaut <code>True</code> dès que <code>u</code> a été ajouté à cette liste, pour ne jamais l’y ajouter deux fois.</p></li>
+<li><p>Le prochain sommet à parcourir est toujours le <strong>plus ancien</strong> de <code>a_parcourir</code>, celui qui y a été ajouté en premier : <code>a_parcourir.pop(0)</code>.</p></li>
+</ul>
+</section>
+<section id="file" class="level2">
+<h2 class="anchored" data-anchor-id="file">File</h2>
+<ul>
+<li><p>Pour que BFS soit efficace, il faut que l’instruction <code>a_parcourir.pop(0)</code> s’effectue en <strong>temps constant</strong>. Ce n’est pas le cas si <code>a_parcourir</code> est une liste : <code>pop(0)</code> décale tous les éléments suivants, ce qui prend un temps <span class="math inline">\(\Theta(n)\)</span>.</p></li>
+<li><p>On a besoin d’une structure de données qui permet d’effectuer les opérations suivantes en temps constant&nbsp;:</p>
+<ul>
+<li><strong>ajouter</strong> un élément ;</li>
+<li><strong>accéder</strong> à l’élément le plus ancien, et le <strong>supprimer</strong>.</li>
+</ul></li>
+<li><p>Une telle structure s’appelle une <strong>file</strong> (<em>queue</em>) : le premier arrivé est le premier sorti, comme dans une file d’attente.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/queue.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:55.0%"></p>
+</figure>
+</div></li>
+<li><p>En Python, on implémente une file avec une <strong><code>deque</code></strong> du module <code>collections</code>.</p></li>
+</ul>
+</section>
+<section id="collections.deque" class="level2">
+<h2 class="anchored" data-anchor-id="collections.deque"><code>collections.deque</code></h2>
+<ul>
+<li><p>La classe <code>deque</code> (<em>double-ended queue</em>) du module <code>collections</code> est une structure de données qui permet d’effectuer les opérations suivantes en <strong>temps constant</strong> :</p>
+<ul>
+<li>l’ajout d’un élément à droite avec la méthode <code>append()</code> ;</li>
+<li>l’accès à un élément à droite et sa suppression avec la méthode <code>pop()</code> ;</li>
+</ul>
+<p>mais aussi :</p>
+<ul>
+<li>l’ajout d’un élément à gauche avec la méthode <code>appendleft()</code> ;</li>
+<li>l’accès à un élément à gauche et sa suppression avec la méthode <code>popleft()</code>.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/queue-2.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:45.0%"></p>
+</figure>
+</div></li>
+<li><p>Par contre, l’insertion, la suppression, et même l’accès à un élément au milieu prennent un temps <strong><span class="math inline">\(\Theta(n)\)</span></strong>.</p></li>
+<li><p><code>append()</code> et <code>popleft()</code> implémentent les opérations d’une <strong>file</strong>.</p></li>
+</ul>
+<p>Voici une démonstration des opérations sur une <code>deque</code> :</p>
+<div id="d61a2cfd" class="cell" data-execution_count="2">
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> collections <span class="im">import</span> deque</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> deque([<span class="dv">1</span>])</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">type</span>(d))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>&lt;class 'collections.deque'&gt;</code></pre>
+</div>
+</div>
+<div id="03748677" class="cell" data-execution_count="3">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>d.append(<span class="dv">2</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>d.append(<span class="dv">3</span>)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(d)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>deque([1, 2, 3])</code></pre>
+</div>
+</div>
+<div id="80a1bed5" class="cell" data-execution_count="4">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>d.appendleft(<span class="dv">4</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>d.appendleft(<span class="dv">5</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(d)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>deque([5, 4, 1, 2, 3])</code></pre>
+</div>
+</div>
+<div id="622a2d98" class="cell" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(d.pop())</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(d.popleft())</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(d)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>3
+5
+deque([4, 1, 2])</code></pre>
+</div>
+</div>
+<p>Si on appelle <code>pop()</code> sur une <code>deque</code> vide, on obtient une erreur :</p>
+<div id="485244e0" class="cell" data-execution_count="6">
+<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> deque()</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(d)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(d.pop())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>deque([])</code></pre>
+</div>
+<div class="cell-output cell-output-error">
+<div class="ansi-escaped-output">
+<pre><span class="ansi-red-fg">---------------------------------------------------------------------------</span>
+<span class="ansi-red-fg">IndexError</span>                                Traceback (most recent call last)
+Cell <span class="ansi-green-fg">In[6], line 3</span>
+<span class="ansi-green-fg ansi-bold">      1</span> d <span style="color:rgb(98,98,98)">=</span> deque()
+<span class="ansi-green-fg ansi-bold">      2</span> <span style="color:rgb(0,135,0)">print</span>(d)
+<span class="ansi-green-fg">----&gt; 3</span> <span style="color:rgb(0,135,0)">print</span>(<span class="ansi-yellow-bg">d</span><span style="color:rgb(98,98,98)" class="ansi-yellow-bg">.</span><span class="ansi-yellow-bg">pop</span><span class="ansi-yellow-bg">(</span><span class="ansi-yellow-bg">)</span>)
+
+<span class="ansi-red-fg">IndexError</span>: pop from an empty deque</pre>
+</div>
+</div>
+</div>
+</section>
+<section id="bfs-optimisé-code" class="level2">
+<h2 class="anchored" data-anchor-id="bfs-optimisé-code">BFS optimisé : code</h2>
+<ul>
+<li><p>En remplaçant la liste <code>a_parcourir</code> par une <code>deque</code>, on obtient une version optimisée de BFS :</p>
+<div id="7d6a543e" class="cell" data-execution_count="7">
+<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> collections <span class="im">import</span> deque</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> BFS(G, s):</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    a_parcourir <span class="op">=</span> deque([s])</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    vu <span class="op">=</span> {u: <span class="va">False</span> <span class="cf">for</span> u <span class="kw">in</span> G}</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    vu[s] <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> a_parcourir:</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>        sommet <span class="op">=</span> a_parcourir.popleft()</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> u <span class="kw">in</span> G[sommet]:</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="kw">not</span> vu[u]:</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>                a_parcourir.append(u)</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>                vu[u] <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(sommet)</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>BFS(G, <span class="dv">0</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13</code></pre>
+</div>
+</div></li>
+<li><p>Seules trois lignes changent : on importe <code>deque</code>, <code>a_parcourir</code> est une <code>deque</code> (une file), et on retire le sommet en tête de file avec <code>popleft()</code>, en temps constant.</p></li>
+</ul>
+</section>
+<section id="bfs-optimisé-temps-de-parcours" class="level2">
+<h2 class="anchored" data-anchor-id="bfs-optimisé-temps-de-parcours">BFS optimisé : temps de parcours</h2>
+<ul>
+<li>Soit <span class="math inline">\(n\)</span> le nombre de sommets et <span class="math inline">\(m\)</span> le nombre d’arêtes de <span class="math inline">\(G\)</span>.</li>
+<li><code>vu</code> est construit par une compréhension de dictionnaire qui itère <span class="math inline">\(n\)</span> fois : temps <strong><span class="math inline">\(\Theta(n)\)</span></strong>.</li>
+<li>Toutes les autres lignes, prises une par une, s’exécutent en <strong>temps constant</strong> ; il ne reste donc qu’à compter les itérations de la boucle <code>while</code> et de sa boucle <code>for</code> imbriquée.</li>
+<li>Chaque sommet est ajouté (et retiré) au plus une fois de <code>a_parcourir</code>, donc la boucle <code>while</code> s’exécute au plus <span class="math inline">\(n\)</span> fois.</li>
+<li>Plutôt que de compter les tours du <code>for</code> pour chaque <code>sommet</code>, on peut voir les deux boucles comme <strong>une seule boucle</strong> sur les arêtes <code>(sommet, u)</code> partant des sommets atteignables depuis <code>s</code>, chacune parcourue une fois : au plus <span class="math inline">\(m\)</span> itérations (<span class="math inline">\(2m\)</span> si <span class="math inline">\(G\)</span> est non dirigé), soit <strong><span class="math inline">\(\Theta(m)\)</span></strong>.</li>
+<li>Le temps de parcours total est donc <strong><span class="math inline">\(\Theta(n+m)\)</span></strong> (au pire des cas).</li>
+</ul>
+</section>
+</section>
+<section id="le-graphe-des-parents" class="level1">
+<h1>Le graphe des parents</h1>
+<section id="parent-et-enfant" class="level2">
+<h2 class="anchored" data-anchor-id="parent-et-enfant">Parent et enfant</h2>
+<ul>
+<li><p>Pendant l’exécution de BFS, si <code>u</code> est vu pour la première fois en parcourant les voisins de <code>sommet</code>, on dit que <code>sommet</code> est le <strong>parent</strong> de <code>u</code>, et que <code>u</code> est un <strong>enfant</strong> de <code>sommet</code>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/38-parent-enfant-2.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:45.0%"></p>
+</figure>
+</div>
+<p>Sur la figure, un morceau du graphe du rappel, au moment où <code>BFS(G, 0)</code> vient de parcourir les voisins de <code>sommet = 2</code>. Le sommet 0 est le parent de 2 ; 6 et 7, vus pour la première fois depuis 2, sont des enfants de 2. Le sommet 3 avait déjà été vu depuis 0 : ce n’est pas un enfant de 2. Chaque flèche bleue va d’un enfant vers son parent.</p></li>
+<li><p>Un sommet a <strong>un seul</strong> parent, car il est ajouté une seule fois à <code>a_parcourir</code> et immédiatement marqué comme vu. Par contre, un sommet peut avoir <strong>plusieurs</strong> enfants. La source <code>s</code> n’a pas de parent.</p></li>
+<li><p>On peut modifier <code>BFS(G, s)</code> pour maintenir et retourner un dictionnaire <code>parent</code> qui contient le parent de chaque sommet pour ce parcours.</p></li>
+</ul>
+</section>
+<section id="bfs_parents-code" class="level2">
+<h2 class="anchored" data-anchor-id="bfs_parents-code"><code>BFS_parents</code> : code</h2>
+<div id="0c91ab28" class="cell" data-execution_count="8">
+<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> collections <span class="im">import</span> deque</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> BFS_parents(G, s):</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    a_parcourir <span class="op">=</span> deque([s])</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    vu <span class="op">=</span> {u: <span class="va">False</span> <span class="cf">for</span> u <span class="kw">in</span> G}</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    vu[s] <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>    parent <span class="op">=</span> {u: <span class="va">None</span> <span class="cf">for</span> u <span class="kw">in</span> G}</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> a_parcourir:</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>        sommet <span class="op">=</span> a_parcourir.popleft()</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> u <span class="kw">in</span> G[sommet]:</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> <span class="kw">not</span> vu[u]:</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>                a_parcourir.append(u)</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>                vu[u] <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>                parent[u] <span class="op">=</span> sommet</span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> parent</span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>parent <span class="op">=</span> BFS_parents(G, <span class="dv">0</span>)</span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(parent)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>{0: None, 1: 0, 2: 0, 3: 0, 4: 1, 5: 1, 6: 2, 7: 2, 8: 3, 9: 4, 10: 5, 11: 5, 12: 7, 13: 8}</code></pre>
+</div>
+</div>
+<ul>
+<li>C’est BFS sans le <code>print</code>, avec trois lignes de plus : on initialise <code>parent</code>, on le complète chaque fois qu’un nouveau sommet est vu, et on le retourne.</li>
+<li><code>parent[u]</code> reste <code>None</code> si <code>u</code> n’a pas de parent : c’est le cas de <code>s</code>, et des sommets qui ne sont pas atteignables depuis <code>s</code>.</li>
+</ul>
+</section>
+<section id="le-graphe-des-parents-1" class="level2">
+<h2 class="anchored" data-anchor-id="le-graphe-des-parents-1">Le graphe des parents</h2>
+<p>On illustre le déroulement de <code>BFS_parents(G, 0)</code> sur le graphe du rappel. Le sommet en cours de parcours (<code>sommet</code>) est en orange, les sommets déjà parcourus sont en gris, et la source 0 est cerclée de rouge. Quand <code>sommet</code> voit un voisin pour la première fois, une flèche bleue apparaît, de ce voisin vers son parent <code>sommet</code>. Quand il voit un voisin déjà vu (autre que son parent), l’arête passe en pointillé. Les arêtes pas encore examinées sont en trait plein.</p>
+<div class="frame-viewer">
+<div class="frame">
+<p><code>a_parcourir = [0]</code></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/33-bfs-parents-anim-0.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<p><code>sommet = <span class="highlight-red">0</span></code> <code>a_parcourir = []</code></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/33-bfs-parents-anim-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<p><code>sommet = <span class="highlight-red">0</span></code> <code>a_parcourir = [1]</code></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/33-bfs-parents-anim-2.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<p><code>sommet = <span class="highlight-red">0</span></code> <code>a_parcourir = [1, 2]</code></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/33-bfs-parents-anim-3.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<p><code>sommet = <span class="highlight-red">0</span></code> <code>a_parcourir = [1, 2, 3]</code></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/33-bfs-parents-anim-4.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<p><code>sommet = <span class="highlight-red">1</span></code> <code>a_parcourir = [2, 3]</code></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/33-bfs-parents-anim-5.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<p><code>sommet = <span class="highlight-red">1</span></code> <code>a_parcourir = [2, 3, 4]</code></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/33-bfs-parents-anim-6.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<p><code>sommet = <span class="highlight-red">1</span></code> <code>a_parcourir = [2, 3, 4, 5]</code></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/33-bfs-parents-anim-7.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<p><code>sommet = <span class="highlight-red">2</span></code> <code>a_parcourir = [3, 4, 5]</code></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/33-bfs-parents-anim-8.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<p><code>sommet = <span class="highlight-red">2</span></code> <code>a_parcourir = [3, 4, 5]</code></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/33-bfs-parents-anim-9.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<p><code>sommet = <span class="highlight-red">2</span></code> <code>a_parcourir = [3, 4, 5, 6]</code></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/33-bfs-parents-anim-10.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<p><code>sommet = <span class="highlight-red">2</span></code> <code>a_parcourir = [3, 4, 5, 6, 7]</code></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/33-bfs-parents-anim-11.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<p><code>sommet = <span class="highlight-red">3</span></code> <code>a_parcourir = [4, 5, 6, 7]</code></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/33-bfs-parents-anim-12.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<p><code>sommet = <span class="highlight-red">3</span></code> <code>a_parcourir = [4, 5, 6, 7]</code></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/33-bfs-parents-anim-13.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<p><code>sommet = <span class="highlight-red">3</span></code> <code>a_parcourir = [4, 5, 6, 7, 8]</code></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/33-bfs-parents-anim-14.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<p><code>sommet = <span class="highlight-red">4</span></code> <code>a_parcourir = [5, 6, 7, 8]</code></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/33-bfs-parents-anim-15.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<p><code>sommet = <span class="highlight-red">4</span></code> <code>a_parcourir = [5, 6, 7, 8, 9]</code></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/33-bfs-parents-anim-16.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<p><code>sommet = <span class="highlight-red">5</span></code> <code>a_parcourir = [6, 7, 8, 9]</code></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/33-bfs-parents-anim-17.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<p><code>sommet = <span class="highlight-red">5</span></code> <code>a_parcourir = [6, 7, 8, 9, 10]</code></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/33-bfs-parents-anim-18.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<p><code>sommet = <span class="highlight-red">5</span></code> <code>a_parcourir = [6, 7, 8, 9, 10, 11]</code></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/33-bfs-parents-anim-19.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<p><code>sommet = <span class="highlight-red">6</span></code> <code>a_parcourir = [7, 8, 9, 10, 11]</code></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/33-bfs-parents-anim-20.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<p><code>sommet = <span class="highlight-red">7</span></code> <code>a_parcourir = [8, 9, 10, 11]</code></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/33-bfs-parents-anim-21.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<p><code>sommet = <span class="highlight-red">7</span></code> <code>a_parcourir = [8, 9, 10, 11, 12]</code></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/33-bfs-parents-anim-22.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<p><code>sommet = <span class="highlight-red">8</span></code> <code>a_parcourir = [9, 10, 11, 12]</code></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/33-bfs-parents-anim-23.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<p><code>sommet = <span class="highlight-red">8</span></code> <code>a_parcourir = [9, 10, 11, 12, 13]</code></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/33-bfs-parents-anim-24.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<p><code>sommet = <span class="highlight-red">9</span></code> <code>a_parcourir = [10, 11, 12, 13]</code></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/33-bfs-parents-anim-25.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<p><code>sommet = <span class="highlight-red">9</span></code> <code>a_parcourir = [10, 11, 12, 13]</code></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/33-bfs-parents-anim-26.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<p><code>sommet = <span class="highlight-red">10</span></code> <code>a_parcourir = [11, 12, 13]</code></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/33-bfs-parents-anim-27.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<p><code>sommet = <span class="highlight-red">11</span></code> <code>a_parcourir = [12, 13]</code></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/33-bfs-parents-anim-28.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<p><code>sommet = <span class="highlight-red">12</span></code> <code>a_parcourir = [13]</code></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/33-bfs-parents-anim-29.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<p><code>sommet = <span class="highlight-red">13</span></code> <code>a_parcourir = []</code></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/33-bfs-parents-anim-30.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<p><code>a_parcourir = []</code></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/33-bfs-parents-anim-31.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:75.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>À la fin du parcours, pour <code>BFS_parents(G, 0)</code> : en bleu, une flèche de chaque sommet vers son parent ; chaque flèche monte d’une rangée, d’un sommet à distance <span class="math inline">\(d + 1\)</span> de la source vers un sommet à distance <span class="math inline">\(d\)</span>. En pointillé, les arêtes qui ne créent pas de lien de parenté.</p>
+<p><span class="remark">Remarque.</span> Le dictionnaire <code>parent</code> est de la forme <code>{u: p for u in G}</code>. Si on l’assimile au dictionnaire <code>{u: [p] for u in G}</code>, cela correspond au <strong>graphe des parents</strong> lié au parcours <code>BFS(G, s)</code> : c’est le graphe où une arête dirigée <code>(u, p)</code> relie chaque sommet <code>u</code> à son parent <code>p</code>.</p>
+</section>
+<section id="parents-et-distance" class="level2">
+<h2 class="anchored" data-anchor-id="parents-et-distance">Parents et distance</h2>
+<ul>
+<li><p>Si <code>p</code> est le parent de <code>f</code>, alors :</p>
+<div style="text-align:center; border:1px solid currentColor; border-radius:4px; padding:10px; margin:10px auto; display:block;">
+<p><span class="math inline">\(\mathrm{distance}(s, f) = \mathrm{distance}(s, p) + 1\)</span></p>
+</div></li>
+<li><p>Intuitivement : BFS parcourt les sommets par <strong>distance croissante</strong> à <code>s</code>. Un sommet à distance <span class="math inline">\(d + 1\)</span> est donc toujours vu pour la première fois depuis un sommet à distance <span class="math inline">\(d\)</span>.</p></li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/33-bfs-parents-anim-31.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%"></p>
+</figure>
+</div>
+</section>
+<section id="plus-court-chemin-à-la-source" class="level2">
+<h2 class="anchored" data-anchor-id="plus-court-chemin-à-la-source">Plus court chemin à la source</h2>
+<ul>
+<li><p>Le dictionnaire <code>parent</code> retourné par <code>BFS_parents(G, s)</code> nous permet entre autres de déterminer un plus court chemin de <code>s</code> à n’importe quel sommet <code>u</code> : on <strong>remonte</strong> de parent en parent, de <code>u</code> jusqu’à <code>s</code>, puis on renverse la liste.</p>
+<div id="75b86a07" class="cell" data-execution_count="9">
+<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> plus_court_chemin(parent, s, u):</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> u <span class="op">==</span> s:</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> [s]</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> parent[u] <span class="op">==</span> <span class="va">None</span>:</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> []</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>    v <span class="op">=</span> u</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>    chemin <span class="op">=</span> [v]</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> v <span class="op">!=</span> s:</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>        v <span class="op">=</span> parent[v]</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>        chemin.append(v)</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>    chemin.reverse()</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> chemin</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>parent <span class="op">=</span> BFS_parents(G, <span class="dv">0</span>)</span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(plus_court_chemin(parent, <span class="dv">0</span>, <span class="dv">11</span>))</span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(plus_court_chemin(parent, <span class="dv">0</span>, <span class="dv">13</span>))</span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(plus_court_chemin(parent, <span class="dv">0</span>, <span class="dv">0</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[0, 1, 5, 11]
+[0, 3, 8, 13]
+[0]</code></pre>
+</div>
+</div></li>
+<li><p>Si <code>u</code> est la source <code>s</code>, le chemin est <code>[s]</code>. Ce cas est traité à part, car <code>parent[s]</code> vaut aussi <code>None</code>.</p></li>
+<li><p>Si <code>u</code> n’est pas atteignable depuis <code>s</code>, il n’y a pas de chemin : on retourne <code>[]</code>.</p></li>
+<li><p>Comme la distance à <code>s</code> augmente de 1 d’un parent à son enfant, chaque fois que la variable <code>v</code> est réaffectée à son parent, la distance entre <code>s</code> et <code>v</code> diminue de 1. Le chemin a donc <span class="math inline">\(\mathrm{distance}(s, u)\)</span> arêtes : c’est un plus court chemin.</p></li>
+</ul>
+<p><span class="remark">Remarque.</span> Les arguments <code>parent</code> et <code>s</code> sont liés : <code>parent</code> doit venir de <code>BFS_parents(G, s)</code> avec le <strong>même</strong> <code>s</code>. Pour changer de source, il faut recalculer <code>parent</code>.</p>
+</section>
+<section id="remarque-des-parents-aux-enfants" class="level2">
+<h2 class="anchored" data-anchor-id="remarque-des-parents-aux-enfants">Remarque : des parents aux enfants</h2>
+<ul>
+<li><p>On vient de <strong>remonter</strong> les parents, de <code>u</code> jusqu’à <code>s</code>, pour trouver <strong>un</strong> plus court chemin. Pour les avoir <strong>tous</strong>, on peut aussi les <strong>descendre</strong>, depuis <code>s</code>.</p></li>
+<li><p>Si <code>p</code> est le parent de <code>f</code>, on a <span class="math inline">\(\mathrm{distance}(s, f) = \mathrm{distance}(s, p) + 1\)</span>. Donc pour obtenir un plus court chemin de <code>s</code> à <code>f</code>, il suffit d’ajouter l’arête <code>(p, f)</code> à un plus court chemin de <code>s</code> à <code>p</code>.</p></li>
+<li><p>En partant de <code>[s]</code>, chaque sommet reçoit ainsi le chemin de son parent, prolongé d’une arête.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/34-graphe-parents-chemins-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></p>
+</figure>
+</div>
+<p>Sur la figure, sous chaque sommet, un plus court chemin depuis 0. Chaque arête verte relie un parent à un de ses enfants : l’enfant reçoit le chemin de son parent, prolongé d’une arête.</p></li>
+</ul>
+</section>
+<section id="arbres" class="level2">
+<h2 class="anchored" data-anchor-id="arbres">Arbres</h2>
+<ul>
+<li>Dans un graphe non dirigé, un <strong>cycle</strong> est une suite d’au moins trois sommets distincts, où chacun est relié au suivant par une arête, et le dernier au premier.</li>
+<li>Un graphe non dirigé est <strong>connexe</strong> si deux sommets quelconques sont toujours reliés par un chemin.</li>
+<li>Un graphe non dirigé connexe et sans cycle est un <strong>arbre</strong>. Ce sont exactement les graphes où deux sommets quelconques sont reliés par un <strong>unique</strong> chemin.</li>
+</ul>
+<div class="quarto-layout-panel" data-layout-ncol="3">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/20-tree-G1-1.svg" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption><span class="math inline">\(G_1\)</span> : un arbre</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/20-tree-G2-1.svg" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption><span class="math inline">\(G_2\)</span> : connexe, avec un cycle</figcaption>
+</figure>
+</div>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/20-tree-G3-1.svg" class="img-fluid figure-img" style="width:70.0%"></p>
+<figcaption><span class="math inline">\(G_3\)</span> : pas connexe</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="le-graphe-des-parents-est-un-arbre" class="level2">
+<h2 class="anchored" data-anchor-id="le-graphe-des-parents-est-un-arbre">Le graphe des parents est un arbre</h2>
+<p>Soit <code>G</code> un graphe non dirigé et connexe. <code>BFS_parents(G, s)</code> parcourt <code>G</code> en largeur depuis <code>s</code> et produit le graphe des parents.</p>
+<ul>
+<li>Si on oublie le sens des flèches, le graphe des parents de <code>BFS_parents(G, s)</code> est un <strong>arbre</strong> :
+<ul>
+<li>il est <strong>connexe</strong> : depuis chaque sommet, on remonte les parents jusqu’à <code>s</code> ;</li>
+<li>il est <strong>sans cycle</strong> : chaque nouvelle flèche part d’un sommet qui vient d’être vu et n’a encore aucune flèche, donc elle ne peut pas fermer un cycle.</li>
+</ul></li>
+<li>Dans cet arbre, l’unique chemin de <code>u</code> à <code>s</code> remonte de parent en parent : c’est le chemin calculé par <code>plus_court_chemin</code>, donc un <strong>plus court chemin</strong> de <code>s</code> à <code>u</code> dans <code>G</code>.</li>
+<li>Cet arbre a les <strong>mêmes sommets</strong> que <code>G</code> et une <strong>partie de ses arêtes</strong> : on dit que c’est un <strong>arbre couvrant</strong> de <code>G</code>. <a href="https://en.wikipedia.org/wiki/Minimum_spanning_tree">De nombreuses questions</a> sur les graphes peuvent être résolues par la recherche d’un arbre couvrant.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/37-arbre-parents-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%"></p>
+</figure>
+</div>
+</section>
+</section>
+<section id="applications" class="level1">
+<h1>Applications</h1>
+<section id="applications-le-principe" class="level2">
+<h2 class="anchored" data-anchor-id="applications-le-principe">Applications : le principe</h2>
+<ul>
+<li>Beaucoup de problèmes ont la forme suivante : on part d’une <strong>situation de départ</strong>, on dispose de <strong>coups</strong> permis, et on veut atteindre une <strong>situation d’arrivée</strong> en <strong>le moins de coups possible</strong>.</li>
+<li>On construit alors le <strong>graphe des états</strong> :
+<ul>
+<li>un <strong>sommet</strong> par état (situation) possible ;</li>
+<li>une <strong>arête</strong> de l’état <span class="math inline">\(e\)</span> vers l’état <span class="math inline">\(e'\)</span> si <strong>un coup</strong> permet de passer de <span class="math inline">\(e\)</span> à <span class="math inline">\(e'\)</span>.</li>
+</ul></li>
+<li>Une suite de coups est un <strong>chemin</strong> dans ce graphe, et le moins de coups possible correspond à un <strong>plus court chemin</strong> : <code>BFS_parents</code> et <code>plus_court_chemin</code> résolvent le problème !</li>
+</ul>
+</section>
+<section id="applications-la-recette" class="level2">
+<h2 class="anchored" data-anchor-id="applications-la-recette">Applications : la recette</h2>
+<ol type="1">
+<li><p><strong>États</strong> : quels sont les sommets ?</p></li>
+<li><p><strong>Coups</strong> : quelles sont les arêtes ?</p></li>
+<li><p><strong>Graphe</strong> : on écrit une fonction <code>voisins(etat)</code> qui retourne la liste des états atteignables en un coup depuis <code>etat</code>, puis on construit les listes d’adjacence</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> {e: voisins(e) <span class="cf">for</span> e <span class="kw">in</span> etats}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div></li>
+<li><p><strong>Résolution</strong> : on lance BFS depuis l’état de départ, puis on remonte les parents depuis l’état d’arrivée</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>parent <span class="op">=</span> BFS_parents(G, depart)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>chemin <span class="op">=</span> plus_court_chemin(parent, depart, arrivee)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div></li>
+</ol>
+</section>
+<section id="de-2-à-100-problème-et-graphe" class="level2">
+<h2 class="anchored" data-anchor-id="de-2-à-100-problème-et-graphe">De 2 à 100 : problème et graphe</h2>
+<ul>
+<li>On part du nombre <strong>2</strong>. À chaque coup, on peut <strong>ajouter 1</strong> ou <strong>multiplier par 2</strong>.</li>
+<li>Quel est le <strong>plus petit nombre de coups</strong> pour atteindre exactement <strong>100</strong> ?</li>
+<li>Une façon de faire serait de doubler tant qu’on peut, <span class="math inline">\(2, 4, 8, \ldots, 64\)</span> en 5 coups, puis d’ajouter 36 fois 1 : <strong>41 coups</strong>. Peut-on faire mieux ?</li>
+<li><strong>États</strong> : les nombres de 2 à 100. On ne dépasse jamais 100, car les deux coups font grandir le nombre.</li>
+<li><strong>Coups</strong> : de <code>x</code> vers <code>x + 1</code> et vers <code>2 * x</code>, sans dépasser 100. Le graphe est <strong>dirigé</strong> : on ne revient jamais à un nombre plus petit.</li>
+<li>Départ : <code>2</code>. Arrivée : <code>100</code>.</li>
+</ul>
+</section>
+<section id="de-2-à-100-code" class="level2">
+<h2 class="anchored" data-anchor-id="de-2-à-100-code">De 2 à 100 : code</h2>
+<div id="f79f0f31" class="cell" data-execution_count="10">
+<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> voisins(x):</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    cands <span class="op">=</span> [x <span class="op">+</span> <span class="dv">1</span>, <span class="dv">2</span> <span class="op">*</span> x]</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [c <span class="cf">for</span> c <span class="kw">in</span> cands <span class="cf">if</span> c <span class="op">&lt;=</span> <span class="dv">100</span>]</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> {x: voisins(x) <span class="cf">for</span> x <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, <span class="dv">101</span>)}</span>
+<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>parent <span class="op">=</span> BFS_parents(G, <span class="dv">2</span>)</span>
+<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>chemin <span class="op">=</span> plus_court_chemin(parent, <span class="dv">2</span>, <span class="dv">100</span>)</span>
+<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(chemin)</span>
+<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(chemin) <span class="op">-</span> <span class="dv">1</span>, <span class="st">'coups'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[2, 3, 6, 12, 24, 25, 50, 100]
+7 coups</code></pre>
+</div>
+</div>
+<ul>
+<li>On trouve une solution en <strong>7 coups</strong>, bien mieux que 41 :</li>
+</ul>
+<p><span class="math display">\[2 \xrightarrow{+1} 3 \xrightarrow{\times 2} 6 \xrightarrow{\times 2} 12 \xrightarrow{\times 2} 24 \xrightarrow{+1} 25 \xrightarrow{\times 2} 50 \xrightarrow{\times 2} 100\]</span></p>
+</section>
+<section id="le-cadenas-problème" class="level2">
+<h2 class="anchored" data-anchor-id="le-cadenas-problème">Le cadenas : problème</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/35-cadenas-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:25.0%"></p>
+</figure>
+</div>
+<ul>
+<li>Un cadenas a <strong>3 molettes</strong>, qui affichent chacune un chiffre de 0 à 9. Il affiche <code>000</code> et s’ouvre avec le code <code>123</code>.</li>
+<li>À chaque coup, on tourne <strong>une</strong> molette d’<strong>un cran</strong>, vers le haut ou vers le bas. Les molettes tournent en rond : après 9 vient 0, et avant 0 vient 9.</li>
+<li>Le cadenas est <strong>piégé</strong> : une alarme se déclenche dès que la <strong>somme des chiffres</strong> affichés vaut <strong>5</strong>.</li>
+<li>Quel est le <strong>plus petit nombre de coups</strong> pour l’ouvrir sans déclencher l’alarme&nbsp;?</li>
+</ul>
+</section>
+<section id="le-cadenas-graphe" class="level2">
+<h2 class="anchored" data-anchor-id="le-cadenas-graphe">Le cadenas : graphe</h2>
+<ul>
+<li><strong>États</strong> : les triplets <code>(a, b, c)</code> de chiffres affichés dont la somme ne vaut pas 5 : il y en a 979 (on enlève les 21 combinaisons piégées).</li>
+<li><strong>Coups</strong> : tourner une molette d’un cran. Vers le haut, <code>a</code> devient <code>(a + 1) % 10</code> ; vers le bas, <code>(a - 1) % 10</code>. Chaque état a au plus 6 voisins.</li>
+<li>En Python, le reste <code>%</code> est toujours entre 0 et 9, même pour un nombre négatif : <code>(0 - 1) % 10</code> vaut <code>9</code>, et la molette passe bien de 0 à 9.</li>
+<li>On peut toujours tourner la molette dans l’autre sens : le graphe est <strong>non dirigé</strong>.</li>
+<li>Départ : <code>(0, 0, 0)</code>. Arrivée : <code>(1, 2, 3)</code>.</li>
+</ul>
+</section>
+<section id="le-cadenas-code" class="level2">
+<h2 class="anchored" data-anchor-id="le-cadenas-code">Le cadenas : code</h2>
+<div id="69c49338" class="cell" data-execution_count="11">
+<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> voisins(t):</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>    a, b, c <span class="op">=</span> t</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>    cands <span class="op">=</span> []</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> d <span class="kw">in</span> [<span class="op">-</span><span class="dv">1</span>, <span class="op">+</span><span class="dv">1</span>]:</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>        cands.append(((a <span class="op">+</span> d) <span class="op">%</span> <span class="dv">10</span>, b, c))</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>        cands.append((a, (b <span class="op">+</span> d) <span class="op">%</span> <span class="dv">10</span>, c))</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>        cands.append((a, b, (c <span class="op">+</span> d) <span class="op">%</span> <span class="dv">10</span>))</span>
+<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [u <span class="cf">for</span> u <span class="kw">in</span> cands <span class="cf">if</span> u[<span class="dv">0</span>] <span class="op">+</span> u[<span class="dv">1</span>] <span class="op">+</span> u[<span class="dv">2</span>] <span class="op">!=</span> <span class="dv">5</span>]</span>
+<span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-10"><a href="#cb23-10" aria-hidden="true" tabindex="-1"></a>etats <span class="op">=</span> [(a, b, c) <span class="cf">for</span> a <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">10</span>) <span class="cf">for</span> b <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">10</span>)</span>
+<span id="cb23-11"><a href="#cb23-11" aria-hidden="true" tabindex="-1"></a>         <span class="cf">for</span> c <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">10</span>) <span class="cf">if</span> a <span class="op">+</span> b <span class="op">+</span> c <span class="op">!=</span> <span class="dv">5</span>]</span>
+<span id="cb23-12"><a href="#cb23-12" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> {etat: voisins(etat) <span class="cf">for</span> etat <span class="kw">in</span> etats}</span>
+<span id="cb23-13"><a href="#cb23-13" aria-hidden="true" tabindex="-1"></a>parent <span class="op">=</span> BFS_parents(G, (<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>))</span>
+<span id="cb23-14"><a href="#cb23-14" aria-hidden="true" tabindex="-1"></a>chemin <span class="op">=</span> plus_court_chemin(parent, (<span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>), (<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>))</span>
+<span id="cb23-15"><a href="#cb23-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(chemin)</span>
+<span id="cb23-16"><a href="#cb23-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="bu">len</span>(chemin) <span class="op">-</span> <span class="dv">1</span>, <span class="st">'coups'</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[(0, 0, 0), (9, 0, 0), (9, 1, 0), (9, 2, 0), (9, 3, 0), (9, 3, 1), (9, 3, 2), (9, 3, 3), (0, 3, 3), (1, 3, 3), (1, 2, 3)]
+10 coups</code></pre>
+</div>
+</div>
+<ul>
+<li>On trouve une solution en <strong>10 coups</strong> :</li>
+</ul>
+<p><span class="math display">\[000 \to 900 \to 910 \to 920 \to 930 \to 931 \to 932 \to 933 \to 033 \to 133 \to 123\]</span></p>
+</section>
+<section id="une-limitation-de-cette-approche-la-taille-du-graphe" class="level2">
+<h2 class="anchored" data-anchor-id="une-limitation-de-cette-approche-la-taille-du-graphe">Une limitation de cette approche : la taille du graphe</h2>
+<ul>
+<li><code>BFS_parents</code> prend un temps <span class="math inline">\(\Theta(n + m)\)</span>, où <span class="math inline">\(n\)</span> est le nombre d’états et <span class="math inline">\(m\)</span> le nombre de coups : la méthode marche tant que le graphe des états tient en mémoire.</li>
+<li>De 2 à 100 : 99 états. Cadenas : 979 états. C’est instantané.</li>
+<li>Taquin <span class="math inline">\(3 \times 3\)</span> (huit pièces à faire glisser dans une grille) : <span class="math inline">\(9! = 362\,880\)</span> états, dont la moitié sont atteignables. C’est encore faisable en quelques secondes.</li>
+<li>Rubik’s Cube : environ <span class="math inline">\(4{,}3 \times 10^{19}\)</span> états. Impossible de construire le graphe ! Il a fallu d’autres idées (et beaucoup de calcul) pour démontrer, en 2010, que 20 mouvements suffisent toujours.</li>
+</ul>
+</section>
+</section>
+<section id="graphes-pondérés" class="level1">
+<h1>Graphes pondérés</h1>
+<section id="plus-court-chemin-graphes-pondérés" class="level2">
+<h2 class="anchored" data-anchor-id="plus-court-chemin-graphes-pondérés">Plus court chemin : graphes pondérés</h2>
+<ul>
+<li>Pour un graphe <span class="math inline">\(G\)</span> pondéré, la <strong>longueur</strong> d’un chemin <span class="math inline">\(u_0, u_1, \ldots, u_\ell\)</span> (<span class="math inline">\(\ell \geq 1\)</span>) est la somme des poids des arêtes <span class="math inline">\((u_i, u_{i+1})\)</span>.</li>
+<li>Pour <span class="math inline">\(u\)</span> et <span class="math inline">\(v\)</span> des sommets de <span class="math inline">\(G\)</span>, un <strong>plus court chemin</strong> entre <span class="math inline">\(u\)</span> et <span class="math inline">\(v\)</span> est un chemin entre <span class="math inline">\(u\)</span> et <span class="math inline">\(v\)</span> de longueur minimale.</li>
+<li>La <strong>distance</strong> entre <span class="math inline">\(u\)</span> et <span class="math inline">\(v\)</span> est la longueur d’un plus court chemin entre <span class="math inline">\(u\)</span> et <span class="math inline">\(v\)</span>.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/16-sp-ex1-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:30.0%"></p>
+</figure>
+</div>
+<ul>
+<li>Il existe plusieurs chemins entre 0 et 3 :
+<ul>
+<li>0, 1, 3 de longueur 9.5 ;</li>
+<li>0, 2, 3 de longueur 9 ;</li>
+<li>0, 2, 1, 3 de longueur 8.</li>
+</ul></li>
+<li>Le plus court chemin entre 0 et 3 est 0, 2, 1, 3.</li>
+<li>La distance entre 0 et 3 est 8.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/17-sp-weight-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:55.0%"></p>
+</figure>
+</div>
+<ul>
+<li>Pour les graphes pondérés, un plus court chemin n’est pas forcément un chemin avec le moins d’arêtes&nbsp;!</li>
+<li><code>BFS_parents</code> trouve toujours un chemin avec le <strong>moins d’arêtes</strong> : ici 0, 1, de longueur 100, au lieu de 0, 2, 3, 4, 5, 1, de longueur 5.</li>
+<li>Une idée : découper chaque arête de poids <span class="math inline">\(p\)</span> en <span class="math inline">\(p\)</span> arêtes de poids 1, puis lancer BFS. Mais cela ne marche que pour des poids entiers, et le graphe devient énorme (ici, 100 arêtes pour la seule arête de 0 à 1)…</li>
+<li>Il existe des algorithmes efficaces pour ce problème, par exemple l’algorithme de <strong>Dijkstra</strong>, à la base des calculs d’itinéraire des GPS.</li>
+</ul>
+</section>
+<section id="plus-court-chemin-algorithmes-avancés" class="level2">
+<h2 class="anchored" data-anchor-id="plus-court-chemin-algorithmes-avancés">Plus court chemin : algorithmes avancés</h2>
+<p>Soit <span class="math inline">\(G\)</span> un graphe dirigé et pondéré à <span class="math inline">\(n\)</span> sommets et <span class="math inline">\(m\)</span> arêtes, et <span class="math inline">\(s\)</span> un sommet de <span class="math inline">\(G\)</span>.</p>
+<ul>
+<li>Si tous les poids des arêtes sont positifs, <strong>l’algorithme de Dijkstra</strong><a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a> trouve un plus court chemin entre <span class="math inline">\(s\)</span> et <span class="math inline">\(u\)</span> pour tout <span class="math inline">\(u\)</span> en temps <span class="math inline">\(\mathcal{O}((n+m)\log_2 n)\)</span>.</li>
+<li><strong>L’algorithme de Bellman-Ford</strong><a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> permet les poids négatifs (mais pas les cycles de poids négatif) et calcule un plus court chemin de <span class="math inline">\(s\)</span> à <span class="math inline">\(u\)</span> pour tout <span class="math inline">\(u\)</span> en temps <span class="math inline">\(\mathcal{O}(nm)\)</span>.</li>
+<li><strong>L’algorithme de Floyd-Warshall</strong><a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a> prend en entrée la matrice d’adjacence de <span class="math inline">\(G\)</span>, permet aussi les poids négatifs (mais pas les cycles de poids négatif) et calcule un plus court chemin de <span class="math inline">\(u\)</span> à <span class="math inline">\(v\)</span> pour <strong>toutes les paires</strong> de sommets <span class="math inline">\(u\)</span> et <span class="math inline">\(v\)</span> en temps <span class="math inline">\(\Theta(n^3)\)</span>.</li>
+</ul>
+</section>
+</section>
+
+
+<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+
+<ol>
+<li id="fn1"><p><a href="https://fr.wikipedia.org/wiki/Algorithme_de_Dijkstra">fr.wikipedia.org/wiki/Algorithme_de_Dijkstra</a><a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p><a href="https://fr.wikipedia.org/wiki/Algorithme_de_Bellman-Ford">fr.wikipedia.org/wiki/Algorithme_de_Bellman-Ford</a><a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p><a href="https://fr.wikipedia.org/wiki/Algorithme_de_Floyd-Warshall">fr.wikipedia.org/wiki/Algorithme_de_Floyd-Warshall</a><a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
