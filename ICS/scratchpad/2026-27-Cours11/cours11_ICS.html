@@ -511,6 +511,7 @@ Leonard Hardiman et Ghid Maatouk
 <ul>
 <li class="fragment">Par contre, l’insertion, la suppression, et même l’accès à un élément au milieu prennent un temps <strong><span class="math inline">\(\Theta(n)\)</span></strong>.</li>
 <li class="fragment"><code>append()</code> et <code>popleft()</code> implémentent les opérations d’une <strong>file</strong>.</li>
+<li class="fragment">Pour créer une <code>deque</code>, on peut caster une liste : <code>deque([1, 2, 3])</code>. Sans argument, <code>deque()</code> crée une <code>deque</code> vide.</li>
 </ul>
 </div></div>
 </section>
@@ -861,8 +862,8 @@ Le graphe des parents
 <span id="cb9-3"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> [s]</span>
 <span id="cb9-4"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> parent[u] <span class="op">==</span> <span class="va">None</span>:</span>
 <span id="cb9-5"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> []</span>
-<span id="cb9-6"><a href="" aria-hidden="true" tabindex="-1"></a>    v <span class="op">=</span> u</span>
-<span id="cb9-7"><a href="" aria-hidden="true" tabindex="-1"></a>    chemin <span class="op">=</span> [v]</span>
+<span id="cb9-6"><a href="" aria-hidden="true" tabindex="-1"></a>    chemin <span class="op">=</span> [u]</span>
+<span id="cb9-7"><a href="" aria-hidden="true" tabindex="-1"></a>    v <span class="op">=</span> u</span>
 <span id="cb9-8"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> v <span class="op">!=</span> s:</span>
 <span id="cb9-9"><a href="" aria-hidden="true" tabindex="-1"></a>        v <span class="op">=</span> parent[v]</span>
 <span id="cb9-10"><a href="" aria-hidden="true" tabindex="-1"></a>        chemin.append(v)</span>
@@ -1013,7 +1014,7 @@ Résoudre un problème avec un plus court chemin
 <h2>De 2 à 100 : code</h2>
 <div class="sourceCode" id="cb12" style="font-size:24px;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> voisins(x):</span>
 <span id="cb12-2"><a href="" aria-hidden="true" tabindex="-1"></a>    cands <span class="op">=</span> [x <span class="op">+</span> <span class="dv">1</span>, <span class="dv">2</span> <span class="op">*</span> x]</span>
-<span id="cb12-3"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [c <span class="cf">for</span> c <span class="kw">in</span> cands <span class="cf">if</span> c <span class="op">&lt;=</span> <span class="dv">100</span>]</span>
+<span id="cb12-3"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [u <span class="cf">for</span> u <span class="kw">in</span> cands <span class="cf">if</span> u <span class="op">&lt;=</span> <span class="dv">100</span>]</span>
 <span id="cb12-4"><a href="" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-5"><a href="" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> {x: voisins(x) <span class="cf">for</span> x <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, <span class="dv">101</span>)}</span>
 <span id="cb12-6"><a href="" aria-hidden="true" tabindex="-1"></a>parent <span class="op">=</span> BFS_parents(G, <span class="dv">2</span>)</span>
