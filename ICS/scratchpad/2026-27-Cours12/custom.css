@@ -400,6 +400,16 @@
 
 /* Code qui se remplit (Cours 9, « Fusion : code ») : avec .hide-unhighlighted, les lignes hors de
    code-line-numbers sont invisibles au lieu d'être grisées (le bloc garde sa hauteur complète). */
+/* Cours 12 : les lignes de code-line-numbers sont surlignées en jaune, et les autres restent lisibles
+   (au lieu d'être grisées). .hide-unhighlighted, plus spécifique, garde la priorité. */
+/* .slides : plus spécifique que line-highlight.css de Quarto (chargé après) */
+.reveal .slides div.sourceCode pre code.has-line-highlights > span:not(.highlight-line) {
+    opacity: 1;
+}
+.reveal .slides div.sourceCode pre code.has-line-highlights > span.highlight-line {
+    background-color: #ffe58a;
+}
+
 .reveal div.sourceCode pre.hide-unhighlighted code.has-line-highlights > span:not(.highlight-line) {
     opacity: 0;
 }

@@ -118,6 +118,7 @@ window.Quarto = {
   <li><a href="#dfs-code-première-tentative" id="toc-dfs-code-première-tentative" class="nav-link" data-scroll-target="#dfs-code-première-tentative">DFS : code (première tentative)</a></li>
   <li><a href="#dfs-code" id="toc-dfs-code" class="nav-link" data-scroll-target="#dfs-code">DFS : code</a></li>
   <li><a href="#exemple-de-dfs" id="toc-exemple-de-dfs" class="nav-link" data-scroll-target="#exemple-de-dfs">Exemple de DFS</a></li>
+  <li><a href="#dfs-appels-imbriqués" id="toc-dfs-appels-imbriqués" class="nav-link" data-scroll-target="#dfs-appels-imbriqués">DFS : appels imbriqués</a></li>
   </ul></li>
   <li><a href="#application-tri-topologique" id="toc-application-tri-topologique" class="nav-link" data-scroll-target="#application-tri-topologique">Application : tri topologique</a>
   <ul class="collapse">
@@ -137,10 +138,6 @@ window.Quarto = {
   <li><a href="#arbres-couvrants-bfs-vs-dfs" id="toc-arbres-couvrants-bfs-vs-dfs" class="nav-link" data-scroll-target="#arbres-couvrants-bfs-vs-dfs">Arbres couvrants : BFS vs DFS</a></li>
   <li><a href="#arbres-couvrants-bfs-propriété" id="toc-arbres-couvrants-bfs-propriété" class="nav-link" data-scroll-target="#arbres-couvrants-bfs-propriété">Arbres couvrants BFS : propriété</a></li>
   <li><a href="#arbres-couvrants-dfs-propriété" id="toc-arbres-couvrants-dfs-propriété" class="nav-link" data-scroll-target="#arbres-couvrants-dfs-propriété">Arbres couvrants DFS : propriété</a></li>
-  </ul></li>
-  <li><a href="#pour-aller-plus-loin" id="toc-pour-aller-plus-loin" class="nav-link" data-scroll-target="#pour-aller-plus-loin">Pour aller plus loin</a>
-  <ul class="collapse">
-  <li><a href="#arbre-couvrant-minimal" id="toc-arbre-couvrant-minimal" class="nav-link" data-scroll-target="#arbre-couvrant-minimal">Arbre couvrant minimal</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -407,7 +404,8 @@ document.addEventListener('DOMContentLoaded', function () {
 <h1>Parcours en profondeur (DFS)</h1>
 <section id="parcours-en-profondeur-dfs-1" class="level2">
 <h2 class="anchored" data-anchor-id="parcours-en-profondeur-dfs-1">Parcours en profondeur (DFS)</h2>
-<p>Le parcours de <span class="math inline">\(G\)</span> en profondeur (<em>Depth-First Search</em>) à partir d’un sommet source <span class="math inline">\(s\)</span> explore les sommets de <span class="math inline">\(G\)</span> <strong>en allant le plus loin possible</strong> avant de <strong>revenir en arrière (le moins possible)</strong>.</p>
+<p>Le parcours de <code>G</code> en profondeur (<em>Depth-First Search</em>) à partir d’un sommet source <code>s</code> explore les sommets de <code>G</code> <strong>en allant le plus loin possible</strong> avant de <strong>revenir en arrière (le moins possible)</strong>.</p>
+<p>Sur un graphe <strong>dirigé</strong>&nbsp;:</p>
 <div class="frame-viewer">
 <div class="frame">
 <div class="quarto-figure quarto-figure-center">
@@ -480,14 +478,86 @@ document.addEventListener('DOMContentLoaded', function () {
 </div>
 </div>
 </div>
-<p>Contrairement à BFS, il est plus naturel de penser à DFS comme un <strong>processus particulier</strong>, plutôt que comme un algorithme respectant une propriété (comme la propriété de distance vue pour BFS).</p>
+<p>Sur un graphe <strong>non dirigé</strong> (les voisins sont considérés par ordre croissant)&nbsp;:</p>
+<div class="frame-viewer">
+<div class="frame">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/12-dfs-nd-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:65.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/12-dfs-nd-2.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:65.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/12-dfs-nd-3.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:65.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/12-dfs-nd-4.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:65.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/12-dfs-nd-5.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:65.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/12-dfs-nd-6.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:65.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/12-dfs-nd-7.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:65.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/12-dfs-nd-8.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:65.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/12-dfs-nd-9.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:65.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/12-dfs-nd-10.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:65.0%"></p>
+</figure>
+</div>
+</div>
+</div>
 </section>
 <section id="dfs-code-première-tentative" class="level2">
 <h2 class="anchored" data-anchor-id="dfs-code-première-tentative">DFS : code (première tentative)</h2>
 <ul>
 <li><p>On peut voir DFS comme une façon <strong>impatiente</strong> de parcourir le graphe&nbsp;: dès qu’il découvre un nouveau sommet, il s’y précipite.</p></li>
 <li><p>Une implémentation naïve consiste donc à reprendre le BFS optimisé du Cours 11 et à remplacer <code>popleft()</code> par <code>pop()</code>&nbsp;: <code>a_parcourir</code> devient une <strong>pile</strong> au lieu d’une file, et on <strong>traite d’abord les derniers sommets ajoutés</strong>.</p>
-<div id="83dc8251" class="cell" data-execution_count="1">
+<div id="3b10c6a7" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> collections <span class="im">import</span> deque</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> DFS_naif(G, s):</span>
@@ -503,7 +573,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(sommet)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div></li>
 <li><p>Mais <strong>ça ne marche pas</strong>, comme le montre le graphe <code>G = {0: [2, 3, 1], 1: [0, 2], 2: [0, 1], 3: [0]}</code>.</p>
-<div id="ccb7859e" class="cell" data-execution_count="2">
+<div id="03b53c49" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> {<span class="dv">0</span>: [<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">1</span>], <span class="dv">1</span>: [<span class="dv">0</span>, <span class="dv">2</span>], <span class="dv">2</span>: [<span class="dv">0</span>, <span class="dv">1</span>], <span class="dv">3</span>: [<span class="dv">0</span>]}</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>DFS_naif(G, <span class="dv">0</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -565,7 +635,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <h2 class="anchored" data-anchor-id="dfs-code">DFS : code</h2>
 <ul>
 <li><p>DFS est <strong>naturellement récursif</strong>&nbsp;: pour aller le plus loin possible depuis un sommet, on choisit un voisin pas encore parcouru, et on va de nouveau le plus loin possible depuis ce voisin.</p>
-<div id="d6b02625" class="cell" data-execution_count="3">
+<div id="b13d93b8" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> DFS(G, s):</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    parcouru <span class="op">=</span> {u: <span class="va">False</span> <span class="cf">for</span> u <span class="kw">in</span> G}</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    DFS_rec(G, s, parcouru)</span>
@@ -739,24 +809,51 @@ document.addEventListener('DOMContentLoaded', function () {
 </figure>
 </div>
 </div>
+<div class="frame">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/33-dfs-call-21.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:75.0%"></p>
+</figure>
 </div>
+</div>
+<div class="frame">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/33-dfs-call-22.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:75.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><span class="remark">Remarque.</span> Chaque sommet atteint <code>u</code> a exactement <strong>un</strong> appel <code>DFS(u)</code>, qui le marque comme parcouru dès le début.</p>
+</section>
+<section id="dfs-appels-imbriqués" class="level2">
+<h2 class="anchored" data-anchor-id="dfs-appels-imbriqués">DFS : appels imbriqués</h2>
+<ul>
+<li><p>Comme pour toute fonction (Cours 6), quand un appel en lance un autre, l’appel <strong>intérieur</strong> se termine <strong>avant</strong> l’appel <strong>extérieur</strong>. Chaque appel est représenté par une <strong>ligne horizontale</strong>, au-dessus de celle de l’appel qui l’a lancé&nbsp;; voici les appels de l’exemple précédent&nbsp;:</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/39-dfs-lignes-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:85.0%"></p>
+</figure>
+</div></li>
+<li><p>Pour DFS&nbsp;: si <code>v</code> est découvert pendant <code>DFS(u)</code>, alors <code>DFS(v)</code> se termine <strong>avant</strong> <code>DFS(u)</code>.</p></li>
+</ul>
 </section>
 </section>
 <section id="application-tri-topologique" class="level1">
 <h1>Application : tri topologique</h1>
 <section id="faire-des-crêpes" class="level2">
 <h2 class="anchored" data-anchor-id="faire-des-crêpes">Faire des crêpes</h2>
-<p>Pour faire des crêpes, certaines étapes doivent être faites <strong>avant</strong> d’autres. On modélise ces contraintes par un graphe <strong>dirigé</strong>&nbsp;: les <strong>sommets</strong> sont les étapes, et il y a une arête <span class="math inline">\((u, v)\)</span> si <span class="math inline">\(u\)</span> doit être faite avant <span class="math inline">\(v\)</span>.</p>
+<p>Pour faire des crêpes, certaines étapes doivent être faites <strong>avant</strong> d’autres. On modélise ces contraintes par un graphe <strong>dirigé</strong>&nbsp;: les <strong>sommets</strong> sont les étapes, et il y a une arête <code>(u, v)</code> si <code>u</code> doit être faite avant <code>v</code>.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="media/34-tri-topo-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%"></p>
 </figure>
 </div>
-<p><strong>Question</strong>&nbsp;: dans quel ordre faire les étapes&nbsp;?</p>
+<p><strong>Question</strong>&nbsp;: comment trouver un ordre acceptable&nbsp;?</p>
 </section>
 <section id="tri-topologique" class="level2">
 <h2 class="anchored" data-anchor-id="tri-topologique">Tri topologique</h2>
-<p>Soit <span class="math inline">\(G\)</span> un graphe <strong>dirigé</strong>. Un <strong>tri topologique</strong> de <span class="math inline">\(G\)</span> est une liste de tous ses sommets où, pour toute arête <span class="math inline">\((u, v)\)</span>, <span class="math inline">\(u\)</span> vient <strong>avant</strong> <span class="math inline">\(v\)</span>. Autrement dit, si on aligne les sommets dans cet ordre, <strong>toutes les flèches vont de gauche à droite</strong>.</p>
+<p>Soit <code>G</code> un graphe <strong>dirigé</strong>. Un <strong>tri topologique</strong> de <code>G</code> est une liste de tous ses sommets où, pour toute arête <code>(u, v)</code> du graphe, <code>u</code> vient <strong>avant</strong> <code>v</code> dans la liste. Autrement dit, si on aligne les sommets dans l’ordre de la liste, <strong>toutes les flèches vont de gauche à droite</strong>.</p>
 <div class="quarto-layout-panel" data-layout="[34,66]">
 <div class="quarto-layout-row quarto-layout-valign-center">
 <div class="quarto-layout-cell" style="flex-basis: 34.0%;justify-content: center;">
@@ -768,8 +865,8 @@ document.addEventListener('DOMContentLoaded', function () {
 </div>
 </div>
 <ul>
-<li><span class="math inline">\((c, a, e, d, b)\)</span> est un tri topologique de ce graphe, et <span class="math inline">\((c, e, a, d, b)\)</span> en est un autre.</li>
-<li>Pour les crêpes, une bonne recette est un tri topologique des étapes.</li>
+<li><code>(c, a, e, d, b)</code> est un tri topologique de ce graphe, et <code>(c, e, a, d, b)</code> en est un autre.</li>
+<li>Pour les crêpes, une recette acceptable est un tri topologique des étapes.</li>
 </ul>
 </section>
 <section id="tri-topologique-et-cycles" class="level2">
@@ -780,53 +877,54 @@ document.addEventListener('DOMContentLoaded', function () {
 </figure>
 </div>
 <ul>
-<li>On a inversé la flèche entre <span class="math inline">\(e\)</span> et <span class="math inline">\(b\)</span> du graphe précédent. On obtient un <strong>cycle</strong> <span class="math inline">\(e \to d \to b \to e\)</span>, en rouge&nbsp;: un chemin qui suit les flèches et revient à son point de départ.</li>
-<li>Ce graphe n’a <strong>pas</strong> de tri topologique&nbsp;: <span class="math inline">\(e\)</span> devrait venir avant <span class="math inline">\(d\)</span>, qui devrait venir avant <span class="math inline">\(b\)</span>, qui devrait venir avant <span class="math inline">\(e\)</span>.</li>
-<li>Un graphe dirigé sans cycle est dit <strong>acyclique</strong> (en anglais <em>DAG</em>, <em>directed acyclic graph</em>). On va voir que tout graphe dirigé acyclique a un tri topologique, et qu’un DFS le trouve en temps <span class="math inline">\(\Theta(n + m)\)</span>.</li>
+<li>On a inversé la flèche entre <code>e</code> et <code>b</code> du graphe précédent. On obtient un <strong>cycle</strong> <code>e → d → b → e</code>, en rouge&nbsp;: un chemin qui suit les flèches et revient à son point de départ.</li>
+<li>Ce graphe n’a <strong>pas</strong> de tri topologique&nbsp;: <code>e</code> devrait venir avant <code>d</code>, qui devrait venir avant <code>b</code>, qui devrait venir avant <code>e</code>.</li>
+<li>Un graphe dirigé sans cycle est dit <strong>acyclique</strong> (en anglais <em>DAG</em>, <em>directed acyclic graph</em>). On va voir qu’un graphe dirigé a un tri topologique si et seulement si il est acyclique, et qu’un DFS le trouve en temps <span class="math inline">\(\Theta(n + m)\)</span>.</li>
 </ul>
 </section>
 <section id="tri-topologique-avec-dfs" class="level2">
 <h2 class="anchored" data-anchor-id="tri-topologique-avec-dfs">Tri topologique avec DFS</h2>
-<div id="f629673c" class="cell" data-execution_count="4">
+<div id="25614cb1" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> tri_topologique(G):</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    parcouru <span class="op">=</span> {u: <span class="va">False</span> <span class="cf">for</span> u <span class="kw">in</span> G}</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    fin <span class="op">=</span> []</span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> u <span class="kw">in</span> G:</span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> parcouru[u]:</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>            DFS_fin(G, u, parcouru, fin)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>            DFS(G, u, parcouru, fin)</span>
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    fin.reverse()</span>
 <span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> fin</span>
 <span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> DFS_fin(G, u, parcouru, fin):</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> DFS(G, u, parcouru, fin):</span>
 <span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    parcouru[u] <span class="op">=</span> <span class="va">True</span></span>
 <span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> v <span class="kw">in</span> G[u]:</span>
 <span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> parcouru[v]:</span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>            DFS_fin(G, v, parcouru, fin)</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>            DFS(G, v, parcouru, fin)</span>
 <span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>    fin.append(u)</span>
 <span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> {<span class="st">'peser la farine'</span>: [<span class="st">'mélanger'</span>],</span>
 <span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>     <span class="st">'casser les œufs'</span>: [<span class="st">'mélanger'</span>],</span>
 <span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>     <span class="st">'mélanger'</span>: [<span class="st">'ajouter le lait'</span>],</span>
 <span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>     <span class="st">'ajouter le lait'</span>: [<span class="st">'laisser reposer'</span>],</span>
-<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>     <span class="st">'laisser reposer'</span>: [<span class="st">'cuire'</span>, <span class="st">'chauffer la poêle'</span>],</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>     <span class="st">'laisser reposer'</span>: [<span class="st">'cuire'</span>],</span>
 <span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>     <span class="st">'chauffer la poêle'</span>: [<span class="st">'beurrer la poêle'</span>],</span>
 <span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>     <span class="st">'beurrer la poêle'</span>: [<span class="st">'cuire'</span>],</span>
 <span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>     <span class="st">'cuire'</span>: [<span class="st">'garnir'</span>],</span>
 <span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>     <span class="st">'garnir'</span>: [],</span>
-<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>     <span class="st">'couper les fruits'</span>: [<span class="st">'garnir'</span>]}</span>
-<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(tri_topologique(G))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>     <span class="st">'laver les fruits'</span>: [<span class="st">'couper les fruits'</span>],</span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>     <span class="st">'couper les fruits'</span>: [<span class="st">'garnir'</span>]}</span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(tri_topologique(G))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>['couper les fruits', 'casser les œufs', 'peser la farine', 'mélanger', 'ajouter le lait', 'laisser reposer', 'chauffer la poêle', 'beurrer la poêle', 'cuire', 'garnir']</code></pre>
+<pre><code>['laver les fruits', 'couper les fruits', 'chauffer la poêle', 'beurrer la poêle', 'casser les œufs', 'peser la farine', 'mélanger', 'ajouter le lait', 'laisser reposer', 'cuire', 'garnir']</code></pre>
 </div>
 </div>
 <ul>
-<li><code>DFS_fin</code> est le <code>DFS_rec</code> du début du cours, sans le <code>print(u)</code> du début de l’appel, et avec <code>fin.append(u)</code> ajouté à la <strong>fin</strong>&nbsp;: <code>fin</code> liste les sommets dans l’ordre où leurs appels <strong>se terminent</strong>.</li>
+<li>On ajoute une instruction <code>fin.append(u)</code> qui a lieu juste avant que l’appel <code>DFS(u)</code> se termine&nbsp;: <code>fin</code> liste les sommets dans l’ordre où leurs appels <strong>se terminent</strong>.</li>
 <li>On lance un DFS depuis <strong>chaque sommet</strong> pas encore parcouru, puis on <strong>renverse</strong> <code>fin</code>.</li>
 </ul>
 </section>
 <section id="tri-topologique-exemple" class="level2">
 <h2 class="anchored" data-anchor-id="tri-topologique-exemple">Tri topologique : exemple</h2>
-<p>Voici le déroulement de <code>tri_topologique(G)</code> sur le graphe du code ci-dessus. En <strong>rouge</strong>, les appels <code>DFS_fin</code> en cours ; en <strong>bleu</strong>, l’appel qui vient de se terminer. Le numéro d’un sommet est sa position dans <code>fin</code>.</p>
+<p>Voici le déroulement de <code>tri_topologique(G)</code> sur le graphe du code ci-dessus. En <strong>rouge</strong>, les appels <code>DFS</code> en cours ; en <strong>bleu</strong>, l’appel qui vient de se terminer. Le numéro d’un sommet est sa position dans <code>fin</code>. La légende rouge signale chaque nouveau DFS lancé par la boucle dans <code>tri_topologique</code>.</p>
 <div class="frame-viewer">
 <div class="frame">
 <div class="quarto-figure quarto-figure-center">
@@ -982,6 +1080,41 @@ document.addEventListener('DOMContentLoaded', function () {
 </figure>
 </div>
 </div>
+<div class="frame">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/34-tri-topo-23.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:90.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/34-tri-topo-24.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:90.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/34-tri-topo-25.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:90.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/34-tri-topo-26.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:90.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/34-tri-topo-27.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:90.0%"></p>
+</figure>
+</div>
+</div>
 </div>
 </section>
 <section id="tri-topologique-résultat" class="level2">
@@ -993,13 +1126,13 @@ document.addEventListener('DOMContentLoaded', function () {
 </figure>
 </div>
 <ul>
-<li>Toutes les flèches vont <strong>vers le bas</strong>&nbsp;: c’est une recette valable.</li>
-<li>« couper les fruits » arrive en premier&nbsp;: c’est le départ du <strong>dernier</strong> DFS lancé par la boucle <code>for u in G</code>, donc le dernier appel terminé.</li>
+<li>Toutes les flèches vont <strong>vers le bas</strong>&nbsp;: c’est une recette acceptable.</li>
+<li>« laver les fruits » arrive en premier&nbsp;: c’est le départ du <strong>dernier</strong> DFS lancé par la boucle dans <code>tri_topologique</code>, donc le dernier appel terminé.</li>
 </ul>
 </section>
 <section id="tri-topologique-pourquoi-ça-marche" class="level2">
 <h2 class="anchored" data-anchor-id="tri-topologique-pourquoi-ça-marche">Tri topologique : pourquoi ça marche ?</h2>
-<p>Soit <span class="math inline">\(G\)</span> un graphe dirigé <strong>acyclique</strong> et <span class="math inline">\((u, v)\)</span> une arête de <span class="math inline">\(G\)</span>. Il suffit de montrer que l’appel sur <span class="math inline">\(v\)</span> se termine <strong>avant</strong> celui sur <span class="math inline">\(u\)</span>&nbsp;: <span class="math inline">\(v\)</span> entre alors dans <code>fin</code> avant <span class="math inline">\(u\)</span>. Quand l’appel sur <span class="math inline">\(u\)</span> arrive à <span class="math inline">\(v\)</span>, trois cas sont possibles (en <strong>rouge</strong>, les appels en cours)&nbsp;:</p>
+<p>Soit <code>G</code> un graphe dirigé <strong>acyclique</strong>. Pour que l’ordre du tri topologique soit acceptable, il suffit de montrer que pour chaque arête <code>(u, v)</code> de <code>G</code>, <code>DFS(v)</code> se termine <strong>avant</strong> <code>DFS(u)</code>&nbsp;: <code>v</code> entre alors dans <code>fin</code> avant <code>u</code>. Quand <code>DFS(u)</code> considère le voisin <code>v</code>, trois cas sont possibles (en <strong>rouge</strong>, les appels en cours)&nbsp;:</p>
 <!-- flex plutôt que layout-ncol : dans une grille, Quarto ignore la hauteur des images -->
 <div style="display: flex; justify-content: space-around; align-items: center;">
 <p><img src="media/37-preuve-cas1-1.svg" class="img-fluid" style="height: 170px;"></p>
@@ -1007,16 +1140,16 @@ document.addEventListener('DOMContentLoaded', function () {
 <p><img src="media/37-preuve-cas3-1.svg" class="img-fluid" style="height: 170px;"></p>
 </div>
 <ol type="1">
-<li><span class="math inline">\(v\)</span> n’est pas encore parcouru&nbsp;: l’appel sur <span class="math inline">\(v\)</span> commence et se termine <strong>pendant</strong> celui sur <span class="math inline">\(u\)</span>.</li>
-<li>L’appel sur <span class="math inline">\(v\)</span> est déjà <strong>terminé</strong>&nbsp;: <span class="math inline">\(v\)</span> est déjà dans <code>fin</code>.</li>
-<li>L’appel sur <span class="math inline">\(v\)</span> est <strong>en cours</strong>&nbsp;: un chemin de <span class="math inline">\(v\)</span> à <span class="math inline">\(u\)</span>, plus l’arête <span class="math inline">\((u, v)\)</span>, forment un <strong>cycle</strong>. Impossible.</li>
+<li><code>v</code> n’est pas encore parcouru&nbsp;: <code>DFS(v)</code> commence et se termine <strong>pendant</strong> <code>DFS(u)</code>.</li>
+<li><code>DFS(v)</code> est déjà <strong>terminé</strong>&nbsp;: <code>v</code> est déjà dans <code>fin</code>.</li>
+<li><code>DFS(v)</code> est <strong>en cours</strong>&nbsp;: c’est cet appel <code>DFS(v)</code> qui a alors découvert <code>u</code>, il existe donc un chemin de <code>v</code> à <code>u</code>. Ce chemin, plus l’arête <code>(u, v)</code>, forment un <strong>cycle</strong>. Impossible.</li>
 </ol>
 </section>
 <section id="tri-topologique-bilan" class="level2">
 <h2 class="anchored" data-anchor-id="tri-topologique-bilan">Tri topologique : bilan</h2>
 <ul>
 <li><code>tri_topologique</code> trouve un tri topologique de tout graphe dirigé acyclique, en temps <span class="math inline">\(\Theta(n + m)\)</span> comme DFS.</li>
-<li>Si <span class="math inline">\(G\)</span> a un cycle, on peut montrer que le cas 3 se produit forcément. Un DFS permet donc aussi de <strong>détecter les cycles</strong> d’un graphe dirigé.</li>
+<li>Si <code>G</code> a un cycle, on peut montrer que le cas 3 se produit forcément. Un DFS permet donc aussi de <strong>détecter les cycles</strong> d’un graphe. Ceci est aussi possible avec BFS.</li>
 <li>Applications&nbsp;: ordre des cours selon leurs prérequis, installation de logiciels qui dépendent les uns des autres, calcul des cellules d’un tableur (qui refuse les <strong>références circulaires</strong>)…</li>
 </ul>
 </section>
@@ -1026,8 +1159,8 @@ document.addEventListener('DOMContentLoaded', function () {
 <section id="arbres-couvrants-1" class="level2">
 <h2 class="anchored" data-anchor-id="arbres-couvrants-1">Arbres couvrants</h2>
 <ul>
-<li>Dans cette partie, <span class="math inline">\(G\)</span> est un graphe <strong>non dirigé</strong> et <strong>connexe</strong>.</li>
-<li>Rappel du Cours 11&nbsp;: un <strong>arbre couvrant</strong> de <span class="math inline">\(G\)</span> est un <strong>arbre</strong> qui a les <strong>mêmes sommets</strong> que <span class="math inline">\(G\)</span> et une <strong>partie de ses arêtes</strong>.</li>
+<li>Dans cette partie, <code>G</code> est un graphe <strong>non dirigé</strong> et <strong>connexe</strong>.</li>
+<li>Rappel du Cours 11&nbsp;: un <strong>arbre couvrant</strong> de <code>G</code> est un <strong>arbre</strong> qui a les <strong>mêmes sommets</strong> que <code>G</code> et une <strong>partie de ses arêtes</strong>.</li>
 </ul>
 <div class="frame-viewer">
 <div class="frame">
@@ -1044,14 +1177,21 @@ document.addEventListener('DOMContentLoaded', function () {
 </figure>
 </div>
 </div>
+<div class="frame">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/25-st-anim-3.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:45.0%"></p>
+</figure>
+</div>
+</div>
 </div>
 <ul>
-<li>Au Cours 11, le graphe des parents de <code>BFS_parents(G, s)</code> nous a donné un arbre couvrant de <span class="math inline">\(G\)</span>, qui <strong>reflète le parcours</strong> de BFS. DFS en produit un aussi, qui reflète son propre parcours.</li>
+<li>Au Cours 11, le graphe des parents de <code>BFS_parents(G, s)</code> nous a donné un arbre couvrant de <code>G</code>, qui <strong>reflète le parcours</strong> de BFS. DFS en produit un aussi, qui reflète son propre parcours.</li>
 </ul>
 </section>
 <section id="dfs_parents-code" class="level2">
 <h2 class="anchored" data-anchor-id="dfs_parents-code"><code>DFS_parents</code> : code</h2>
-<div id="5820817c" class="cell" data-execution_count="5">
+<div id="b16cd811" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> DFS_parents(G, s):</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    parcouru <span class="op">=</span> {u: <span class="va">False</span> <span class="cf">for</span> u <span class="kw">in</span> G}</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    parent <span class="op">=</span> {u: <span class="va">None</span> <span class="cf">for</span> u <span class="kw">in</span> G}</span>
@@ -1076,7 +1216,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </div>
 </div>
 <ul>
-<li>C’est DFS sans le <code>print</code>, avec trois lignes de plus : on initialise <code>parent</code>, on le complète juste avant chaque appel récursif (<code>u</code> devient le parent de <code>v</code>), et on le retourne. Comme <code>parcouru</code>, <code>parent</code> est passé à chaque appel. ## DFS : arbre couvrant</li>
+<li>C’est DFS sans le <code>print</code>, avec trois lignes de plus (surlignées dans les diapos) : on initialise <code>parent</code>, on le complète juste avant chaque appel récursif (<code>u</code> devient le parent de <code>v</code>), et on le retourne. Comme <code>parcouru</code>, <code>parent</code> est passé à chaque appel. ## DFS : arbre couvrant</li>
 </ul>
 <p>Sur le graphe du Cours 11, voici le déroulement de <code>DFS_parents(G, 0)</code>. Les sommets parcourus sont en gris, et chaque <code>parent[v] = u</code> ajoute une flèche rouge de <code>v</code> vers son parent <code>u</code>. Dans la dernière image, on a oublié le sens des flèches.</p>
 <div class="frame-viewer">
@@ -1187,7 +1327,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </div>
 </div>
 <ul>
-<li>Si on oublie le sens des flèches, le graphe des parents est un <strong>arbre couvrant</strong> de <span class="math inline">\(G\)</span>, pour les mêmes raisons qu’au Cours 11 : c’est l’<strong>arbre couvrant DFS</strong>.</li>
+<li>Si on oublie le sens des flèches, le graphe des parents est un <strong>arbre couvrant</strong> de <code>G</code>, pour les mêmes raisons qu’au Cours 11 : c’est l’<strong>arbre couvrant DFS</strong>.</li>
 </ul>
 </section>
 <section id="arbres-couvrants-bfs-vs-dfs" class="level2">
@@ -1218,7 +1358,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <h2 class="anchored" data-anchor-id="arbres-couvrants-bfs-propriété">Arbres couvrants BFS : propriété</h2>
 <p>Un <strong>arbre couvrant BFS</strong> est un arbre qui peut être obtenu par un parcours BFS. On a vu au Cours 11 qu’il a la propriété suivante :</p>
 <div style="text-align:center; border:1px solid currentColor; border-radius:4px; padding:10px; margin:10px auto; display:block;">
-<p>Si <span class="math inline">\(T\)</span> est un arbre couvrant BFS avec source <span class="math inline">\(s\)</span>, alors pour tout sommet <span class="math inline">\(u\)</span>, l’unique chemin de <span class="math inline">\(s\)</span> à <span class="math inline">\(u\)</span> dans <span class="math inline">\(T\)</span> est un <strong>plus court chemin</strong> de <span class="math inline">\(s\)</span> à <span class="math inline">\(u\)</span> dans <span class="math inline">\(G\)</span>.</p>
+<p>Si <code>T</code> est un arbre couvrant BFS avec source <code>s</code>, alors pour tout sommet <code>u</code>, l’unique chemin de <code>s</code> à <code>u</code> dans <code>T</code> est un <strong>plus court chemin</strong> de <code>s</code> à <code>u</code> dans <code>G</code>.</p>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -1226,7 +1366,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </figure>
 </div>
 <ul>
-<li><p>La réciproque est fausse. Dans le graphe ci-dessous, l’arbre en <strong>bleu</strong> a cette propriété, mais aucun BFS depuis <span class="math inline">\(s\)</span> ne le donne : le premier de <span class="math inline">\(a\)</span> et <span class="math inline">\(b\)</span> à être parcouru découvre à la fois <span class="math inline">\(c\)</span> et <span class="math inline">\(d\)</span>.</p>
+<li><p>La réciproque est fausse. Dans le graphe ci-dessous, l’arbre en <strong>bleu</strong> a cette propriété, mais aucun BFS depuis <code>s</code> ne le donne : le premier de <code>a</code> et <code>b</code> à être parcouru découvre à la fois <code>c</code> et <code>d</code>.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="media/38-bfs-reciproque-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:22.0%"></p>
@@ -1236,10 +1376,10 @@ document.addEventListener('DOMContentLoaded', function () {
 </section>
 <section id="arbres-couvrants-dfs-propriété" class="level2">
 <h2 class="anchored" data-anchor-id="arbres-couvrants-dfs-propriété">Arbres couvrants DFS : propriété</h2>
-<p>Dans un arbre avec source <span class="math inline">\(s\)</span>, on dit que <span class="math inline">\(u\)</span> est un <strong>ancêtre</strong> de <span class="math inline">\(v\)</span> si <span class="math inline">\(u\)</span> est sur le chemin de <span class="math inline">\(s\)</span> à <span class="math inline">\(v\)</span>.</p>
+<p>Dans un arbre avec source <code>s</code>, on dit que <code>u</code> est un <strong>ancêtre</strong> de <code>v</code> si <code>u</code> est sur l’unique chemin de <code>s</code> à <code>v</code>.</p>
 <p>Un <strong>arbre couvrant DFS</strong> est un arbre qui peut être obtenu par un parcours DFS. Il a la propriété suivante :</p>
 <div style="text-align:center; border:1px solid currentColor; border-radius:4px; padding:10px; margin:10px auto; display:block;">
-<p>Si <span class="math inline">\(T\)</span> est un arbre couvrant DFS avec source <span class="math inline">\(s\)</span>, alors pour toute arête <strong>non-arbre</strong> <span class="math inline">\((u,v)\)</span> (une arête de <span class="math inline">\(G\)</span> qui n’est pas dans <span class="math inline">\(T\)</span>), <span class="math inline">\(u\)</span> est un ancêtre de <span class="math inline">\(v\)</span> ou <span class="math inline">\(v\)</span> est un ancêtre de <span class="math inline">\(u\)</span>.</p>
+<p>Si <code>T</code> est un arbre couvrant DFS avec source <code>s</code>, alors pour toute arête <strong>non-arbre</strong> <code>(u, v)</code> (une arête de <code>G</code> qui n’est pas dans <code>T</code>), <code>u</code> est un ancêtre de <code>v</code> ou <code>v</code> est un ancêtre de <code>u</code>.</p>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -1248,65 +1388,8 @@ document.addEventListener('DOMContentLoaded', function () {
 </div>
 </section>
 </section>
-<section id="pour-aller-plus-loin" class="level1">
-<h1>Pour aller plus loin</h1>
-<section id="arbre-couvrant-minimal" class="level2">
-<h2 class="anchored" data-anchor-id="arbre-couvrant-minimal">Arbre couvrant minimal</h2>
-<ul>
-<li>Soit <span class="math inline">\(G\)</span> un graphe <strong>connexe</strong>, <strong>non dirigé</strong> et <strong>pondéré</strong>. Un <strong>arbre couvrant minimal</strong> (<em>minimum spanning tree</em>) de <span class="math inline">\(G\)</span> est un arbre couvrant de <span class="math inline">\(G\)</span> dont la <strong>somme des poids des arêtes</strong> est minimale parmi tous les arbres couvrants de <span class="math inline">\(G\)</span>.</li>
-<li>Pour un graphe <span class="math inline">\(G\)</span> non dirigé et pondéré, le problème de trouver un arbre couvrant minimal de <span class="math inline">\(G\)</span> a un grand nombre d’applications<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>.</li>
-<li>Il existe des algorithmes<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a> qui trouvent un arbre couvrant minimal d’un graphe à <span class="math inline">\(n\)</span> sommets et <span class="math inline">\(m\)</span> arêtes en temps <span class="math inline">\(\mathcal{O}(m \log_2 n)\)</span>.</li>
-</ul>
-<div class="quarto-layout-panel" data-layout-ncol="4">
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 25.0%;justify-content: flex-start;">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="media/21-mst-graph-1.svg" class="img-fluid figure-img" style="width:100.0%"></p>
-<figcaption><span class="math inline">\(G\)</span></figcaption>
-</figure>
-</div>
-</div>
-<div class="quarto-layout-cell" style="flex-basis: 25.0%;justify-content: flex-start;">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="media/22-mst-st1-1.svg" class="img-fluid figure-img" style="width:100.0%"></p>
-<figcaption>poids total 8</figcaption>
-</figure>
-</div>
-</div>
-<div class="quarto-layout-cell" style="flex-basis: 25.0%;justify-content: flex-start;">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="media/22-mst-st2-1.svg" class="img-fluid figure-img" style="width:100.0%"></p>
-<figcaption>poids total 9</figcaption>
-</figure>
-</div>
-</div>
-<div class="quarto-layout-cell" style="flex-basis: 25.0%;justify-content: flex-start;">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="media/22-mst-st3-1.svg" class="img-fluid figure-img" style="width:100.0%"></p>
-<figcaption>poids total 6</figcaption>
-</figure>
-</div>
-</div>
-</div>
-</div>
-<ul>
-<li>Trois arbres couvrants de <span class="math inline">\(G\)</span>. Le dernier, de poids total <span class="math inline">\(1 + 1 + 2 + 0.5 + 1.5 = 6\)</span>, est l’arbre couvrant minimal de <span class="math inline">\(G\)</span>&nbsp;: <span class="math inline">\(G\)</span> n’a qu’un cycle, <span class="math inline">\(0, 1, 2, 0\)</span>, et on retire son arête la plus lourde (de poids 4).</li>
-</ul>
-</section>
-</section>
 
-
-<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
-
-<ol>
-<li id="fn1"><p><a href="https://en.wikipedia.org/wiki/Minimum_spanning_tree#Applications">en.wikipedia.org/wiki/Minimum_spanning_tree#Applications</a><a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p><a href="https://fr.wikipedia.org/wiki/Algorithme_de_Prim">Algorithme de Prim</a>, <a href="https://fr.wikipedia.org/wiki/Algorithme_de_Kruskal">Algorithme de Kruskal</a><a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-</ol>
-</section></div></main>
+</main>
 <!-- /main column -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
