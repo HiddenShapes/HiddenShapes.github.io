@@ -69,7 +69,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="cours12_ICS-doc_files/libs/quarto-html/quarto-syntax-highlighting-ea385d0e468b0dd5ea5bf0780b1290d9.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="cours12_ICS-doc_files/libs/bootstrap/bootstrap.min.js"></script>
 <link href="cours12_ICS-doc_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="cours12_ICS-doc_files/libs/bootstrap/bootstrap-793d2f895026c625e46f27d038bf7b40.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="cours12_ICS-doc_files/libs/bootstrap/bootstrap-da7ddf090378b5dd0f3ea355ccfa0496.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
@@ -118,7 +118,7 @@ window.Quarto = {
   <li><a href="#dfs-code-première-tentative" id="toc-dfs-code-première-tentative" class="nav-link" data-scroll-target="#dfs-code-première-tentative">DFS : code (première tentative)</a></li>
   <li><a href="#dfs-code" id="toc-dfs-code" class="nav-link" data-scroll-target="#dfs-code">DFS : code</a></li>
   <li><a href="#exemple-de-dfs" id="toc-exemple-de-dfs" class="nav-link" data-scroll-target="#exemple-de-dfs">Exemple de DFS</a></li>
-  <li><a href="#dfs-appels-imbriqués" id="toc-dfs-appels-imbriqués" class="nav-link" data-scroll-target="#dfs-appels-imbriqués">DFS : appels imbriqués</a></li>
+  <li><a href="#appels-imbriques" id="toc-appels-imbriques" class="nav-link" data-scroll-target="#appels-imbriques">DFS : appels imbriqués</a></li>
   </ul></li>
   <li><a href="#application-tri-topologique" id="toc-application-tri-topologique" class="nav-link" data-scroll-target="#application-tri-topologique">Application : tri topologique</a>
   <ul class="collapse">
@@ -404,16 +404,9 @@ document.addEventListener('DOMContentLoaded', function () {
 <h1>Parcours en profondeur (DFS)</h1>
 <section id="parcours-en-profondeur-dfs-1" class="level2">
 <h2 class="anchored" data-anchor-id="parcours-en-profondeur-dfs-1">Parcours en profondeur (DFS)</h2>
-<p>Le parcours de <code>G</code> en profondeur (<em>Depth-First Search</em>) à partir d’un sommet source <code>s</code> explore les sommets de <code>G</code> <strong>en allant le plus loin possible</strong> avant de <strong>revenir en arrière (le moins possible)</strong>.</p>
+<p>Le parcours de <code>G</code> en profondeur (<em>Depth-First Search</em>) à partir d’un sommet source <code>s</code> (ici <code>0</code>, cerclé de rouge) explore les sommets de <code>G</code> <strong>en allant le plus loin possible</strong> avant de <strong>revenir en arrière (le moins possible)</strong>.</p>
 <p>Sur un graphe <strong>dirigé</strong>&nbsp;:</p>
 <div class="frame-viewer">
-<div class="frame">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="media/12-dfs-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:65.0%"></p>
-</figure>
-</div>
-</div>
 <div class="frame">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -480,13 +473,6 @@ document.addEventListener('DOMContentLoaded', function () {
 </div>
 <p>Sur un graphe <strong>non dirigé</strong> (les voisins sont considérés par ordre croissant)&nbsp;:</p>
 <div class="frame-viewer">
-<div class="frame">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="media/12-dfs-nd-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:65.0%"></p>
-</figure>
-</div>
-</div>
 <div class="frame">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -557,7 +543,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <ul>
 <li><p>On peut voir DFS comme une façon <strong>impatiente</strong> de parcourir le graphe&nbsp;: dès qu’il découvre un nouveau sommet, il s’y précipite.</p></li>
 <li><p>Une implémentation naïve consiste donc à reprendre le BFS optimisé du Cours 11 et à remplacer <code>popleft()</code> par <code>pop()</code>&nbsp;: <code>a_parcourir</code> devient une <strong>pile</strong> au lieu d’une file, et on <strong>traite d’abord les derniers sommets ajoutés</strong>.</p>
-<div id="3b10c6a7" class="cell" data-execution_count="1">
+<div id="22b5e795" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> collections <span class="im">import</span> deque</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> DFS_naif(G, s):</span>
@@ -573,7 +559,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(sommet)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div></li>
 <li><p>Mais <strong>ça ne marche pas</strong>, comme le montre le graphe <code>G = {0: [2, 3, 1], 1: [0, 2], 2: [0, 1], 3: [0]}</code>.</p>
-<div id="03b53c49" class="cell" data-execution_count="2">
+<div id="30cd697b" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> {<span class="dv">0</span>: [<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">1</span>], <span class="dv">1</span>: [<span class="dv">0</span>, <span class="dv">2</span>], <span class="dv">2</span>: [<span class="dv">0</span>, <span class="dv">1</span>], <span class="dv">3</span>: [<span class="dv">0</span>]}</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>DFS_naif(G, <span class="dv">0</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -635,7 +621,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <h2 class="anchored" data-anchor-id="dfs-code">DFS : code</h2>
 <ul>
 <li><p>DFS est <strong>naturellement récursif</strong>&nbsp;: pour aller le plus loin possible depuis un sommet, on choisit un voisin pas encore parcouru, et on va de nouveau le plus loin possible depuis ce voisin.</p>
-<div id="b13d93b8" class="cell" data-execution_count="3">
+<div id="fe349ba2" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> DFS(G, s):</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    parcouru <span class="op">=</span> {u: <span class="va">False</span> <span class="cf">for</span> u <span class="kw">in</span> G}</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    DFS_rec(G, s, parcouru)</span>
@@ -669,13 +655,6 @@ document.addEventListener('DOMContentLoaded', function () {
 <h2 class="anchored" data-anchor-id="exemple-de-dfs">Exemple de DFS</h2>
 <p>Voici le déroulement de <code>DFS(G, 0)</code> sur le graphe dirigé du code ci-dessus. <code>DFS(u)</code> désigne l’appel <code>DFS_rec(G, u, parcouru)</code>. En <strong>rouge</strong>, les appels en cours ; en <strong>bleu</strong>, les appels terminés.</p>
 <div class="frame-viewer">
-<div class="frame">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="media/33-dfs-call-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:75.0%"></p>
-</figure>
-</div>
-</div>
 <div class="frame">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -826,14 +805,19 @@ document.addEventListener('DOMContentLoaded', function () {
 </div>
 <p><span class="remark">Remarque.</span> Chaque sommet atteint <code>u</code> a exactement <strong>un</strong> appel <code>DFS(u)</code>, qui le marque comme parcouru dès le début.</p>
 </section>
-<section id="dfs-appels-imbriqués" class="level2">
-<h2 class="anchored" data-anchor-id="dfs-appels-imbriqués">DFS : appels imbriqués</h2>
+<section id="appels-imbriques" class="level2">
+<h2 class="anchored" data-anchor-id="appels-imbriques">DFS : appels imbriqués</h2>
 <ul>
 <li><p>Comme pour toute fonction (Cours 6), quand un appel en lance un autre, l’appel <strong>intérieur</strong> se termine <strong>avant</strong> l’appel <strong>extérieur</strong>. Chaque appel est représenté par une <strong>ligne horizontale</strong>, au-dessus de celle de l’appel qui l’a lancé&nbsp;; voici les appels de l’exemple précédent&nbsp;:</p>
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="media/39-dfs-lignes-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:85.0%"></p>
-</figure>
+<div class="quarto-layout-panel" data-layout="[30,70]">
+<div class="quarto-layout-row quarto-layout-valign-center">
+<div class="quarto-layout-cell" style="flex-basis: 30.0%;justify-content: center;">
+<p><img src="media/39-dfs-graphe-1.svg" class="img-fluid"></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 70.0%;justify-content: center;">
+<p><img src="media/39-dfs-lignes-1.svg" class="img-fluid"></p>
+</div>
+</div>
 </div></li>
 <li><p>Pour DFS&nbsp;: si <code>v</code> est découvert pendant <code>DFS(u)</code>, alors <code>DFS(v)</code> se termine <strong>avant</strong> <code>DFS(u)</code>.</p></li>
 </ul>
@@ -884,7 +868,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </section>
 <section id="tri-topologique-avec-dfs" class="level2">
 <h2 class="anchored" data-anchor-id="tri-topologique-avec-dfs">Tri topologique avec DFS</h2>
-<div id="25614cb1" class="cell" data-execution_count="4">
+<div id="a1d45d25" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> tri_topologique(G):</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    parcouru <span class="op">=</span> {u: <span class="va">False</span> <span class="cf">for</span> u <span class="kw">in</span> G}</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    fin <span class="op">=</span> []</span>
@@ -901,20 +885,20 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>            DFS(G, v, parcouru, fin)</span>
 <span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>    fin.append(u)</span>
 <span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> {<span class="st">'peser la farine'</span>: [<span class="st">'mélanger'</span>],</span>
-<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>     <span class="st">'casser les œufs'</span>: [<span class="st">'mélanger'</span>],</span>
-<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>     <span class="st">'mélanger'</span>: [<span class="st">'ajouter le lait'</span>],</span>
-<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>     <span class="st">'ajouter le lait'</span>: [<span class="st">'laisser reposer'</span>],</span>
-<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>     <span class="st">'laisser reposer'</span>: [<span class="st">'cuire'</span>],</span>
-<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>     <span class="st">'chauffer la poêle'</span>: [<span class="st">'beurrer la poêle'</span>],</span>
-<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>     <span class="st">'beurrer la poêle'</span>: [<span class="st">'cuire'</span>],</span>
-<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>     <span class="st">'cuire'</span>: [<span class="st">'garnir'</span>],</span>
-<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>     <span class="st">'garnir'</span>: [],</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> {<span class="st">'ajouter le lait'</span>: [<span class="st">'laisser reposer'</span>],</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>     <span class="st">'cuire'</span>: [<span class="st">'garnir'</span>],</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>     <span class="st">'chauffer la poêle'</span>: [<span class="st">'beurrer la poêle'</span>],</span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>     <span class="st">'garnir'</span>: [],</span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>     <span class="st">'peser la farine'</span>: [<span class="st">'mélanger'</span>],</span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>     <span class="st">'laisser reposer'</span>: [<span class="st">'cuire'</span>],</span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>     <span class="st">'mélanger'</span>: [<span class="st">'ajouter le lait'</span>],</span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>     <span class="st">'casser les œufs'</span>: [<span class="st">'mélanger'</span>],</span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>     <span class="st">'beurrer la poêle'</span>: [<span class="st">'cuire'</span>],</span>
 <span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>     <span class="st">'laver les fruits'</span>: [<span class="st">'couper les fruits'</span>],</span>
 <span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>     <span class="st">'couper les fruits'</span>: [<span class="st">'garnir'</span>]}</span>
 <span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(tri_topologique(G))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>['laver les fruits', 'couper les fruits', 'chauffer la poêle', 'beurrer la poêle', 'casser les œufs', 'peser la farine', 'mélanger', 'ajouter le lait', 'laisser reposer', 'cuire', 'garnir']</code></pre>
+<pre><code>['laver les fruits', 'couper les fruits', 'casser les œufs', 'peser la farine', 'mélanger', 'chauffer la poêle', 'beurrer la poêle', 'ajouter le lait', 'laisser reposer', 'cuire', 'garnir']</code></pre>
 </div>
 </div>
 <ul>
@@ -924,7 +908,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </section>
 <section id="tri-topologique-exemple" class="level2">
 <h2 class="anchored" data-anchor-id="tri-topologique-exemple">Tri topologique : exemple</h2>
-<p>Voici le déroulement de <code>tri_topologique(G)</code> sur le graphe du code ci-dessus. En <strong>rouge</strong>, les appels <code>DFS</code> en cours ; en <strong>bleu</strong>, l’appel qui vient de se terminer. Le numéro d’un sommet est sa position dans <code>fin</code>. La légende rouge signale chaque nouveau DFS lancé par la boucle dans <code>tri_topologique</code>.</p>
+<p>Voici le déroulement de <code>tri_topologique(G)</code> sur le graphe du code ci-dessus. En <strong>rouge</strong>, les appels <code>DFS</code> en cours ; en <strong>bleu</strong>, l’appel qui vient de se terminer. Le numéro d’un sommet est sa position dans <code>fin</code>. La légende rouge signale chaque nouveau DFS lancé par la boucle dans <code>tri_topologique</code>. La boucle suit l’ordre des clés de <code>G</code> : elle lance <code>DFS(ajouter le lait)</code>, puis des DFS depuis « chauffer la poêle », « peser la farine », « casser les œufs » et « laver les fruits ». Un DFS peut partir de n’importe quel sommet, même une étape qui a des prérequis.</p>
 <div class="frame-viewer">
 <div class="frame">
 <div class="quarto-figure quarto-figure-center">
@@ -1115,6 +1099,13 @@ document.addEventListener('DOMContentLoaded', function () {
 </figure>
 </div>
 </div>
+<div class="frame">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/34-tri-topo-28.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:90.0%"></p>
+</figure>
+</div>
+</div>
 </div>
 </section>
 <section id="tri-topologique-résultat" class="level2">
@@ -1140,8 +1131,8 @@ document.addEventListener('DOMContentLoaded', function () {
 <p><img src="media/37-preuve-cas3-1.svg" class="img-fluid" style="height: 170px;"></p>
 </div>
 <ol type="1">
-<li><code>v</code> n’est pas encore parcouru&nbsp;: <code>DFS(v)</code> commence et se termine <strong>pendant</strong> <code>DFS(u)</code>.</li>
-<li><code>DFS(v)</code> est déjà <strong>terminé</strong>&nbsp;: <code>v</code> est déjà dans <code>fin</code>.</li>
+<li><code>DFS(v)</code> est déjà <strong>terminé</strong>, alors que <code>DFS(u)</code> est encore en cours&nbsp;: <code>DFS(v)</code> se termine donc <strong>avant</strong> <code>DFS(u)</code>.</li>
+<li><code>v</code> n’est pas encore parcouru&nbsp;: <code>DFS(v)</code> est appelé pendant <code>DFS(u)</code>. Comme expliqué dans <a href="#appels-imbriques">DFS : appels imbriqués</a>, ceci implique que <code>DFS(v)</code> se termine <strong>avant</strong> <code>DFS(u)</code>.</li>
 <li><code>DFS(v)</code> est <strong>en cours</strong>&nbsp;: c’est cet appel <code>DFS(v)</code> qui a alors découvert <code>u</code>, il existe donc un chemin de <code>v</code> à <code>u</code>. Ce chemin, plus l’arête <code>(u, v)</code>, forment un <strong>cycle</strong>. Impossible.</li>
 </ol>
 </section>
@@ -1191,7 +1182,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </section>
 <section id="dfs_parents-code" class="level2">
 <h2 class="anchored" data-anchor-id="dfs_parents-code"><code>DFS_parents</code> : code</h2>
-<div id="b16cd811" class="cell" data-execution_count="5">
+<div id="aa751eb6" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> DFS_parents(G, s):</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    parcouru <span class="op">=</span> {u: <span class="va">False</span> <span class="cf">for</span> u <span class="kw">in</span> G}</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    parent <span class="op">=</span> {u: <span class="va">None</span> <span class="cf">for</span> u <span class="kw">in</span> G}</span>
@@ -1205,134 +1196,252 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>            parent[v] <span class="op">=</span> u</span>
 <span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>            DFS_parents_rec(G, v, parcouru, parent)</span>
 <span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="co"># le graphe du Cours 11</span></span>
-<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> {<span class="dv">0</span>: [<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>], <span class="dv">1</span>: [<span class="dv">0</span>,<span class="dv">4</span>,<span class="dv">5</span>], <span class="dv">2</span>: [<span class="dv">0</span>,<span class="dv">3</span>,<span class="dv">6</span>,<span class="dv">7</span>], <span class="dv">3</span>: [<span class="dv">0</span>,<span class="dv">2</span>,<span class="dv">7</span>,<span class="dv">8</span>],</span>
-<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>     <span class="dv">4</span>: [<span class="dv">1</span>,<span class="dv">9</span>], <span class="dv">5</span>: [<span class="dv">1</span>,<span class="dv">10</span>,<span class="dv">11</span>], <span class="dv">6</span>: [<span class="dv">2</span>], <span class="dv">7</span>: [<span class="dv">2</span>,<span class="dv">3</span>,<span class="dv">12</span>], <span class="dv">8</span>: [<span class="dv">3</span>,<span class="dv">13</span>],</span>
-<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>     <span class="dv">9</span>: [<span class="dv">4</span>,<span class="dv">11</span>], <span class="dv">10</span>: [<span class="dv">5</span>], <span class="dv">11</span>: [<span class="dv">5</span>,<span class="dv">9</span>], <span class="dv">12</span>: [<span class="dv">7</span>], <span class="dv">13</span>: [<span class="dv">8</span>]}</span>
-<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>parent <span class="op">=</span> DFS_parents(G, <span class="dv">0</span>)</span>
-<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(parent)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="co"># le graphe dirigé de « Exemple de DFS », sans 9 et 10</span></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> {<span class="dv">0</span>: [<span class="dv">2</span>, <span class="dv">1</span>], <span class="dv">1</span>: [<span class="dv">0</span>, <span class="dv">4</span>, <span class="dv">3</span>], <span class="dv">2</span>: [<span class="dv">1</span>, <span class="dv">5</span>], <span class="dv">3</span>: [<span class="dv">6</span>], <span class="dv">4</span>: [<span class="dv">8</span>], <span class="dv">5</span>: [],</span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>     <span class="dv">6</span>: [<span class="dv">7</span>], <span class="dv">7</span>: [<span class="dv">3</span>], <span class="dv">8</span>: []}</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>parent <span class="op">=</span> DFS_parents(G, <span class="dv">0</span>)</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(parent)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>{0: None, 1: 0, 2: 0, 3: 2, 4: 1, 5: 11, 6: 2, 7: 3, 8: 3, 9: 4, 10: 5, 11: 9, 12: 7, 13: 8}</code></pre>
+<pre><code>{0: None, 1: 2, 2: 0, 3: 1, 4: 1, 5: 2, 6: 3, 7: 6, 8: 4}</code></pre>
 </div>
 </div>
 <ul>
-<li>C’est DFS sans le <code>print</code>, avec trois lignes de plus (surlignées dans les diapos) : on initialise <code>parent</code>, on le complète juste avant chaque appel récursif (<code>u</code> devient le parent de <code>v</code>), et on le retourne. Comme <code>parcouru</code>, <code>parent</code> est passé à chaque appel. ## DFS : arbre couvrant</li>
+<li>C’est DFS avec trois lignes de plus (surlignées dans les diapos) : on initialise <code>parent</code>, on le complète juste avant chaque appel récursif (<code>u</code> devient le parent de <code>v</code>), et on le retourne. Comme <code>parcouru</code>, <code>parent</code> est passé à chaque appel. ## DFS : arbre couvrant</li>
 </ul>
-<p>Sur le graphe du Cours 11, voici le déroulement de <code>DFS_parents(G, 0)</code>. Les sommets parcourus sont en gris, et chaque <code>parent[v] = u</code> ajoute une flèche rouge de <code>v</code> vers son parent <code>u</code>. Dans la dernière image, on a oublié le sens des flèches.</p>
+<p>Voici le déroulement de <code>DFS_parents(G, 0)</code> sur deux exemples. Les sommets parcourus sont en gris, chaque <code>parent[v] = u</code> ajoute une flèche rouge de <code>v</code> vers son parent <code>u</code>, et une arête vers un sommet déjà parcouru (autre que le parent) passe en tirets, comme pour <code>BFS_parents</code> au Cours 11. Dans la dernière image, on ignore le sens des flèches rouges.</p>
+<p>Sur le graphe <strong>dirigé</strong> de « Exemple de DFS » (sans <code>9</code> et <code>10</code>, que <code>0</code> n’atteint pas)&nbsp;:</p>
 <div class="frame-viewer">
 <div class="frame">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="media/24-dfs-tree-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:60.0%"></p>
+<p><img src="media/40-dfs-parents-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:60.0%"></p>
 </figure>
 </div>
 </div>
 <div class="frame">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="media/24-dfs-tree-2.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:60.0%"></p>
+<p><img src="media/40-dfs-parents-2.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:60.0%"></p>
 </figure>
 </div>
 </div>
 <div class="frame">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="media/24-dfs-tree-3.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:60.0%"></p>
+<p><img src="media/40-dfs-parents-3.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:60.0%"></p>
 </figure>
 </div>
 </div>
 <div class="frame">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="media/24-dfs-tree-4.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:60.0%"></p>
+<p><img src="media/40-dfs-parents-4.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:60.0%"></p>
 </figure>
 </div>
 </div>
 <div class="frame">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="media/24-dfs-tree-5.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:60.0%"></p>
+<p><img src="media/40-dfs-parents-5.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:60.0%"></p>
 </figure>
 </div>
 </div>
 <div class="frame">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="media/24-dfs-tree-6.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:60.0%"></p>
+<p><img src="media/40-dfs-parents-6.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:60.0%"></p>
 </figure>
 </div>
 </div>
 <div class="frame">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="media/24-dfs-tree-7.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:60.0%"></p>
+<p><img src="media/40-dfs-parents-7.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:60.0%"></p>
 </figure>
 </div>
 </div>
 <div class="frame">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="media/24-dfs-tree-8.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:60.0%"></p>
+<p><img src="media/40-dfs-parents-8.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:60.0%"></p>
 </figure>
 </div>
 </div>
 <div class="frame">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="media/24-dfs-tree-9.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:60.0%"></p>
+<p><img src="media/40-dfs-parents-9.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:60.0%"></p>
 </figure>
 </div>
 </div>
 <div class="frame">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="media/24-dfs-tree-10.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:60.0%"></p>
+<p><img src="media/40-dfs-parents-10.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:60.0%"></p>
 </figure>
 </div>
 </div>
 <div class="frame">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="media/24-dfs-tree-11.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:60.0%"></p>
+<p><img src="media/40-dfs-parents-11.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:60.0%"></p>
 </figure>
 </div>
 </div>
 <div class="frame">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="media/24-dfs-tree-12.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:60.0%"></p>
+<p><img src="media/40-dfs-parents-12.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:60.0%"></p>
 </figure>
 </div>
 </div>
 <div class="frame">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="media/24-dfs-tree-13.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:60.0%"></p>
-</figure>
-</div>
-</div>
-<div class="frame">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="media/24-dfs-tree-14.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:60.0%"></p>
-</figure>
-</div>
-</div>
-<div class="frame">
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="media/24-dfs-tree-15.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:60.0%"></p>
+<p><img src="media/40-dfs-parents-13.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:60.0%"></p>
 </figure>
 </div>
 </div>
 </div>
 <ul>
-<li>Si on oublie le sens des flèches, le graphe des parents est un <strong>arbre couvrant</strong> de <code>G</code>, pour les mêmes raisons qu’au Cours 11 : c’est l’<strong>arbre couvrant DFS</strong>.</li>
+<li>Si on ignore le sens des flèches, le graphe des parents est un <strong>arbre</strong>, qui contient tous les sommets atteints depuis <code>s</code>.</li>
+</ul>
+<p>Sur le graphe <strong>non dirigé</strong> du Cours 11&nbsp;:</p>
+<div class="frame-viewer">
+<div class="frame">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/41-dfs-parents-nd-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:50.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/41-dfs-parents-nd-2.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:50.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/41-dfs-parents-nd-3.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:50.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/41-dfs-parents-nd-4.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:50.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/41-dfs-parents-nd-5.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:50.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/41-dfs-parents-nd-6.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:50.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/41-dfs-parents-nd-7.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:50.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/41-dfs-parents-nd-8.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:50.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/41-dfs-parents-nd-9.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:50.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/41-dfs-parents-nd-10.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:50.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/41-dfs-parents-nd-11.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:50.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/41-dfs-parents-nd-12.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:50.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/41-dfs-parents-nd-13.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:50.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/41-dfs-parents-nd-14.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:50.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/41-dfs-parents-nd-15.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:50.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/41-dfs-parents-nd-16.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:50.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/41-dfs-parents-nd-17.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:50.0%"></p>
+</figure>
+</div>
+</div>
+<div class="frame">
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="media/41-dfs-parents-nd-18.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="margin-top:-10px; margin-bottom:-10px;;width:50.0%"></p>
+</figure>
+</div>
+</div>
+</div>
+<ul>
+<li>Si <code>G</code> est non dirigé et connexe, c’est donc un <strong>arbre couvrant</strong> de <code>G</code>, pour les mêmes raisons qu’au Cours 11 : c’est l’<strong>arbre couvrant DFS</strong>.</li>
 </ul>
 </section>
 <section id="arbres-couvrants-bfs-vs-dfs" class="level2">
 <h2 class="anchored" data-anchor-id="arbres-couvrants-bfs-vs-dfs">Arbres couvrants : BFS vs DFS</h2>
-<p>Sur le même graphe, BFS et DFS produisent des arbres couvrants <strong>différents</strong>, qui reflètent leur parcours respectif.</p>
+<p>Sur le graphe du Cours 11, BFS et DFS produisent des arbres couvrants <strong>différents</strong>, qui reflètent leur parcours respectif. En tirets, les arêtes de <code>G</code> qui ne sont pas dans l’arbre.</p>
 <div class="quarto-layout-panel" data-layout-ncol="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
@@ -1346,7 +1455,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="media/24-dfs-tree-15.svg" class="img-fluid figure-img" style="width:95.0%"></p>
+<p><img src="media/26-dfs-arbre-1.svg" class="img-fluid figure-img" style="width:95.0%"></p>
 <figcaption>Obtenu avec un parcours <strong>DFS</strong></figcaption>
 </figure>
 </div>
@@ -1376,14 +1485,14 @@ document.addEventListener('DOMContentLoaded', function () {
 </section>
 <section id="arbres-couvrants-dfs-propriété" class="level2">
 <h2 class="anchored" data-anchor-id="arbres-couvrants-dfs-propriété">Arbres couvrants DFS : propriété</h2>
-<p>Dans un arbre avec source <code>s</code>, on dit que <code>u</code> est un <strong>ancêtre</strong> de <code>v</code> si <code>u</code> est sur l’unique chemin de <code>s</code> à <code>v</code>.</p>
+<p>Dans un arbre DFS avec source <code>s</code>, on dit que <code>u</code> est un <strong>ancêtre</strong> de <code>v</code> si <code>u</code> est sur l’unique chemin de <code>s</code> à <code>v</code>. Autrement dit <code>u</code> est le parent du parent… du parent de <code>v</code>.</p>
 <p>Un <strong>arbre couvrant DFS</strong> est un arbre qui peut être obtenu par un parcours DFS. Il a la propriété suivante :</p>
 <div style="text-align:center; border:1px solid currentColor; border-radius:4px; padding:10px; margin:10px auto; display:block;">
 <p>Si <code>T</code> est un arbre couvrant DFS avec source <code>s</code>, alors pour toute arête <strong>non-arbre</strong> <code>(u, v)</code> (une arête de <code>G</code> qui n’est pas dans <code>T</code>), <code>u</code> est un ancêtre de <code>v</code> ou <code>v</code> est un ancêtre de <code>u</code>.</p>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="media/24-dfs-tree-15.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:50.0%"></p>
+<p><img src="media/26-dfs-arbre-1.svg" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:50.0%"></p>
 </figure>
 </div>
 </section>
