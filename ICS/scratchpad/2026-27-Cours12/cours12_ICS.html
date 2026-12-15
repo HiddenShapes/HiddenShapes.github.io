@@ -664,7 +664,7 @@ Application : tri topologique
 </div>
 <div class="fragment" data-fragment-index="1">
 <ul>
-<li>On ajoute une instruction <code>fin.append(u)</code> qui a lieu juste avant que l’appel <code>DFS(u)</code> se termine.</li>
+<li>On ajoute une instruction <code>fin.append(u)</code> qui a lieu juste avant que l’appel <code>DFS_tri(u)</code> se termine.</li>
 </ul>
 </div>
 <div class="fragment" data-fragment-index="2">
@@ -674,11 +674,11 @@ Application : tri topologique
 </div>
 </div><div class="column" style="width:54%;">
 <div class="fragment small-code aere" data-fragment-index="1">
-<div class="sourceCode" id="cb4" data-code-line-numbers="1,5,6"><pre class="sourceCode numberSource python no-line-numbers number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href=""></a><span class="kw">def</span> DFS(G, u, parcouru, fin):</span>
+<div class="sourceCode" id="cb4" data-code-line-numbers="1,5,6"><pre class="sourceCode numberSource python no-line-numbers number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href=""></a><span class="kw">def</span> DFS_tri(G, u, parcouru, fin):</span>
 <span id="cb4-2"><a href=""></a>    parcouru[u] <span class="op">=</span> <span class="va">True</span></span>
 <span id="cb4-3"><a href=""></a>    <span class="cf">for</span> v <span class="kw">in</span> G[u]:</span>
 <span id="cb4-4"><a href=""></a>        <span class="cf">if</span> <span class="kw">not</span> parcouru[v]:</span>
-<span id="cb4-5"><a href=""></a>            DFS(G, v, parcouru, fin)</span>
+<span id="cb4-5"><a href=""></a>            DFS_tri(G, v, parcouru, fin)</span>
 <span id="cb4-6"><a href=""></a>    fin.append(u)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="fragment small-code aere" data-fragment-index="2">
@@ -687,7 +687,7 @@ Application : tri topologique
 <span id="cb5-3"><a href="" aria-hidden="true" tabindex="-1"></a>    fin <span class="op">=</span> []</span>
 <span id="cb5-4"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> u <span class="kw">in</span> G:</span>
 <span id="cb5-5"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> parcouru[u]:</span>
-<span id="cb5-6"><a href="" aria-hidden="true" tabindex="-1"></a>            DFS(G, u, parcouru, fin)</span>
+<span id="cb5-6"><a href="" aria-hidden="true" tabindex="-1"></a>            DFS_tri(G, u, parcouru, fin)</span>
 <span id="cb5-7"><a href="" aria-hidden="true" tabindex="-1"></a>    fin.reverse()</span>
 <span id="cb5-8"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> fin</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
@@ -695,7 +695,7 @@ Application : tri topologique
 </section>
 <section id="tri-topologique-exemple" class="slide level2">
 <h2>Tri topologique : exemple</h2>
-<p><span style="font-size:0.8em;">En <strong>rouge</strong>, les appels <code>DFS</code> en cours ; en <strong>bleu</strong>, l’appel qui vient de se terminer. Le numéro d’un sommet est sa position dans <code>fin</code>.</span></p>
+<p><span style="font-size:0.8em;">En <strong>rouge</strong>, les appels <code>DFS_tri</code> en cours ; en <strong>bleu</strong>, l’appel qui vient de se terminer. Le numéro d’un sommet est sa position dans <code>fin</code>.</span></p>
 <div class="r-stack" style="margin: 0 auto; max-width: 85%;">
 <p><img data-src="media/34-tri-topo-1.svg" class="fragment fade-out keep-hue" style="width:100.0%" data-fragment-index="1"></p>
 <p><img data-src="media/34-tri-topo-2.svg" class="fragment current-visible keep-hue" style="width:100.0%" data-fragment-index="1"></p>
@@ -744,28 +744,28 @@ Application : tri topologique
 </section>
 <section id="tri-topologique-pourquoi-ça-marche" class="slide level2 smaller">
 <h2>Tri topologique : pourquoi ça marche ?</h2>
-<p>Soit <code>G</code> un graphe dirigé <strong>acyclique</strong>. Pour que l’ordre du tri topologique soit acceptable, il suffit de montrer que pour chaque arête <code>(u, v)</code> de <code>G</code>, <code>DFS(v)</code> se termine <strong>avant</strong> <code>DFS(u)</code>&nbsp;: <code>v</code> entre alors dans <code>fin</code> avant <code>u</code>. Quand <code>DFS(u)</code> considère le voisin <code>v</code>, trois cas sont possibles (en <strong>rouge</strong>, les appels en cours)&nbsp;:</p>
+<p>Soit <code>G</code> un graphe dirigé <strong>acyclique</strong>. Pour que l’ordre du tri topologique soit acceptable, il suffit de montrer que pour chaque arête <code>(u, v)</code> de <code>G</code>, <code>DFS_tri(v)</code> se termine <strong>avant</strong> <code>DFS_tri(u)</code>&nbsp;: <code>v</code> entre alors dans <code>fin</code> avant <code>u</code>. Quand <code>DFS_tri(u)</code> considère le voisin <code>v</code>, trois cas sont possibles (en <strong>rouge</strong>, les appels en cours)&nbsp;:</p>
 <div class="columns">
 <div class="column" style="width:33%;">
 <div class="fragment">
 <div style="text-align: center;">
 <p><img data-src="media/37-preuve-cas1-1.svg" class="keep-hue" style="margin: 0;" height="200"></p>
 </div>
-<p><strong>1.</strong> <code>DFS(v)</code> est déjà <strong>terminé</strong>, alors que <code>DFS(u)</code> est encore en cours&nbsp;: <code>DFS(v)</code> se termine donc <strong>avant</strong> <code>DFS(u)</code>.</p>
+<p><strong>1.</strong> <code>DFS_tri(v)</code> est déjà <strong>terminé</strong>, alors que <code>DFS_tri(u)</code> est encore en cours&nbsp;: <code>DFS_tri(v)</code> se termine donc <strong>avant</strong> <code>DFS_tri(u)</code>.</p>
 </div>
 </div><div class="column" style="width:33%;">
 <div class="fragment">
 <div style="text-align: center;">
 <p><img data-src="media/37-preuve-cas2-1.svg" class="keep-hue" style="margin: 0;" height="200"></p>
 </div>
-<p><strong>2.</strong> <code>v</code> n’est pas encore parcouru&nbsp;: <code>DFS(v)</code> est appelé pendant <code>DFS(u)</code>. Comme expliqué <a href="#/appels-imbriques">ici</a>, ceci implique que <code>DFS(v)</code> se termine <strong>avant</strong> <code>DFS(u)</code>.</p>
+<p><strong>2.</strong> <code>v</code> n’est pas encore parcouru&nbsp;: <code>DFS_tri(v)</code> est appelé pendant <code>DFS_tri(u)</code>. Comme expliqué <a href="#/appels-imbriques">ici</a>, ceci implique que <code>DFS_tri(v)</code> se termine <strong>avant</strong> <code>DFS_tri(u)</code>.</p>
 </div>
 </div><div class="column" style="width:34%;">
 <div class="fragment">
 <div style="text-align: center;">
 <p><img data-src="media/37-preuve-cas3-1.svg" class="keep-hue" style="margin: 0;" height="200"></p>
 </div>
-<p><strong>3.</strong> <code>DFS(v)</code> est <strong>en cours</strong>&nbsp;: c’est cet appel <code>DFS(v)</code> qui a alors découvert <code>u</code>, il existe donc un chemin de <code>v</code> à <code>u</code>. Ce chemin, plus l’arête <code>(u, v)</code>, forment un <strong>cycle</strong>. Impossible.</p>
+<p><strong>3.</strong> <code>DFS_tri(v)</code> est <strong>en cours</strong>&nbsp;: c’est cet appel <code>DFS_tri(v)</code> qui a alors découvert <code>u</code>, il existe donc un chemin de <code>v</code> à <code>u</code>. Ce chemin, plus l’arête <code>(u, v)</code>, forment un <strong>cycle</strong>. Impossible.</p>
 </div>
 </div></div>
 </section>

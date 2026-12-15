@@ -548,7 +548,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <ul>
 <li><p>On peut voir DFS comme une façon <strong>impatiente</strong> de parcourir le graphe&nbsp;: dès qu’il découvre un nouveau sommet, il s’y précipite.</p></li>
 <li><p>Une implémentation naïve consiste donc à reprendre le BFS optimisé du Cours 11 et à remplacer <code>popleft()</code> par <code>pop()</code>&nbsp;: <code>a_parcourir</code> devient une <strong>pile</strong> au lieu d’une file, et on <strong>traite d’abord les derniers sommets ajoutés</strong>.</p>
-<div id="8fc552a6" class="cell" data-execution_count="1">
+<div id="3b8d9a5e" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> collections <span class="im">import</span> deque</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> DFS_naif(G, s):</span>
@@ -564,7 +564,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(sommet)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div></li>
 <li><p>Mais <strong>ça ne marche pas</strong>, comme le montre le graphe <code>G = {0: [2, 3, 1], 1: [0, 2], 2: [0, 1], 3: [0]}</code>.</p>
-<div id="54817b63" class="cell" data-execution_count="2">
+<div id="6ebeaaba" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> {<span class="dv">0</span>: [<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">1</span>], <span class="dv">1</span>: [<span class="dv">0</span>, <span class="dv">2</span>], <span class="dv">2</span>: [<span class="dv">0</span>, <span class="dv">1</span>], <span class="dv">3</span>: [<span class="dv">0</span>]}</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>DFS_naif(G, <span class="dv">0</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -626,7 +626,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <h2 class="anchored" data-anchor-id="dfs-code">DFS : code</h2>
 <ul>
 <li><p>DFS est <strong>naturellement récursif</strong>&nbsp;: pour aller le plus loin possible depuis un sommet, on choisit un voisin pas encore parcouru, et on va de nouveau le plus loin possible depuis ce voisin.</p>
-<div id="9a3eb978" class="cell" data-execution_count="3">
+<div id="ce65f8a7" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> DFS_start(G, s):</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    parcouru <span class="op">=</span> {u: <span class="va">False</span> <span class="cf">for</span> u <span class="kw">in</span> G}</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    DFS(G, s, parcouru)</span>
@@ -868,21 +868,21 @@ document.addEventListener('DOMContentLoaded', function () {
 </section>
 <section id="tri-topologique-avec-dfs" class="level2">
 <h2 class="anchored" data-anchor-id="tri-topologique-avec-dfs">Tri topologique avec DFS</h2>
-<div id="db2f613e" class="cell" data-execution_count="4">
+<div id="2c4c4779" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> tri_topologique(G):</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    parcouru <span class="op">=</span> {u: <span class="va">False</span> <span class="cf">for</span> u <span class="kw">in</span> G}</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    fin <span class="op">=</span> []</span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> u <span class="kw">in</span> G:</span>
 <span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> parcouru[u]:</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>            DFS(G, u, parcouru, fin)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>            DFS_tri(G, u, parcouru, fin)</span>
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    fin.reverse()</span>
 <span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> fin</span>
 <span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> DFS(G, u, parcouru, fin):</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> DFS_tri(G, u, parcouru, fin):</span>
 <span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    parcouru[u] <span class="op">=</span> <span class="va">True</span></span>
 <span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> v <span class="kw">in</span> G[u]:</span>
 <span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> parcouru[v]:</span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>            DFS(G, v, parcouru, fin)</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>            DFS_tri(G, v, parcouru, fin)</span>
 <span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>    fin.append(u)</span>
 <span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> {<span class="st">'ajouter le lait'</span>: [<span class="st">'laisser reposer'</span>],</span>
@@ -902,13 +902,13 @@ document.addEventListener('DOMContentLoaded', function () {
 </div>
 </div>
 <ul>
-<li>On ajoute une instruction <code>fin.append(u)</code> qui a lieu juste avant que l’appel <code>DFS(u)</code> se termine&nbsp;: <code>fin</code> liste les sommets dans l’ordre où leurs appels <strong>se terminent</strong>.</li>
+<li>On ajoute une instruction <code>fin.append(u)</code> qui a lieu juste avant que l’appel <code>DFS_tri(u)</code> se termine&nbsp;: <code>fin</code> liste les sommets dans l’ordre où leurs appels <strong>se terminent</strong>.</li>
 <li>On lance un DFS depuis <strong>chaque sommet</strong> pas encore parcouru, puis on <strong>renverse</strong> <code>fin</code>.</li>
 </ul>
 </section>
 <section id="tri-topologique-exemple" class="level2">
 <h2 class="anchored" data-anchor-id="tri-topologique-exemple">Tri topologique : exemple</h2>
-<p>Voici le déroulement de <code>tri_topologique(G)</code> sur le graphe du code ci-dessus. En <strong>rouge</strong>, les appels <code>DFS</code> en cours ; en <strong>bleu</strong>, l’appel qui vient de se terminer. Le numéro d’un sommet est sa position dans <code>fin</code>. La légende rouge signale chaque nouveau DFS lancé par la boucle dans <code>tri_topologique</code>. La boucle suit l’ordre des clés de <code>G</code> : elle lance <code>DFS(ajouter le lait)</code>, puis des DFS depuis « chauffer la poêle », « peser la farine », « casser les œufs » et « laver les fruits ». Un DFS peut partir de n’importe quel sommet, même une étape qui a des prérequis.</p>
+<p>Voici le déroulement de <code>tri_topologique(G)</code> sur le graphe du code ci-dessus. En <strong>rouge</strong>, les appels <code>DFS_tri</code> en cours ; en <strong>bleu</strong>, l’appel qui vient de se terminer. Le numéro d’un sommet est sa position dans <code>fin</code>. La légende rouge signale chaque nouveau DFS lancé par la boucle dans <code>tri_topologique</code>. La boucle suit l’ordre des clés de <code>G</code> : elle lance <code>DFS_tri(ajouter le lait)</code>, puis des DFS depuis « chauffer la poêle », « peser la farine », « casser les œufs » et « laver les fruits ». Un DFS peut partir de n’importe quel sommet, même une étape qui a des prérequis.</p>
 <div class="frame-viewer">
 <div class="frame">
 <div class="quarto-figure quarto-figure-center">
@@ -1123,7 +1123,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </section>
 <section id="tri-topologique-pourquoi-ça-marche" class="level2">
 <h2 class="anchored" data-anchor-id="tri-topologique-pourquoi-ça-marche">Tri topologique : pourquoi ça marche ?</h2>
-<p>Soit <code>G</code> un graphe dirigé <strong>acyclique</strong>. Pour que l’ordre du tri topologique soit acceptable, il suffit de montrer que pour chaque arête <code>(u, v)</code> de <code>G</code>, <code>DFS(v)</code> se termine <strong>avant</strong> <code>DFS(u)</code>&nbsp;: <code>v</code> entre alors dans <code>fin</code> avant <code>u</code>. Quand <code>DFS(u)</code> considère le voisin <code>v</code>, trois cas sont possibles (en <strong>rouge</strong>, les appels en cours)&nbsp;:</p>
+<p>Soit <code>G</code> un graphe dirigé <strong>acyclique</strong>. Pour que l’ordre du tri topologique soit acceptable, il suffit de montrer que pour chaque arête <code>(u, v)</code> de <code>G</code>, <code>DFS_tri(v)</code> se termine <strong>avant</strong> <code>DFS_tri(u)</code>&nbsp;: <code>v</code> entre alors dans <code>fin</code> avant <code>u</code>. Quand <code>DFS_tri(u)</code> considère le voisin <code>v</code>, trois cas sont possibles (en <strong>rouge</strong>, les appels en cours)&nbsp;:</p>
 <!-- flex plutôt que layout-ncol : dans une grille, Quarto ignore la hauteur des images -->
 <div style="display: flex; justify-content: space-around; align-items: center;">
 <p><img src="media/37-preuve-cas1-1.svg" class="img-fluid" style="height: 170px;"></p>
@@ -1131,9 +1131,9 @@ document.addEventListener('DOMContentLoaded', function () {
 <p><img src="media/37-preuve-cas3-1.svg" class="img-fluid" style="height: 170px;"></p>
 </div>
 <ol type="1">
-<li><code>DFS(v)</code> est déjà <strong>terminé</strong>, alors que <code>DFS(u)</code> est encore en cours&nbsp;: <code>DFS(v)</code> se termine donc <strong>avant</strong> <code>DFS(u)</code>.</li>
-<li><code>v</code> n’est pas encore parcouru&nbsp;: <code>DFS(v)</code> est appelé pendant <code>DFS(u)</code>. Comme expliqué dans <a href="#appels-imbriques">DFS : appels imbriqués</a>, ceci implique que <code>DFS(v)</code> se termine <strong>avant</strong> <code>DFS(u)</code>.</li>
-<li><code>DFS(v)</code> est <strong>en cours</strong>&nbsp;: c’est cet appel <code>DFS(v)</code> qui a alors découvert <code>u</code>, il existe donc un chemin de <code>v</code> à <code>u</code>. Ce chemin, plus l’arête <code>(u, v)</code>, forment un <strong>cycle</strong>. Impossible.</li>
+<li><code>DFS_tri(v)</code> est déjà <strong>terminé</strong>, alors que <code>DFS_tri(u)</code> est encore en cours&nbsp;: <code>DFS_tri(v)</code> se termine donc <strong>avant</strong> <code>DFS_tri(u)</code>.</li>
+<li><code>v</code> n’est pas encore parcouru&nbsp;: <code>DFS_tri(v)</code> est appelé pendant <code>DFS_tri(u)</code>. Comme expliqué dans <a href="#appels-imbriques">DFS : appels imbriqués</a>, ceci implique que <code>DFS_tri(v)</code> se termine <strong>avant</strong> <code>DFS_tri(u)</code>.</li>
+<li><code>DFS_tri(v)</code> est <strong>en cours</strong>&nbsp;: c’est cet appel <code>DFS_tri(v)</code> qui a alors découvert <code>u</code>, il existe donc un chemin de <code>v</code> à <code>u</code>. Ce chemin, plus l’arête <code>(u, v)</code>, forment un <strong>cycle</strong>. Impossible.</li>
 </ol>
 </section>
 <section id="tri-topologique-bilan" class="level2">
@@ -1152,7 +1152,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <ul>
 <li>Comme <code>BFS_parents</code> au Cours 11, on remplit un dictionnaire <code>parent</code> pendant le parcours. Ceci marche pour <strong>tous</strong> les graphes, dirigés ou non.</li>
 </ul>
-<div id="bf9d1a6d" class="cell" data-execution_count="5">
+<div id="ba545e57" class="cell" data-execution_count="5">
 <div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> DFS_parents_start(G, s):</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    parcouru <span class="op">=</span> {u: <span class="va">False</span> <span class="cf">for</span> u <span class="kw">in</span> G}</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    parent <span class="op">=</span> {u: <span class="va">None</span> <span class="cf">for</span> u <span class="kw">in</span> G}</span>
