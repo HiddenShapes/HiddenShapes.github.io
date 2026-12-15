@@ -543,7 +543,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <ul>
 <li><p>On peut voir DFS comme une façon <strong>impatiente</strong> de parcourir le graphe&nbsp;: dès qu’il découvre un nouveau sommet, il s’y précipite.</p></li>
 <li><p>Une implémentation naïve consiste donc à reprendre le BFS optimisé du Cours 11 et à remplacer <code>popleft()</code> par <code>pop()</code>&nbsp;: <code>a_parcourir</code> devient une <strong>pile</strong> au lieu d’une file, et on <strong>traite d’abord les derniers sommets ajoutés</strong>.</p>
-<div id="ad0338df" class="cell" data-execution_count="1">
+<div id="3b5d6e16" class="cell" data-execution_count="1">
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> collections <span class="im">import</span> deque</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> DFS_naif(G, s):</span>
@@ -559,7 +559,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(sommet)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div></li>
 <li><p>Mais <strong>ça ne marche pas</strong>, comme le montre le graphe <code>G = {0: [2, 3, 1], 1: [0, 2], 2: [0, 1], 3: [0]}</code>.</p>
-<div id="22d2eea8" class="cell" data-execution_count="2">
+<div id="07d7cf8e" class="cell" data-execution_count="2">
 <div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> {<span class="dv">0</span>: [<span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">1</span>], <span class="dv">1</span>: [<span class="dv">0</span>, <span class="dv">2</span>], <span class="dv">2</span>: [<span class="dv">0</span>, <span class="dv">1</span>], <span class="dv">3</span>: [<span class="dv">0</span>]}</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>DFS_naif(G, <span class="dv">0</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
@@ -621,7 +621,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <h2 class="anchored" data-anchor-id="dfs-code">DFS : code</h2>
 <ul>
 <li><p>DFS est <strong>naturellement récursif</strong>&nbsp;: pour aller le plus loin possible depuis un sommet, on choisit un voisin pas encore parcouru, et on va de nouveau le plus loin possible depuis ce voisin.</p>
-<div id="d468a2ca" class="cell" data-execution_count="3">
+<div id="90b66453" class="cell" data-execution_count="3">
 <div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> DFS_start(G, s):</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    parcouru <span class="op">=</span> {u: <span class="va">False</span> <span class="cf">for</span> u <span class="kw">in</span> G}</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    DFS(G, s, parcouru)</span>
@@ -863,7 +863,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </section>
 <section id="tri-topologique-avec-dfs" class="level2">
 <h2 class="anchored" data-anchor-id="tri-topologique-avec-dfs">Tri topologique avec DFS</h2>
-<div id="9b3d9510" class="cell" data-execution_count="4">
+<div id="ebaa45df" class="cell" data-execution_count="4">
 <div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> tri_topologique(G):</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    parcouru <span class="op">=</span> {u: <span class="va">False</span> <span class="cf">for</span> u <span class="kw">in</span> G}</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    fin <span class="op">=</span> []</span>
@@ -1177,24 +1177,24 @@ document.addEventListener('DOMContentLoaded', function () {
 </section>
 <section id="dfs_parents-code" class="level2">
 <h2 class="anchored" data-anchor-id="dfs_parents-code"><code>DFS_parents</code> : code</h2>
-<div id="6e7fbf8f" class="cell" data-execution_count="5">
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> DFS_parents(G, s):</span>
+<div id="8833f458" class="cell" data-execution_count="5">
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> DFS_parents_start(G, s):</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    parcouru <span class="op">=</span> {u: <span class="va">False</span> <span class="cf">for</span> u <span class="kw">in</span> G}</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    parent <span class="op">=</span> {u: <span class="va">None</span> <span class="cf">for</span> u <span class="kw">in</span> G}</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    DFS_parents_rec(G, s, parcouru, parent)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    DFS_parents(G, s, parcouru, parent)</span>
 <span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> parent</span>
 <span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> DFS_parents_rec(G, u, parcouru, parent):</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> DFS_parents(G, u, parcouru, parent):</span>
 <span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    parcouru[u] <span class="op">=</span> <span class="va">True</span></span>
 <span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> v <span class="kw">in</span> G[u]:</span>
 <span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> parcouru[v]:</span>
 <span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>            parent[v] <span class="op">=</span> u</span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>            DFS_parents_rec(G, v, parcouru, parent)</span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>            DFS_parents(G, v, parcouru, parent)</span>
 <span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a><span class="co"># le graphe dirigé de « Exemple de DFS », sans 9 et 10</span></span>
 <span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>G <span class="op">=</span> {<span class="dv">0</span>: [<span class="dv">2</span>, <span class="dv">1</span>], <span class="dv">1</span>: [<span class="dv">0</span>, <span class="dv">4</span>, <span class="dv">3</span>], <span class="dv">2</span>: [<span class="dv">1</span>, <span class="dv">5</span>], <span class="dv">3</span>: [<span class="dv">6</span>], <span class="dv">4</span>: [<span class="dv">8</span>], <span class="dv">5</span>: [],</span>
 <span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>     <span class="dv">6</span>: [<span class="dv">7</span>], <span class="dv">7</span>: [<span class="dv">3</span>], <span class="dv">8</span>: []}</span>
-<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>parent <span class="op">=</span> DFS_parents(G, <span class="dv">0</span>)</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>parent <span class="op">=</span> DFS_parents_start(G, <span class="dv">0</span>)</span>
 <span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(parent)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>{0: None, 1: 2, 2: 0, 3: 1, 4: 1, 5: 2, 6: 3, 7: 6, 8: 4}</code></pre>
@@ -1203,7 +1203,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <ul>
 <li>C’est DFS avec trois lignes de plus (surlignées dans les diapos) : on initialise <code>parent</code>, on le complète juste avant chaque appel récursif (<code>u</code> devient le parent de <code>v</code>), et on le retourne. Comme <code>parcouru</code>, <code>parent</code> est passé à chaque appel. ## DFS : arbre couvrant</li>
 </ul>
-<p>Voici le déroulement de <code>DFS_parents(G, 0)</code> sur deux exemples. Les sommets parcourus sont en gris, chaque <code>parent[v] = u</code> ajoute une flèche rouge de <code>v</code> vers son parent <code>u</code>, et une arête vers un sommet déjà parcouru (autre que le parent) passe en tirets, comme pour <code>BFS_parents</code> au Cours 11. Dans la dernière image, on ignore le sens des flèches rouges.</p>
+<p>Voici le déroulement de <code>DFS_parents_start(G, 0)</code> sur deux exemples. Les sommets parcourus sont en gris, chaque <code>parent[v] = u</code> ajoute une flèche rouge de <code>v</code> vers son parent <code>u</code>, et une arête vers un sommet déjà parcouru (autre que le parent) passe en tirets, comme pour <code>BFS_parents</code> au Cours 11. Dans la dernière image, on ignore le sens des flèches rouges.</p>
 <p>Sur le graphe <strong>dirigé</strong> de « Exemple de DFS » (sans <code>9</code> et <code>10</code>, que <code>0</code> n’atteint pas)&nbsp;:</p>
 <div class="frame-viewer">
 <div class="frame">

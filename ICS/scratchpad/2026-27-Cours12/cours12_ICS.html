@@ -811,18 +811,18 @@ Avec BFS et DFS
 <h2><span class="title-code">DFS_parents</span> : code</h2>
 <div class="columns">
 <div class="column" style="width:60%;">
-<div class="sourceCode" id="cb6" data-code-line-numbers="3,5,11"><pre class="sourceCode numberSource python no-line-numbers number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href=""></a><span class="kw">def</span> DFS_parents(G, s):</span>
+<div class="sourceCode" id="cb6" data-code-line-numbers="3,5,11"><pre class="sourceCode numberSource python no-line-numbers number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href=""></a><span class="kw">def</span> DFS_parents_start(G, s):</span>
 <span id="cb6-2"><a href=""></a>    parcouru <span class="op">=</span> {u: <span class="va">False</span> <span class="cf">for</span> u <span class="kw">in</span> G}</span>
 <span id="cb6-3"><a href=""></a>    parent <span class="op">=</span> {u: <span class="va">None</span> <span class="cf">for</span> u <span class="kw">in</span> G}</span>
-<span id="cb6-4"><a href=""></a>    DFS_parents_rec(G, s, parcouru, parent)</span>
+<span id="cb6-4"><a href=""></a>    DFS_parents(G, s, parcouru, parent)</span>
 <span id="cb6-5"><a href=""></a>    <span class="cf">return</span> parent</span>
 <span id="cb6-6"><a href=""></a></span>
-<span id="cb6-7"><a href=""></a><span class="kw">def</span> DFS_parents_rec(G, u, parcouru, parent):</span>
+<span id="cb6-7"><a href=""></a><span class="kw">def</span> DFS_parents(G, u, parcouru, parent):</span>
 <span id="cb6-8"><a href=""></a>    parcouru[u] <span class="op">=</span> <span class="va">True</span></span>
 <span id="cb6-9"><a href=""></a>    <span class="cf">for</span> v <span class="kw">in</span> G[u]:</span>
 <span id="cb6-10"><a href=""></a>        <span class="cf">if</span> <span class="kw">not</span> parcouru[v]:</span>
 <span id="cb6-11"><a href=""></a>            parent[v] <span class="op">=</span> u</span>
-<span id="cb6-12"><a href=""></a>            DFS_parents_rec(G, v, parcouru, parent)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb6-12"><a href=""></a>            DFS_parents(G, v, parcouru, parent)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div><div class="column" style="width:40%;">
 <ul>
 <li>C’est DFS avec trois lignes de plus (surlignées) : on initialise <code>parent</code>, on le complète juste avant chaque appel récursif (<code>u</code> devient le parent de <code>v</code>), et on le retourne. Comme <code>parcouru</code>, <code>parent</code> est passé à chaque appel.</li>
@@ -831,7 +831,7 @@ Avec BFS et DFS
 </section>
 <section id="dfs-arbre-couvrant" class="slide level2 smaller">
 <h2>DFS : arbre couvrant</h2>
-<p><span style="font-size:0.8em;">Déroulement de <code>DFS_parents(G, 0)</code>&nbsp;: chaque <code>parent[v] = u</code> ajoute une flèche <strong>rouge</strong> de <code>v</code> vers son parent <code>u</code>, et une arête vers un sommet déjà parcouru (autre que le parent) passe en <strong>tirets</strong>.</span></p>
+<p><span style="font-size:0.8em;">Déroulement de <code>DFS_parents_start(G, 0)</code>&nbsp;: chaque <code>parent[v] = u</code> ajoute une flèche <strong>rouge</strong> de <code>v</code> vers son parent <code>u</code>, et une arête vers un sommet déjà parcouru (autre que le parent) passe en <strong>tirets</strong>.</span></p>
 <div class="columns">
 <div class="column" style="width:55%;">
 <div class="r-stack" style="margin-top: -10px;">
