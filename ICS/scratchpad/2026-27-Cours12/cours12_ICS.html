@@ -539,16 +539,16 @@ Parcours en profondeur (DFS)
 <li>DFS est <strong>naturellement récursif</strong>&nbsp;: pour aller le plus loin possible depuis un sommet, on choisit un voisin pas encore parcouru, et on va de nouveau le plus loin possible depuis ce voisin.</li>
 </ul>
 <div class="fragment">
-<div class="sourceCode" id="cb2" style="font-size:24px;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> DFS(G, s):</span>
+<div class="sourceCode" id="cb2" style="font-size:24px;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> DFS_start(G, s):</span>
 <span id="cb2-2"><a href="" aria-hidden="true" tabindex="-1"></a>    parcouru <span class="op">=</span> {u: <span class="va">False</span> <span class="cf">for</span> u <span class="kw">in</span> G}</span>
-<span id="cb2-3"><a href="" aria-hidden="true" tabindex="-1"></a>    DFS_rec(G, s, parcouru)</span>
+<span id="cb2-3"><a href="" aria-hidden="true" tabindex="-1"></a>    DFS(G, s, parcouru)</span>
 <span id="cb2-4"><a href="" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-5"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> DFS_rec(G, u, parcouru):</span>
+<span id="cb2-5"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> DFS(G, u, parcouru):</span>
 <span id="cb2-6"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(u)</span>
 <span id="cb2-7"><a href="" aria-hidden="true" tabindex="-1"></a>    parcouru[u] <span class="op">=</span> <span class="va">True</span></span>
 <span id="cb2-8"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> v <span class="kw">in</span> G[u]:</span>
 <span id="cb2-9"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> parcouru[v]:</span>
-<span id="cb2-10"><a href="" aria-hidden="true" tabindex="-1"></a>            DFS_rec(G, v, parcouru)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb2-10"><a href="" aria-hidden="true" tabindex="-1"></a>            DFS(G, v, parcouru)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <ul>
 <li class="fragment">Comme pour BFS, on peut prouver que le temps de parcours de DFS est <strong><span class="math inline">\(\Theta(n+m)\)</span></strong> au pire des cas.</li>
 </ul>
@@ -556,7 +556,7 @@ Parcours en profondeur (DFS)
 </section>
 <section id="exemple-de-dfs" class="slide level2">
 <h2>Exemple de DFS</h2>
-<p><span style="font-size:0.8em;"><code>DFS(u)</code> désigne l’appel <code>DFS_rec(G, u, parcouru)</code>, on simule l’appel <code>DFS(0)</code>. En <strong>rouge</strong>, les appels en cours ; en <strong>bleu</strong>, les appels terminés.</span></p>
+<p><span style="font-size:0.8em;"><code>DFS(u)</code> désigne l’appel <code>DFS(G, u, parcouru)</code>, on simule l’appel <code>DFS_start(G, 0)</code>. En <strong>rouge</strong>, les appels en cours ; en <strong>bleu</strong>, les appels terminés.</span></p>
 <div class="r-stack" style="margin: 0 auto; max-width: 56%;">
 <p><img data-src="media/33-dfs-call-2.svg" class="fragment fade-out keep-hue" style="width:100.0%" data-fragment-index="1"></p>
 <p><img data-src="media/33-dfs-call-3.svg" class="fragment current-visible keep-hue" style="width:100.0%" data-fragment-index="1"></p>
@@ -655,12 +655,12 @@ Application : tri topologique
 <div class="columns">
 <div class="column" style="width:46%;">
 <div class="small-code aere">
-<div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> DFS_rec(G, u, parcouru):</span>
+<div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> DFS(G, u, parcouru):</span>
 <span id="cb3-2"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(u)</span>
 <span id="cb3-3"><a href="" aria-hidden="true" tabindex="-1"></a>    parcouru[u] <span class="op">=</span> <span class="va">True</span></span>
 <span id="cb3-4"><a href="" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> v <span class="kw">in</span> G[u]:</span>
 <span id="cb3-5"><a href="" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> parcouru[v]:</span>
-<span id="cb3-6"><a href="" aria-hidden="true" tabindex="-1"></a>            DFS_rec(G, v, parcouru)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb3-6"><a href="" aria-hidden="true" tabindex="-1"></a>            DFS(G, v, parcouru)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="fragment" data-fragment-index="1">
 <ul>
