@@ -779,6 +779,85 @@ Application : tri topologique
 <li class="fragment">Applications&nbsp;: ordre des cours selon leurs prérequis, installation de logiciels qui dépendent les uns des autres, calcul des cellules d’un tableur (qui refuse les <strong>références circulaires</strong>)…</li>
 </ul>
 </section>
+<section id="parents" class="slide level2 center">
+<h2></h2>
+<h1 style="padding-left:50px; font-size: 85px; color: #4a7ab5; font-weight: bold;">
+Graphe des parents
+</h1>
+<p style="padding-left:50px;">
+Avec DFS
+</p>
+</section>
+<section id="dfs_parents-code" class="slide level2 smaller">
+<h2><span class="title-code">DFS_parents</span> : code</h2>
+<div class="columns">
+<div class="column" style="width:60%;">
+<div class="sourceCode" id="cb6" data-code-line-numbers="3,5,11"><pre class="sourceCode numberSource python no-line-numbers number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href=""></a><span class="kw">def</span> DFS_parents_start(G, s):</span>
+<span id="cb6-2"><a href=""></a>    parcouru <span class="op">=</span> {u: <span class="va">False</span> <span class="cf">for</span> u <span class="kw">in</span> G}</span>
+<span id="cb6-3"><a href=""></a>    parent <span class="op">=</span> {u: <span class="va">None</span> <span class="cf">for</span> u <span class="kw">in</span> G}</span>
+<span id="cb6-4"><a href=""></a>    DFS_parents(G, s, parcouru, parent)</span>
+<span id="cb6-5"><a href=""></a>    <span class="cf">return</span> parent</span>
+<span id="cb6-6"><a href=""></a></span>
+<span id="cb6-7"><a href=""></a><span class="kw">def</span> DFS_parents(G, u, parcouru, parent):</span>
+<span id="cb6-8"><a href=""></a>    parcouru[u] <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb6-9"><a href=""></a>    <span class="cf">for</span> v <span class="kw">in</span> G[u]:</span>
+<span id="cb6-10"><a href=""></a>        <span class="cf">if</span> <span class="kw">not</span> parcouru[v]:</span>
+<span id="cb6-11"><a href=""></a>            parent[v] <span class="op">=</span> u</span>
+<span id="cb6-12"><a href=""></a>            DFS_parents(G, v, parcouru, parent)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</div><div class="column" style="width:40%;">
+<ul>
+<li>Comme <code>BFS_parents</code> au Cours 11, on remplit un dictionnaire <code>parent</code> pendant le parcours. Ceci marche pour <strong>tous</strong> les graphes, dirigés ou non.</li>
+<li>C’est DFS avec trois lignes de plus (surlignées) : on initialise <code>parent</code>, on le complète juste avant chaque appel récursif (<code>u</code> devient le parent de <code>v</code>), et on le retourne. Comme <code>parcouru</code>, <code>parent</code> est passé à chaque appel.</li>
+</ul>
+</div></div>
+</section>
+<section id="dfs-graphe-des-parents" class="slide level2 smaller">
+<h2>DFS : graphe des parents</h2>
+<p><span style="font-size:0.8em;">Déroulement de <code>DFS_parents_start(G, 0)</code>&nbsp;: chaque <code>parent[v] = u</code> ajoute une flèche <strong>rouge</strong> de <code>v</code> vers son parent <code>u</code>, et une arête vers un sommet déjà parcouru (autre que le parent) passe en <strong>tirets</strong>.</span></p>
+<div class="columns">
+<div class="column" style="width:55%;">
+<div class="r-stack" style="margin-top: -10px;">
+<p><img data-src="media/40-dfs-parents-1.svg" class="fragment fade-out keep-hue" style="width:72.0%" data-fragment-index="1"></p>
+<p><img data-src="media/40-dfs-parents-2.svg" class="fragment current-visible keep-hue" style="width:72.0%" data-fragment-index="1"></p>
+<p><img data-src="media/40-dfs-parents-3.svg" class="fragment current-visible keep-hue" style="width:72.0%" data-fragment-index="2"></p>
+<p><img data-src="media/40-dfs-parents-4.svg" class="fragment current-visible keep-hue" style="width:72.0%" data-fragment-index="3"></p>
+<p><img data-src="media/40-dfs-parents-5.svg" class="fragment current-visible keep-hue" style="width:72.0%" data-fragment-index="4"></p>
+<p><img data-src="media/40-dfs-parents-6.svg" class="fragment current-visible keep-hue" style="width:72.0%" data-fragment-index="5"></p>
+<p><img data-src="media/40-dfs-parents-7.svg" class="fragment current-visible keep-hue" style="width:72.0%" data-fragment-index="6"></p>
+<p><img data-src="media/40-dfs-parents-8.svg" class="fragment current-visible keep-hue" style="width:72.0%" data-fragment-index="7"></p>
+<p><img data-src="media/40-dfs-parents-9.svg" class="fragment current-visible keep-hue" style="width:72.0%" data-fragment-index="8"></p>
+<p><img data-src="media/40-dfs-parents-10.svg" class="fragment current-visible keep-hue" style="width:72.0%" data-fragment-index="9"></p>
+<p><img data-src="media/40-dfs-parents-11.svg" class="fragment current-visible keep-hue" style="width:72.0%" data-fragment-index="10"></p>
+<p><img data-src="media/40-dfs-parents-12.svg" class="fragment keep-hue" style="width:72.0%" data-fragment-index="11"></p>
+</div>
+<div style="text-align: center; font-size: 0.8em;">
+<p>Le graphe <strong>dirigé</strong> de « Exemple de DFS » (sans <code>9</code> et <code>10</code>)</p>
+</div>
+</div><div class="column" style="width:45%;">
+<div class="r-stack" style="margin-top: -10px;">
+<p><img data-src="media/41-dfs-parents-nd-1.svg" class="fragment fade-out keep-hue" style="width:68.0%" data-fragment-index="12"></p>
+<p><img data-src="media/41-dfs-parents-nd-2.svg" class="fragment current-visible keep-hue" style="width:68.0%" data-fragment-index="12"></p>
+<p><img data-src="media/41-dfs-parents-nd-3.svg" class="fragment current-visible keep-hue" style="width:68.0%" data-fragment-index="13"></p>
+<p><img data-src="media/41-dfs-parents-nd-4.svg" class="fragment current-visible keep-hue" style="width:68.0%" data-fragment-index="14"></p>
+<p><img data-src="media/41-dfs-parents-nd-5.svg" class="fragment current-visible keep-hue" style="width:68.0%" data-fragment-index="15"></p>
+<p><img data-src="media/41-dfs-parents-nd-6.svg" class="fragment current-visible keep-hue" style="width:68.0%" data-fragment-index="16"></p>
+<p><img data-src="media/41-dfs-parents-nd-7.svg" class="fragment current-visible keep-hue" style="width:68.0%" data-fragment-index="17"></p>
+<p><img data-src="media/41-dfs-parents-nd-8.svg" class="fragment current-visible keep-hue" style="width:68.0%" data-fragment-index="18"></p>
+<p><img data-src="media/41-dfs-parents-nd-9.svg" class="fragment current-visible keep-hue" style="width:68.0%" data-fragment-index="19"></p>
+<p><img data-src="media/41-dfs-parents-nd-10.svg" class="fragment current-visible keep-hue" style="width:68.0%" data-fragment-index="20"></p>
+<p><img data-src="media/41-dfs-parents-nd-11.svg" class="fragment current-visible keep-hue" style="width:68.0%" data-fragment-index="21"></p>
+<p><img data-src="media/41-dfs-parents-nd-12.svg" class="fragment current-visible keep-hue" style="width:68.0%" data-fragment-index="22"></p>
+<p><img data-src="media/41-dfs-parents-nd-13.svg" class="fragment current-visible keep-hue" style="width:68.0%" data-fragment-index="23"></p>
+<p><img data-src="media/41-dfs-parents-nd-14.svg" class="fragment current-visible keep-hue" style="width:68.0%" data-fragment-index="24"></p>
+<p><img data-src="media/41-dfs-parents-nd-15.svg" class="fragment current-visible keep-hue" style="width:68.0%" data-fragment-index="25"></p>
+<p><img data-src="media/41-dfs-parents-nd-16.svg" class="fragment current-visible keep-hue" style="width:68.0%" data-fragment-index="26"></p>
+<p><img data-src="media/41-dfs-parents-nd-17.svg" class="fragment keep-hue" style="width:68.0%" data-fragment-index="27"></p>
+</div>
+<div style="text-align: center; font-size: 0.8em;">
+<p>Le graphe <strong>non dirigé</strong> du Cours 11</p>
+</div>
+</div></div>
+</section>
 <section id="arbres" class="slide level2 center">
 <h2></h2>
 <h1 style="padding-left:50px; font-size: 85px; color: #4a7ab5; font-weight: bold;">
@@ -804,87 +883,38 @@ Avec BFS et DFS
 </div>
 </div></div>
 <ul>
-<li class="fragment">Au Cours 11, le graphe des parents de <code>BFS_parents(G, s)</code> nous a donné un arbre couvrant de <code>G</code>, qui <strong>reflète le parcours</strong> de BFS. DFS en produit un aussi, qui reflète son propre parcours.</li>
+<li class="fragment">Au Cours 11, le graphe des parents de <code>BFS_parents(G, s)</code> nous a donné un arbre couvrant de <code>G</code>, qui <strong>reflète le parcours</strong> de BFS. Le graphe des parents de DFS en donne un aussi, qui reflète son propre parcours.</li>
 </ul>
-</section>
-<section id="dfs_parents-code" class="slide level2 smaller">
-<h2><span class="title-code">DFS_parents</span> : code</h2>
-<div class="columns">
-<div class="column" style="width:60%;">
-<div class="sourceCode" id="cb6" data-code-line-numbers="3,5,11"><pre class="sourceCode numberSource python no-line-numbers number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href=""></a><span class="kw">def</span> DFS_parents_start(G, s):</span>
-<span id="cb6-2"><a href=""></a>    parcouru <span class="op">=</span> {u: <span class="va">False</span> <span class="cf">for</span> u <span class="kw">in</span> G}</span>
-<span id="cb6-3"><a href=""></a>    parent <span class="op">=</span> {u: <span class="va">None</span> <span class="cf">for</span> u <span class="kw">in</span> G}</span>
-<span id="cb6-4"><a href=""></a>    DFS_parents(G, s, parcouru, parent)</span>
-<span id="cb6-5"><a href=""></a>    <span class="cf">return</span> parent</span>
-<span id="cb6-6"><a href=""></a></span>
-<span id="cb6-7"><a href=""></a><span class="kw">def</span> DFS_parents(G, u, parcouru, parent):</span>
-<span id="cb6-8"><a href=""></a>    parcouru[u] <span class="op">=</span> <span class="va">True</span></span>
-<span id="cb6-9"><a href=""></a>    <span class="cf">for</span> v <span class="kw">in</span> G[u]:</span>
-<span id="cb6-10"><a href=""></a>        <span class="cf">if</span> <span class="kw">not</span> parcouru[v]:</span>
-<span id="cb6-11"><a href=""></a>            parent[v] <span class="op">=</span> u</span>
-<span id="cb6-12"><a href=""></a>            DFS_parents(G, v, parcouru, parent)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-</div><div class="column" style="width:40%;">
-<ul>
-<li>C’est DFS avec trois lignes de plus (surlignées) : on initialise <code>parent</code>, on le complète juste avant chaque appel récursif (<code>u</code> devient le parent de <code>v</code>), et on le retourne. Comme <code>parcouru</code>, <code>parent</code> est passé à chaque appel.</li>
-</ul>
-</div></div>
 </section>
 <section id="dfs-arbre-couvrant" class="slide level2 smaller">
 <h2>DFS : arbre couvrant</h2>
-<p><span style="font-size:0.8em;">Déroulement de <code>DFS_parents_start(G, 0)</code>&nbsp;: chaque <code>parent[v] = u</code> ajoute une flèche <strong>rouge</strong> de <code>v</code> vers son parent <code>u</code>, et une arête vers un sommet déjà parcouru (autre que le parent) passe en <strong>tirets</strong>.</span></p>
+<p><span style="font-size:0.8em;">Les graphes des parents obtenus avec <code>DFS_parents_start(G, 0)</code> sur les deux exemples.</span></p>
 <div class="columns">
 <div class="column" style="width:55%;">
 <div class="r-stack" style="margin-top: -10px;">
-<p><img data-src="media/40-dfs-parents-1.svg" class="fragment fade-out keep-hue" style="width:72.0%" data-fragment-index="1"></p>
-<p><img data-src="media/40-dfs-parents-2.svg" class="fragment current-visible keep-hue" style="width:72.0%" data-fragment-index="1"></p>
-<p><img data-src="media/40-dfs-parents-3.svg" class="fragment current-visible keep-hue" style="width:72.0%" data-fragment-index="2"></p>
-<p><img data-src="media/40-dfs-parents-4.svg" class="fragment current-visible keep-hue" style="width:72.0%" data-fragment-index="3"></p>
-<p><img data-src="media/40-dfs-parents-5.svg" class="fragment current-visible keep-hue" style="width:72.0%" data-fragment-index="4"></p>
-<p><img data-src="media/40-dfs-parents-6.svg" class="fragment current-visible keep-hue" style="width:72.0%" data-fragment-index="5"></p>
-<p><img data-src="media/40-dfs-parents-7.svg" class="fragment current-visible keep-hue" style="width:72.0%" data-fragment-index="6"></p>
-<p><img data-src="media/40-dfs-parents-8.svg" class="fragment current-visible keep-hue" style="width:72.0%" data-fragment-index="7"></p>
-<p><img data-src="media/40-dfs-parents-9.svg" class="fragment current-visible keep-hue" style="width:72.0%" data-fragment-index="8"></p>
-<p><img data-src="media/40-dfs-parents-10.svg" class="fragment current-visible keep-hue" style="width:72.0%" data-fragment-index="9"></p>
-<p><img data-src="media/40-dfs-parents-11.svg" class="fragment current-visible keep-hue" style="width:72.0%" data-fragment-index="10"></p>
-<p><img data-src="media/40-dfs-parents-12.svg" class="fragment current-visible keep-hue" style="width:72.0%" data-fragment-index="11"></p>
-<p><img data-src="media/40-dfs-parents-13.svg" class="fragment keep-hue" style="width:72.0%" data-fragment-index="12"></p>
+<p><img data-src="media/40-dfs-parents-12.svg" class="fragment fade-out keep-hue" style="width:72.0%" data-fragment-index="1"></p>
+<p><img data-src="media/40-dfs-parents-13.svg" class="fragment keep-hue" style="width:72.0%" data-fragment-index="1"></p>
 </div>
 <div style="text-align: center; font-size: 0.8em;">
 <p>Le graphe <strong>dirigé</strong> de « Exemple de DFS » (sans <code>9</code> et <code>10</code>)</p>
 </div>
 </div><div class="column" style="width:45%;">
 <div class="r-stack" style="margin-top: -10px;">
-<p><img data-src="media/41-dfs-parents-nd-1.svg" class="fragment fade-out keep-hue" style="width:68.0%" data-fragment-index="13"></p>
-<p><img data-src="media/41-dfs-parents-nd-2.svg" class="fragment current-visible keep-hue" style="width:68.0%" data-fragment-index="13"></p>
-<p><img data-src="media/41-dfs-parents-nd-3.svg" class="fragment current-visible keep-hue" style="width:68.0%" data-fragment-index="14"></p>
-<p><img data-src="media/41-dfs-parents-nd-4.svg" class="fragment current-visible keep-hue" style="width:68.0%" data-fragment-index="15"></p>
-<p><img data-src="media/41-dfs-parents-nd-5.svg" class="fragment current-visible keep-hue" style="width:68.0%" data-fragment-index="16"></p>
-<p><img data-src="media/41-dfs-parents-nd-6.svg" class="fragment current-visible keep-hue" style="width:68.0%" data-fragment-index="17"></p>
-<p><img data-src="media/41-dfs-parents-nd-7.svg" class="fragment current-visible keep-hue" style="width:68.0%" data-fragment-index="18"></p>
-<p><img data-src="media/41-dfs-parents-nd-8.svg" class="fragment current-visible keep-hue" style="width:68.0%" data-fragment-index="19"></p>
-<p><img data-src="media/41-dfs-parents-nd-9.svg" class="fragment current-visible keep-hue" style="width:68.0%" data-fragment-index="20"></p>
-<p><img data-src="media/41-dfs-parents-nd-10.svg" class="fragment current-visible keep-hue" style="width:68.0%" data-fragment-index="21"></p>
-<p><img data-src="media/41-dfs-parents-nd-11.svg" class="fragment current-visible keep-hue" style="width:68.0%" data-fragment-index="22"></p>
-<p><img data-src="media/41-dfs-parents-nd-12.svg" class="fragment current-visible keep-hue" style="width:68.0%" data-fragment-index="23"></p>
-<p><img data-src="media/41-dfs-parents-nd-13.svg" class="fragment current-visible keep-hue" style="width:68.0%" data-fragment-index="24"></p>
-<p><img data-src="media/41-dfs-parents-nd-14.svg" class="fragment current-visible keep-hue" style="width:68.0%" data-fragment-index="25"></p>
-<p><img data-src="media/41-dfs-parents-nd-15.svg" class="fragment current-visible keep-hue" style="width:68.0%" data-fragment-index="26"></p>
-<p><img data-src="media/41-dfs-parents-nd-16.svg" class="fragment current-visible keep-hue" style="width:68.0%" data-fragment-index="27"></p>
-<p><img data-src="media/41-dfs-parents-nd-17.svg" class="fragment current-visible keep-hue" style="width:68.0%" data-fragment-index="28"></p>
-<p><img data-src="media/41-dfs-parents-nd-18.svg" class="fragment keep-hue" style="width:68.0%" data-fragment-index="29"></p>
+<p><img data-src="media/41-dfs-parents-nd-17.svg" class="fragment fade-out keep-hue" style="width:68.0%" data-fragment-index="1"></p>
+<p><img data-src="media/41-dfs-parents-nd-18.svg" class="fragment keep-hue" style="width:68.0%" data-fragment-index="1"></p>
 </div>
 <div style="text-align: center; font-size: 0.8em;">
 <p>Le graphe <strong>non dirigé</strong> du Cours 11</p>
 </div>
 </div></div>
-<div class="fragment" data-fragment-index="12">
+<div class="fragment" data-fragment-index="1">
 <ul>
 <li>Si on ignore le sens des flèches, le graphe des parents est un <strong>arbre</strong>, qui contient tous les sommets atteints depuis <code>s</code>.</li>
 </ul>
 </div>
-<div class="fragment" data-fragment-index="29">
+<div class="fragment" data-fragment-index="2">
 <ul>
-<li>Si <code>G</code> est non dirigé et connexe, c’est donc un <strong>arbre couvrant</strong> de <code>G</code>, pour les mêmes raisons qu’au Cours 11 : c’est l’<strong>arbre couvrant DFS</strong>.</li>
+<li>Si <code>G</code> est non dirigé et connexe (à droite), c’est donc un <strong>arbre couvrant</strong> de <code>G</code>, pour les mêmes raisons qu’au Cours 11 : c’est l’<strong>arbre couvrant DFS</strong>.</li>
 </ul>
 </div>
 </section>
